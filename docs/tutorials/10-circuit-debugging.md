@@ -16,6 +16,16 @@
 7. Em circuitos sequenciais, inspecione estado inicial, reset e bordas de clock.
 8. Registre um caso de teste que falhava e que passe após a correção.
 
+## Diagnósticos no editor BinLab
+
+- **Unconnected input pin:** algum pino obrigatório não possui fio.
+- **Multiple drivers:** dois fios tentam dirigir o mesmo pino.
+- **Unknown component reference:** um fio aponta para um componente removido/inexistente.
+- **Combinational cycle:** a topologia contém um ciclo sem semântica sequencial.
+- **Invalid pin:** o fio aponta para um índice de pino fora da faixa.
+
+Remova ou refaça a conexão no painel **Conexões**, corrija a topologia e execute novamente.
+
 ## Falhas comuns
 
 - Pinos A/B invertidos em componente com ordem significativa.
