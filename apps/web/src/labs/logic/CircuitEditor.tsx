@@ -300,13 +300,15 @@ export default function CircuitEditor() {
               )}
               <div className="node-footer">
                 <span>{result ? signalLabel(result[component.id]) : "—"}</span>
-                <button
-                  className={selectedSource === component.id ? "node-output-pin is-selected" : "node-output-pin"}
-                  onClick={() => selectOutput(component.id)}
-                  aria-label={"Selecionar saída do componente " + component.id}
-                >
-                  OUT <i/>
-                </button>
+                {component.kind !== "OUTPUT" && (
+                  <button
+                    className={selectedSource === component.id ? "node-output-pin is-selected" : "node-output-pin"}
+                    onClick={() => selectOutput(component.id)}
+                    aria-label={"Selecionar saída do componente " + component.id}
+                  >
+                    OUT <i/>
+                  </button>
+                )}
               </div>
             </article>
           ))}
