@@ -39,13 +39,15 @@ Este modelo cobre o simulador de circuitos digitais local-first: motor C17, fron
 - Limites iniciais: 4.096 componentes, 16.384 fios e 8 entradas por componente.
 - Validação de IDs duplicados, referências, pinos e múltiplos drivers.
 - Avaliação combinacional topológica e rejeição de ciclos.
-- CI compila com warnings estritos e sanitizers.
+- CI compila com warnings estritos e ASan/UBSan.
+- Harness libFuzzer cobre enums, valores, aridades, pinos e referências; smoke de 10 s é executado no CI.
+- Host Tauri recebe DTOs tipados, aplica limites e chama a ABI C; layouts C/Rust são verificados em compilação.
 
-Esses controles ainda não constituem auditoria completa. O protótipo não implementa estado sequencial, clock, atrasos, resolução de barramentos, parser de projetos ou integração com a UI.
+Esses controles ainda não constituem auditoria completa. A integração desktop já envia grafos combinacionais do editor para o C17; a prévia Web usa TypeScript. O protótipo não implementa estado sequencial, clock, atrasos, resolução de barramentos ou parser de projetos.
 
 ## Requisitos antes do release
 
-1. Fuzzing da ABI e do parser de projetos.
+1. Fuzzing prolongado da ABI e fuzzing do parser quando o formato de projeto for implementado.
 2. Testes de limites e comportamento sob pressão de memória.
 3. Testes de determinismo e regressão dos circuitos de referência.
 4. Revisão de ownership e lifecycle na fronteira nativa.
