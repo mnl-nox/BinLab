@@ -14,7 +14,7 @@ Explorar entradas estruturais malformadas na API C sem depender de casos de test
 
 ## Execução local
 
-Em Linux com Clang e runtime libFuzzer instalado:
+Em Linux com Clang e pacote libFuzzer instalado (no Ubuntu 22.04, `clang-14` e `libfuzzer-14-dev`):
 
 ```bash
 clang -std=c17 -g -O1 -fno-omit-frame-pointer \
