@@ -52,6 +52,22 @@ describe("combinational circuit domain", () => {
     expect(evaluateCircuit(components, wires).values[3]).toBe(0);
   });
 
+
+  it("propagates UNKNOWN through XOR and resolves controlling OR values", () => {
+    const xor: CircuitComponent[] = [
+      { id: 1, kind: "INPUT", inputCount: 0, value: 2, x: 0, y: 0 },
+      { id: 2, kind: "INPUT", inputCount: 0, value: 1, x: 0, y: 0 },
+      { id: 3, kind: "XOR", inputCount: 2, value: 2, x: 0, y: 0 },
+    ];
+    const wires: CircuitWire[] = [
+      { sourceId: 1, destinationId: 3, destinationPin: 0 },
+      { sourceId: 2, destinationId: 3, destinationPin: 1 },
+    ];
+    expect(evaluateCircuit(xor, wires).values[3]).toBe(2);
+    xor[2] = { ...xor[2], kind: "OR" };
+    expect(evaluateCircuit(xor, wires).values[3]).toBe(1);
+  });
+
   it("rejects multiple drivers", () => {
     const circuit = xorCircuit(1, 0);
     circuit.wires.push({ sourceId: 2, destinationId: 3, destinationPin: 0 });
