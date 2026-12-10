@@ -25,7 +25,7 @@ ctest --test-dir build/engine --output-on-failure
 
 ```bash
 cd apps/web
-npm ci
+npm install
 npm test
 npm run build
 ```
