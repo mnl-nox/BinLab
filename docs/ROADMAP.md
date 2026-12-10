@@ -1,93 +1,69 @@
-# BinLab Engineering — plano de entregas
+# BinLab — Roadmap do simulador de lógica digital
 
 ## Objetivo
 
-Evoluir o BinLab para um laboratório de engenharia computacional local-first, com interfaces Web e desktop, preservando o domínio Python existente. A arquitetura inicial será um **monólito modular**: um único backend implantável, módulos internos com fronteiras explícitas e contratos versionados. Microserviços não fazem parte do escopo inicial.
+Entregar um aplicativo desktop open source para construção, simulação e estudo de circuitos digitais. O produto deve ser útil como ferramenta de aprendizagem e como bancada técnica reproduzível, com motor de simulação determinístico e arquitetura modular.
 
-## Princípios de engenharia
+## Regras de governança
 
-1. O domínio não importa FastAPI, Tkinter, React, Tauri, banco de dados ou sistema operacional.
-2. Casos de uso coordenam domínio e portas; adaptadores implementam portas.
-3. Toda entrada externa é validada na fronteira correspondente.
-4. Nenhum artefato importado é executado automaticamente.
-5. Persistência e rede são explícitas; o modo local não depende de serviços em nuvem.
-6. Cada entrega possui testes, documentação, critérios de aceite e migração reversível.
-7. Dependências só entram quando resolvem uma necessidade demonstrada.
-8. APIs são versionadas e descritas por OpenAPI; modelos internos não são expostos diretamente.
+1. O escopo ativo é exclusivamente lógica digital e circuitos digitais.
+2. Código legado é preservado no histórico; não entra como dependência no produto novo.
+3. Cada etapa exige código, testes, documentação e critérios de aceite.
+4. A interface visual não implementa semântica do motor.
+5. O núcleo C não depende de UI, sistema operacional ou bibliotecas gráficas.
+6. Não anunciar compatibilidade de distro ou formato de pacote sem validação de instalação.
+7. Releases são versionados por SemVer; versões futuras são planejadas, não publicadas antecipadamente.
 
-## Entregas
+## Fases
 
-| Etapa | Entrega | Resultado verificável |
+| Fase | Entrega | Critério de saída |
 |---|---|---|
-| 0 | Fundação e auditoria | Contratos, threat model, CI, qualidade e baseline documentados |
-| 1 | Backend de aplicação | Serviços desacoplados e API HTTP local versionada |
-| 2 | Aplicação Web | React/TypeScript, navegação por laboratórios e consumo da API |
-| 3 | Desktop | Tauri integrado ao serviço local com lifecycle e autenticação |
-| 4 | Binary & Logic Lab | Conversões, operações, análise de bits e circuitos simulados |
-| 5 | Architecture Lab | ISA, CPU, memória, cache, pipeline e visualizações |
-| 6 | Compiler & OS Labs | Toolchain, ELF, ABI, processos, memória virtual e sistemas de arquivos |
-| 7 | Network & Security Labs | Protocolos, análise estática, diagnóstico e experimentos controlados |
-| 8 | Scientific + AI/Data Labs | Computação científica, dados e inferência local opcional |
-| 9 | Persistência e projetos | SQLite, experimentos reproduzíveis, evidências e exportação |
-| 10 | Release e distribuição | Builds reproduzíveis, instaladores, SBOM e pipeline de publicação |
+| 0 | Auditoria e definição de produto | Escopo, ADRs, threat model, arquitetura e baseline documentados |
+| 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C estável com testes |
+| 2 | Componentes sequenciais | Latches, flip-flops, registradores, clock e atualização por borda |
+| 3 | Editor de circuitos | Canvas, componentes, fios, pinos, seleção, edição e validação de conexões |
+| 4 | Integração motor/UI | Adaptador tipado, simulação interativa e estados consistentes |
+| 5 | Animações e timing | Propagação visual, timeline, diagramas temporais e inspeção |
+| 6 | Circuitos de referência | Somadores, mux/demux, decodificadores e ALU introdutória |
+| 7 | Projetos e tutoriais | Exemplos, documentação didática, import/export com schema versionado |
+| 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
+| 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |
+| 10 | Release estável | CI verde, notas, checksums, SBOM/proveniência e documentação final |
 
-As etapas podem ter subentregas menores. Uma etapa só é considerada concluída quando seus critérios de aceite passam no CI e a documentação descreve limitações conhecidas.
+## Estado da transição
 
-## Estado atual — 2026-11-06
+- [x] Decisão de concentrar o produto no simulador lógico.
+- [x] Decisão de preservar o código legado e seu histórico.
+- [x] Branch de trabalho dedicada criada.
+- [ ] Atualizar a navegação para expor somente o simulador.
+- [ ] Atualizar site, marca e documentação pública.
+- [ ] Aprovar ADR do motor C e fronteira de integração.
+- [ ] Implementar motor combinacional C17.
+- [ ] Implementar elementos sequenciais e clock.
+- [ ] Entregar editor visual e animações.
+- [ ] Validar pacotes desktop Linux em ambientes limpos.
+- [ ] Publicar release estável após aprovação de todos os critérios.
 
-- [x] Branch isolada para a fundação Web.
-- [x] Estrutura inicial React + TypeScript + Vite + Tailwind em \`apps/web/\`.
-- [x] Navegação responsiva e tema independente.
-- [x] Conversão de bases e operações binárias locais com BigInt.
-- [x] Testes de domínio e job de CI para testes/build Web adicionados.
-- [x] CI de Python, Web e pacote Linux concluído na integração da versão 0.3.2.
-- [ ] Revisão funcional, acessibilidade e responsividade em navegador.
-- [ ] Cliente HTTP tipado e contratos de integração, somente após definição da API.
-- [ ] Backend FastAPI: bloqueado pela Issue #2 até fuzz/property tests, testes de fronteira e revisão complementar.
-- [x] Site institucional documentado com versão 0.3.2, capacidades reais, identidade visual canônica e distribuição Linux.
-- [x] Workflow GitHub Pages e validação de links configurados.
-- [ ] Habilitar GitHub Pages em Settings → Pages e confirmar o primeiro deploy/URL pública.
-- [ ] Criar a tag `v0.3.2` para publicar a GitHub Release e anexar os pacotes Linux; os artefatos atuais do CI são temporários.
-- [ ] Integração Tauri e persistência: etapas posteriores.
+## Critérios de release
 
-## Etapa 0 — critérios de aceite
+A release estável exige, no mínimo:
 
-- [ ] Branch de trabalho isolada da branch principal.
-- [x] Arquitetura alvo e decisões registradas.
-- [x] Contratos de domínio, aplicação e API documentados.
-- [x] Ameaças e controles mínimos documentados.
-- [x] CI executa testes, valida compilação e constrói distribuição Python.
-- [x] Testes existentes preservados.
-- [ ] Nenhuma mudança quebra CLI/GUI legadas (validar no CI desta PR).
-- [x] Riscos e débitos técnicos registrados.
+- Semântica documentada para valores lógicos, estado desconhecido e conflito de drivers.
+- Testes de tabela verdade para todas as portas.
+- Testes de circuitos combinacionais e sequenciais de referência.
+- Simulação determinística e tratamento explícito de ciclos combinacionais.
+- Clock e atualização sequencial com ordem de eventos definida.
+- Animações sincronizadas com o estado do motor, sem lógica paralela divergente.
+- Persistência versionada com validação de entrada e limites.
+- Testes de acessibilidade e interação por teclado.
+- Testes C com warnings estritos, ASan e UBSan; fuzzing dos parsers.
+- Build limpo e instalação real nos formatos e distribuições declarados.
+- Documentação de usuário, desenvolvedor, segurança, arquitetura e release atualizada.
+- Artefatos de release com SHA-256 e SBOM.
 
-## Etapa 1 — Backend
+## Versionamento e releases seguintes
 
-- FastAPI fica em adaptador HTTP, fora de \`domain/\`.
-- \`application/\` define casos de uso e portas.
-- Rotas chamam serviços; não implementam regras de negócio.
-- API começa em \`/api/v1\`, com OpenAPI gerado e exemplos de contrato.
-- Erros seguem Problem Details (RFC 9457).
-- Limites de tamanho, timeout, CORS restrito e autenticação local são obrigatórios antes de expor operações sensíveis.
-- **Bloqueio:** não expor o leitor nem operações irrestritas até encerrar a [Issue #2](https://github.com/mnl-nox/BinLab/issues/2).
-
-## Etapa 2 — Web
-
-- React + TypeScript com cliente API tipado.
-- Componentes de interface não acessam banco nem filesystem diretamente.
-- Estados de carregamento, erro, vazio e sucesso definidos.
-- Acessibilidade por teclado e semântica HTML testadas.
-- A aplicação Web é servida localmente pelo backend ou por origem de desenvolvimento explicitamente permitida.
-- A primeira fundação está em \`apps/web/\`; não representa integração HTTP concluída.
-
-## Etapa 3 — Desktop
-
-- Tauri é o shell; não duplica lógica de domínio.
-- O backend é iniciado e encerrado pelo processo desktop com lifecycle supervisionado.
-- Porta local dinâmica, segredo efêmero e verificação de origem são preferidos a porta fixa aberta.
-- Não habilitar shell genérico, acesso irrestrito a arquivos ou permissões amplas.
-- Falha ao iniciar o backend deve ser visível e recuperável.
-
-## Contrato de entrega
-
-Cada pull request informa: etapa, escopo, decisões, arquivos alterados, testes executados, riscos, documentação atualizada e passos de rollback. Não se marca uma etapa como pronta apenas porque o código compila.
+- A versão atual do código legado não será rebatizada como release do simulador.
+- A primeira release pública do simulador será criada somente após a fase 10.
+- Cada versão posterior terá changelog, compatibilidade de schema, migrações quando necessárias e regressão completa.
+- Não criar tags ou releases futuras antecipadamente.
