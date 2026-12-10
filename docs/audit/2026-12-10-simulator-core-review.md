@@ -36,12 +36,12 @@ Esta revisão não é auditoria independente, análise formal, fuzzing de longo 
 - **Impacto:** a bancada desktop chama o motor C17 por um comando Tauri tipado para simular uma porta isolada. O navegador continua em prévia local e o editor de grafos ainda não envia circuitos completos ao motor.
 - **Ação:** concluir o editor, DTOs versionados, lifecycle de sessão e snapshots; remover a lógica duplicada da UI quando a integração Web/Desktop estiver validada.
 
-### BL-CORE-003 — Fuzzing e benchmark ainda ausentes
+### BL-CORE-003 — Fuzzing prolongado e benchmark ainda pendentes
 
 - **Severidade:** médio.
-- **Estado:** aberto.
-- **Impacto:** os testes determinísticos não exploram todo o espaço de grafos e estados; limites máximos ainda não foram medidos em hardware de referência.
-- **Ação:** adicionar fuzz harness para API C, propriedades de determinismo e benchmarks com grafos esparsos/densos nos limites declarados.
+- **Estado:** parcialmente mitigado.
+- **Impacto:** o harness libFuzzer e o smoke de 10 s exercitam entradas inválidas, mas não cobrem sessões longas, corpus persistente ou medição de limites máximos.
+- **Ação:** ampliar corpus, agendar fuzzing prolongado, manter crashes minimizados como regressões e executar benchmarks com grafos esparsos/densos.
 
 ### BL-CORE-004 — Formato de projeto e parser ainda não definidos
 
