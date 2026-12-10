@@ -27,5 +27,7 @@ Explique por que todos os flip-flops de um registrador síncrono devem capturar 
 - [All About Circuits — Introduction to Shift Registers](https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/)
 - [All About Circuits — Serial-in, Serial-out Shift Register](https://www.allaboutcircuits.com/textbook/digital/chpt-12/serial-in-serial-out-shift-register/)
 - [All About Circuits — SIPO Conversion](https://www.allaboutcircuits.com/textbook/digital/chpt-12/serial-in-parallel-out-shift-register/)
+- [Neso Academy — capítulos 10 e 11: Counters e Registers](https://www.nesoacademy.org/ec/05-digital-electronics)
+- [Nand2Tetris — Project 3: Memory e Register](https://www.nand2tetris.org/project03)
 - [Neso Academy — Digital Electronics playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm)
 - Livro: Mano & Ciletti, *Digital Design*, capítulo de registradores e contadores.
