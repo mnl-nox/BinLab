@@ -139,7 +139,7 @@ jobs:
           bundle_dir="apps/desktop/src-tauri/target/release/bundle"
           deb="$(find "$bundle_dir/deb" -maxdepth 1 -name '*.deb' -print -quit)"
           rpm="$(find "$bundle_dir/rpm" -maxdepth 1 -name '*.rpm' -print -quit)"
-          appimage="$(find "$bundle_dir/appimage" -maxdepth 1 -name '*.AppImage' -o -name '*.appimage' -print -quit)"
+          appimage="$(find "$bundle_dir/appimage" -maxdepth 1 \( -name '*.AppImage' -o -name '*.appimage' \) -print -quit)"
           pacman="$(find "$bundle_dir/pacman" -maxdepth 1 -name '*.tar.gz' -print -quit)"
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
