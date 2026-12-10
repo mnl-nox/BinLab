@@ -2,7 +2,7 @@
 
 ## Nosso compromisso
 
-Como participantes, mantenedores e contribuidores, comprometemo-nos a tornar a participação no BinLab Engineering uma experiência profissional, respeitosa e livre de assédio, independentemente de experiência, identidade, origem, condição pessoal ou trajetória técnica.
+Como participantes, mantenedores e contribuidores, comprometemo-nos a tornar a participação no BinLab Digital Logic Simulator uma experiência profissional, respeitosa e livre de assédio, independentemente de experiência, identidade, origem, condição pessoal ou trajetória técnica.
 
 ## Comportamento esperado
 
