@@ -15,4 +15,4 @@ python -m pip install -e ".[test]"
 python -m unittest discover -s tests -v
 ```
 
-O entrypoint do pacote arquivado usa os nomes `binlab-legacy` e `binlab-legacy-gui`, para evitar colisão com a identidade do produto atual.
+Os scripts históricos de empacotamento também foram preservados em `packaging/`. Eles não fazem parte do pipeline atual e não devem ser usados para publicar releases. O entrypoint do pacote arquivado usa os nomes `binlab-legacy` e `binlab-legacy-gui`, para evitar colisão com a identidade do produto atual.
