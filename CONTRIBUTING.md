@@ -37,7 +37,7 @@ python website/validate.py
 node --check website/main.js
 ```
 
-Os testes Python da geração anterior podem ser executados para verificar compatibilidade do código preservado, mas não são o pipeline de produto do simulador.
+Os testes do legado podem ser executados em `archive/legacy-python/` para verificar compatibilidade do código preservado; eles não são o pipeline de produto do simulador.
 
 ## Regras de engenharia
 
