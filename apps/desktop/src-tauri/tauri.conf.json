@@ -26,9 +26,16 @@
   },
   "bundle": {
     "active": false,
-    "targets": ["deb", "rpm", "appimage"],
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
     "category": "Education",
     "shortDescription": "Digital logic and circuit simulator",
-    "longDescription": "Local-first digital logic simulator for designing and studying combinational and sequential circuits."
+    "longDescription": "Local-first digital logic simulator for designing and studying combinational and sequential circuits.",
+    "icon": [
+      "icons/icon.png"
+    ]
   }
 }
