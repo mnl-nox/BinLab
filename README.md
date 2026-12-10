@@ -103,6 +103,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável. A auditoria espec
 - [Roadmap](docs/ROADMAP.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
+- [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
 - [Auditorias](docs/audit/)
 - [Como contribuir](CONTRIBUTING.md)
 - [Histórico de alterações](CHANGELOG.md)
