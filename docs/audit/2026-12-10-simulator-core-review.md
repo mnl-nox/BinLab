@@ -1,0 +1,61 @@
+# Revisão técnica — motor de lógica C17 — 2026-12-10
+
+## Escopo
+
+Revisão estática do primeiro protótipo do motor C17 em `engine/include/binlab/logic.h`, `engine/src/logic.c`, `engine/tests/test_logic.c` e `engine/CMakeLists.txt`. O escopo inclui avaliação de portas, validação do grafo combinacional, ciclo de build e limites atuais.
+
+Esta revisão não é auditoria independente, análise formal, fuzzing de longo prazo nem certificação de segurança.
+
+## Controles implementados
+
+- API C com versão ABI e códigos de status explícitos.
+- Valores LOW, HIGH e UNKNOWN.
+- Validação de tipos, aridade, valores, IDs, referências, pinos e múltiplos drivers.
+- Limites de 4.096 componentes, 16.384 fios e 8 entradas por componente.
+- Índice de IDs ordenado e busca binária para referências.
+- Listas de adjacência para percorrer apenas conexões relacionadas ao componente.
+- Ordenação topológica antes da avaliação; ciclos são rejeitados.
+- Falhas de validação estrutural não devem alterar os valores de saída existentes.
+- Alocações temporárias verificadas e liberadas em caminho comum de saída.
+- Build C17 com warnings estritos e opção ASan/UBSan.
+- Testes para tabelas verdade, UNKNOWN, aridade, grafo, ciclo, múltiplos drivers, IDs duplicados e validação transacional.
+
+## Achados e riscos remanescentes
+
+### BL-CORE-001 — Ausência de modelo sequencial e temporal
+
+- **Severidade:** bloqueador funcional para release completa.
+- **Estado:** aberto por escopo.
+- **Impacto:** o motor atual é combinacional; não simula latch, flip-flop, registrador, clock, atraso ou setup/hold.
+- **Ação:** implementar estado sequencial e semântica de borda em fase isolada, com atualização simultânea e testes temporais.
+
+### BL-CORE-002 — Integração C/UI não implementada
+
+- **Severidade:** bloqueador funcional para release completa.
+- **Estado:** aberto por escopo.
+- **Impacto:** a prévia React de portas lógicas calcula valores localmente e não consome a API C.
+- **Ação:** criar adaptador tipado, lifecycle explícito e contrato de snapshots/eventos; remover a lógica duplicada da UI quando integração estiver validada.
+
+### BL-CORE-003 — Fuzzing e benchmark ainda ausentes
+
+- **Severidade:** médio.
+- **Estado:** aberto.
+- **Impacto:** os testes determinísticos não exploram todo o espaço de grafos e estados; limites máximos ainda não foram medidos em hardware de referência.
+- **Ação:** adicionar fuzz harness para API C, propriedades de determinismo e benchmarks com grafos esparsos/densos nos limites declarados.
+
+### BL-CORE-004 — Formato de projeto e parser ainda não definidos
+
+- **Severidade:** médio.
+- **Estado:** aberto por escopo.
+- **Impacto:** não há persistência nem superfície de importação no protótipo; portanto, não existe ainda schema de projeto para endurecer.
+- **Ação:** definir schema versionado, parser limitado, validação de IDs e migrações antes de habilitar import/export.
+
+## Resultado de CI
+
+- O protótipo anterior compilou e passou os testes no job C17 com ASan/UBSan.
+- A otimização de índice e listas de adjacência e os testes transacionais desta revisão precisam ser confirmados na execução CI subsequente.
+- Build Web e validação do site passaram na execução mais recente observada; a UI continua sendo uma prévia e não um editor completo.
+
+## Conclusão
+
+O núcleo combinacional inicial apresenta separação adequada entre API e implementação, validação estrutural, limites explícitos e cobertura de testes básica. Ainda não está pronto para produção ou release estável. Os bloqueadores funcionais e de segurança acima devem ser encerrados com evidência verificável, não apenas documentação.
