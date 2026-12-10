@@ -32,7 +32,7 @@ npm run build
 
 ## Integração com o motor
 
-O motor C17 está em `engine/`. A integração via ABI estável ainda não foi concluída. Até essa integração, a prévia de UI calcula apenas portas binárias simples no cliente e não deve ser tratada como autoridade de simulação.
+O motor C17 está em `engine/`. No desktop Tauri, a bancada de porta única chama `simulate_combinational` pela ABI C e usa o resultado nativo. No navegador, a bancada permanece como prévia local em TypeScript. A integração do grafo completo e do editor ainda não está concluída.
 
 ## Fora do escopo ativo
 
