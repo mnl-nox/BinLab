@@ -241,7 +241,7 @@ export default function CircuitEditor() {
       <div className="circuit-viewport">
         <div className="circuit-stage" style={{ height: stageHeight }}>
           <svg className="circuit-wires" width="940" height={stageHeight} aria-label="Conexões do circuito">
-            {wires.map((wire, index) => {
+            {wires.map((wire) => {
               const source = componentById.get(wire.sourceId);
               const destination = componentById.get(wire.destinationId);
               if (!source || !destination) return null;
