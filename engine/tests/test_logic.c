@@ -2,28 +2,47 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <string.h>
 
-static void test_truth_tables(void) {
-    const bl_logic_value pair[] = { BL_HIGH, BL_LOW };
+static void test_two_input_truth_tables(void) {
+    const bl_logic_value inputs[4][2] = {
+        { BL_LOW, BL_LOW }, { BL_LOW, BL_HIGH },
+        { BL_HIGH, BL_LOW }, { BL_HIGH, BL_HIGH }
+    };
+    const bl_logic_value and_expected[]  = { BL_LOW, BL_LOW, BL_LOW, BL_HIGH };
+    const bl_logic_value or_expected[]   = { BL_LOW, BL_HIGH, BL_HIGH, BL_HIGH };
+    const bl_logic_value xor_expected[]  = { BL_LOW, BL_HIGH, BL_HIGH, BL_LOW };
+    const bl_logic_value xnor_expected[] = { BL_HIGH, BL_LOW, BL_LOW, BL_HIGH };
+    const bl_logic_value nand_expected[] = { BL_HIGH, BL_HIGH, BL_HIGH, BL_LOW };
+    const bl_logic_value nor_expected[]  = { BL_HIGH, BL_LOW, BL_LOW, BL_LOW };
+    const struct {
+        bl_gate_type gate;
+        const bl_logic_value *expected;
+    } cases[] = {
+        { BL_GATE_AND, and_expected }, { BL_GATE_OR, or_expected },
+        { BL_GATE_XOR, xor_expected }, { BL_GATE_XNOR, xnor_expected },
+        { BL_GATE_NAND, nand_expected }, { BL_GATE_NOR, nor_expected }
+    };
     bl_status status = BL_OK;
-    assert(bl_gate_evaluate(BL_GATE_AND, pair, 2, &status) == BL_LOW && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_OR, pair, 2, &status) == BL_HIGH && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_XOR, pair, 2, &status) == BL_HIGH && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_XNOR, pair, 2, &status) == BL_LOW && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_NAND, pair, 2, &status) == BL_HIGH && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_NOR, pair, 2, &status) == BL_LOW && status == BL_OK);
-    assert(bl_gate_evaluate(BL_GATE_NOT, pair, 1, &status) == BL_LOW && status == BL_OK);
+    for (size_t gate = 0; gate < sizeof(cases) / sizeof(cases[0]); ++gate) {
+        for (size_t row = 0; row < 4; ++row) {
+            assert(bl_gate_evaluate(cases[gate].gate, inputs[row], 2, &status) == cases[gate].expected[row]);
+            assert(status == BL_OK);
+        }
+    }
 }
 
-static void test_unknown_semantics(void) {
+static void test_unknown_semantics_and_arity(void) {
     const bl_logic_value and_inputs[] = { BL_LOW, BL_UNKNOWN };
     const bl_logic_value or_inputs[] = { BL_HIGH, BL_UNKNOWN };
     const bl_logic_value xor_inputs[] = { BL_HIGH, BL_UNKNOWN };
+    const bl_logic_value not_input[] = { BL_UNKNOWN };
     bl_status status = BL_OK;
     assert(bl_gate_evaluate(BL_GATE_AND, and_inputs, 2, &status) == BL_LOW);
     assert(bl_gate_evaluate(BL_GATE_OR, or_inputs, 2, &status) == BL_HIGH);
     assert(bl_gate_evaluate(BL_GATE_XOR, xor_inputs, 2, &status) == BL_UNKNOWN);
+    assert(bl_gate_evaluate(BL_GATE_NOT, not_input, 1, &status) == BL_UNKNOWN);
+    assert(bl_gate_evaluate(BL_GATE_NOT, NULL, 0, &status) == BL_UNKNOWN);
+    assert(status == BL_ERR_INVALID_GATE);
 }
 
 static void test_circuit(void) {
@@ -43,12 +62,12 @@ static void test_circuit(void) {
     assert(components[3].output == BL_HIGH);
 }
 
-static void test_cycle_and_multiple_driver(void) {
+static void test_invalid_graphs(void) {
+    bl_diagnostic diagnostic;
     bl_component cyclic[] = {
         { .id = 1, .type = BL_GATE_NOT, .input_count = 1, .output = BL_UNKNOWN }
     };
     const bl_wire loop[] = {{ .source_id = 1, .destination_id = 1, .destination_pin = 0 }};
-    bl_diagnostic diagnostic;
     assert(bl_circuit_evaluate(cyclic, 1, loop, 1, &diagnostic) == BL_ERR_CYCLE);
 
     bl_component driven[] = {
@@ -61,22 +80,29 @@ static void test_cycle_and_multiple_driver(void) {
         { .source_id = 2, .destination_id = 3, .destination_pin = 0 }
     };
     assert(bl_circuit_evaluate(driven, 3, conflict, 2, &diagnostic) == BL_ERR_MULTIPLE_DRIVERS);
+
+    bl_component duplicate[] = {
+        { .id = 7, .type = BL_GATE_INPUT, .input_count = 0, .output = BL_LOW },
+        { .id = 7, .type = BL_GATE_INPUT, .input_count = 0, .output = BL_HIGH }
+    };
+    assert(bl_circuit_evaluate(duplicate, 2, NULL, 0, &diagnostic) == BL_ERR_DUPLICATE_ID);
 }
 
 static void test_invalid_arguments(void) {
     bl_status status = BL_OK;
     assert(bl_gate_evaluate(BL_GATE_NOT, NULL, 1, &status) == BL_UNKNOWN);
     assert(status == BL_ERR_ARGUMENT);
-    assert(bl_logic_abi_version() == BL_LOGIC_ABI_VERSION);
     assert(bl_gate_evaluate((bl_gate_type)99, NULL, 0, &status) == BL_UNKNOWN);
     assert(status == BL_ERR_INVALID_GATE);
+    assert(bl_logic_abi_version() == BL_LOGIC_ABI_VERSION);
+    assert(bl_circuit_evaluate(NULL, 1, NULL, 0, NULL) == BL_ERR_ARGUMENT);
 }
 
 int main(void) {
-    test_truth_tables();
-    test_unknown_semantics();
+    test_two_input_truth_tables();
+    test_unknown_semantics_and_arity();
     test_circuit();
-    test_cycle_and_multiple_driver();
+    test_invalid_graphs();
     test_invalid_arguments();
     puts("BinLab C logic engine tests: OK");
     return 0;
