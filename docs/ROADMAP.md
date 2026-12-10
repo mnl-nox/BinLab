@@ -19,7 +19,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | Fase | Entrega | Critério de saída |
 |---|---|---|
 | 0 | Auditoria e definição de produto | Escopo, ADRs, threat model, arquitetura e baseline documentados |
-| 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C estável com testes |
+| 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C versionada e testada |
 | 2 | Componentes sequenciais | Latches, flip-flops, registradores, clock e atualização por borda |
 | 3 | Editor de circuitos | Canvas, componentes, fios, pinos, seleção, edição e validação de conexões |
 | 4 | Integração motor/UI | Adaptador tipado, simulação interativa e estados consistentes |
@@ -38,7 +38,9 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Atualizar a navegação para expor somente o simulador.
 - [x] Atualizar site, marca e documentação pública.
 - [x] Registrar ADR do motor C e fronteira de integração (protótipo C ABI).
-- [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit 6c36a4130e2cf8e9d05b58d065929f16e2102d37.
+- [x] Registrar ADR Tauri 2 e estratégia de distribuição Linux.
+- [x] Criar scaffold Tauri 2 com link estático do motor C17; build de integração pendente.
+- [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
 - [ ] Implementar elementos sequenciais e clock.
 - [ ] Entregar editor visual e animações.
 - [ ] Implementar e validar shell desktop Tauri 2, Flatpak, DEB e RPM em ambientes limpos.
