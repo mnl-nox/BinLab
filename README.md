@@ -34,7 +34,7 @@ O escopo detalhado e os critérios de aceite estão em [docs/PRODUCT-SCOPE.md](d
 
 ## O que não faz parte desta entrega
 
-CLI de conversão numérica, GUI Tkinter, leitor de artefatos binários, análise de Assembly/C, laboratórios de arquitetura, sistemas operacionais, redes, segurança, IA e backend genérico deixam de ser funcionalidades ativas do produto. O código e o histórico dessas experiências serão preservados no repositório durante esta transição; não serão removidos destrutivamente.
+CLI de conversão numérica, GUI Tkinter, leitor de artefatos binários, análise de Assembly/C, laboratórios de arquitetura, sistemas operacionais, redes, segurança, IA e backend genérico deixam de ser funcionalidades ativas do produto. O código dessas experiências foi movido para `archive/` e permanece no histórico Git; não é importado pelo simulador.
 
 ## Arquitetura-alvo
 
@@ -58,7 +58,7 @@ C17 simulation core
   └── deterministic event scheduling
 ```
 
-O motor C será independente de React, filesystem, rede e toolkit gráfico. A interface não implementará regras elétricas/lógicas críticas. A fronteira nativa será pequena, versionada, validada e coberta por testes. Decisões finais de desktop e distribuição serão registradas em ADRs após protótipo de build.
+O motor C será independente de React, filesystem, rede e toolkit gráfico. A interface não implementará regras elétricas/lógicas críticas. A fronteira nativa será pequena, versionada, validada e coberta por testes. A decisão de desktop Tauri 2 está registrada em ADRs; a matriz final de distribuição Linux depende de builds e instalações limpas.
 
 ## Desenvolvimento
 
@@ -78,6 +78,18 @@ npm test
 npm run build
 ```
 
+### Desktop Tauri 2
+
+```bash
+cd apps/web
+npm ci
+npm run tauri:dev
+# Binário desktop sem gerar instalador:
+npm run tauri:build -- --no-bundle
+```
+
+O Tauri CLI 2.13.0 está fixado como dependência de desenvolvimento e o lockfile é versionado.
+
 ### Motor C17 — protótipo combinacional implementado
 
 ```bash
@@ -95,11 +107,11 @@ O shell desktop Tauri 2 está em scaffold e liga o motor C17 por uma pequena ABI
 ## Segurança e qualidade
 
 - Validação estrutural do grafo antes da simulação.
-- Limites explícitos para quantidade de componentes, conexões, eventos e memória.
+- Limites explícitos para quantidade de componentes, conexões e pinos; limites de eventos serão definidos com o motor temporal.
 - Rejeição de referências inválidas, ciclos combinacionais não permitidos e estados inconsistentes.
 - Sem execução de scripts ou código arbitrário dentro de projetos de circuito.
-- Parser de projetos com limites de tamanho, profundidade e campos.
-- Testes unitários, propriedades, fuzzing de parsers e sanitizers C.
+- Parser de projetos com limites de tamanho, profundidade e campos será obrigatório antes de habilitar importação.
+- Testes unitários, propriedades, fuzzing libFuzzer do motor C17 e sanitizers C.
 - Builds e dependências auditáveis; permissões mínimas em CI.
 
 Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
