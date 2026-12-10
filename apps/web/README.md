@@ -1,23 +1,20 @@
-# BinLab Engineering — Web
+# BinLab — Digital Logic Simulator / Web UI
 
-Aplicação React + TypeScript executada localmente. Esta entrega é uma fundação de interface: o Binary & Logic Lab executa conversões e operações no navegador usando `BigInt`; os demais laboratórios são marcados explicitamente como planejados.
+Esta é a interface de desenvolvimento do simulador de lógica digital. A aplicação está em transição: a bancada atual permite selecionar portas lógicas, alternar entradas binárias e consultar tabelas verdade. Ela ainda não edita circuitos conectados nem chama o motor C17.
 
 ## Requisitos
 
-- Node.js 20 ou superior.
-- npm 10 ou superior.
+- Node.js 22 (versão usada no CI).
+- npm compatível com Node.js 22.
+- CMake e compilador C17 para desenvolver o motor em `../../engine`.
 
 ## Desenvolvimento
 
-Na raiz do repositório:
-
 ```bash
 cd apps/web
-npm install
+npm ci
 npm run dev
 ```
-
-O Vite escuta em `127.0.0.1`. A interface de desenvolvimento normalmente fica disponível em `http://127.0.0.1:5173`.
 
 ## Verificação
 
@@ -26,24 +23,17 @@ npm test
 npm run build
 ```
 
-## Organização
+## Organização ativa
 
-- `src/domain/`: operações numéricas puras, sem dependência de React.
-- `src/data/`: definições estáticas dos laboratórios e metadados de navegação.
-- `src/components/`: shell compartilhado, sidebar e topbar.
-- `src/labs/`: módulos funcionais isolados por laboratório.
-- `src/styles.css`: tokens visuais, temas e responsividade.
-- `src/main.tsx`: bootstrap da aplicação.
+- `src/components/`: shell visual e navegação.
+- `src/labs/logic/`: bancada inicial de portas lógicas.
+- `src/data/labs.ts`: definição do único laboratório ativo.
+- `src/styles.css`: tokens, responsividade e estilos do simulador.
 
-O domínio numérico não importa React. O estado de tema pertence ao shell visual e não compartilha estado, eventos ou dependências com agentes de IA.
+## Integração com o motor
 
-## Limites desta entrega
+O motor C17 está em `engine/`. A integração via ABI estável ainda não foi concluída. Até essa integração, a prévia de UI calcula apenas portas binárias simples no cliente e não deve ser tratada como autoridade de simulação.
 
-- Não existe backend FastAPI integrado.
-- Não existe persistência de projetos ou experimentos.
-- Não existe execução de código C, Assembly ou binários.
-- Os demais laboratórios ainda não estão implementados.
-- O cliente HTTP será introduzido junto com um contrato de API revisado e seguro. Não configure endpoints fictícios.
-- As operações BigInt usam semântica de inteiros com sinal e extensão de sinal; não simulam automaticamente registradores de largura fixa.
+## Fora do escopo ativo
 
-A API de inspeção de artefatos permanece bloqueada pela Issue #2 até a conclusão dos testes de fronteira/fuzzing e revisão de segurança.
+O conversor numérico e os laboratórios genéricos da fundação Web anterior não fazem parte da navegação do produto atual. Seu código permanece no histórico e não deve ser importado por módulos novos.
