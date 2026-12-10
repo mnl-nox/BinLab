@@ -33,7 +33,7 @@ Implemente `Y = (A AND B) OR C`, introduza um erro de conexão de propósito, id
 ## Referências
 - [All About Circuits — Digital Circuits textbook](https://www.allaboutcircuits.com/textbook/digital/)
 - [Nand2Tetris — Hardware projects](https://www.nand2tetris.org/)
-- Livro: Wakerly, *Digital Design: Principles and Practices*.
+- Livro: Wakerly, *Digital Design: Principles and Practices*; Mano & Ciletti, *Digital Design*, análise e projeto de circuitos combinacionais/sequenciais.
 - Livro: Mano & Ciletti, *Digital Design*.
 
 **Limitação atual do BinLab:** rastreamento visual e breakpoints de simulação ainda estão no roadmap.
