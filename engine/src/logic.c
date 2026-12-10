@@ -110,6 +110,7 @@ bl_logic_value bl_gate_evaluate(bl_gate_type type,
             return saw_unknown ? BL_UNKNOWN : (parity ? BL_LOW : BL_HIGH);
         default:
             (void)saw_high;
+            if (status != NULL) *status = BL_ERR_INVALID_GATE;
             return BL_UNKNOWN;
     }
 }
