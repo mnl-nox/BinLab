@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "tauri:dev": "cd ../desktop && ../web/node_modules/.bin/tauri dev --config src-tauri/tauri.conf.json",
-    "tauri:build": "cd ../desktop && ../web/node_modules/.bin/tauri build --config src-tauri/tauri.conf.json"
+    "tauri:build": "cd ../desktop && ../web/node_modules/.bin/tauri build --config src-tauri/tauri.conf.json",
+    "tauri:bundle:linux": "cd ../desktop && ../web/node_modules/.bin/tauri bundle --config src-tauri/tauri.conf.json --bundles deb,rpm,appimage,pacman"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.0",
