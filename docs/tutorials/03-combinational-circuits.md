@@ -18,7 +18,7 @@ O motor BinLab valida IDs, referências e pinos, rejeita múltiplos drivers em u
 3. Clique no pino `OUT` de A; depois clique em `IN 0` da AND.
 4. Repita para B em `IN 1`.
 5. Clique em **Simular circuito**.
-6. Alterne uma entrada e execute novamente. No desktop, o grafo é enviado ao motor C17; no navegador, o avaliador TypeScript é uma prévia.
+6. Clique na entrada para percorrer LOW, HIGH e UNKNOWN; execute novamente. No desktop, o grafo é enviado ao motor C17; no navegador, o avaliador TypeScript é uma prévia.
 
 ## Laboratório
 
