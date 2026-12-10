@@ -1,6 +1,6 @@
-# Documentos legais
+# Documentação legal
 
-- [Licenciamento](LICENSING.md): licença MIT, escopo, atribuição e dependências de terceiros.
-- [Política de privacidade](PRIVACY.md): tratamento de dados da versão atual 0.3.1.
+- [Licenciamento](LICENSING.md): código, marca, dependências e referências didáticas.
+- [Privacidade](PRIVACY.md): processamento local, site institucional e serviços externos.
 
-A política de privacidade cobre a aplicação Python atual, não funcionalidades Web/API/Tauri ainda não implementadas. O contato do mantenedor para privacidade está publicado na política. Atualize-a antes de habilitar coleta, sincronização, analytics, contas, IA remota ou qualquer transmissão de dados.
+Revise estes documentos antes de adicionar persistência, permissões de arquivos, rede, telemetria, contas, atualizações automáticas ou serviços remotos.
