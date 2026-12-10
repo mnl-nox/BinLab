@@ -35,10 +35,10 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Decisão de concentrar o produto no simulador lógico.
 - [x] Decisão de preservar o código legado e seu histórico.
 - [x] Branch de trabalho dedicada criada.
-- [ ] Atualizar a navegação para expor somente o simulador.
-- [ ] Atualizar site, marca e documentação pública.
+- [x] Atualizar a navegação para expor somente o simulador.
+- [x] Atualizar site, marca e documentação pública.
 - [ ] Aprovar ADR do motor C e fronteira de integração.
-- [ ] Implementar motor combinacional C17.
+- [x] Implementar protótipo inicial do motor combinacional C17; validação CI completa pendente após atualização da branch.
 - [ ] Implementar elementos sequenciais e clock.
 - [ ] Entregar editor visual e animações.
 - [ ] Validar pacotes desktop Linux em ambientes limpos.
