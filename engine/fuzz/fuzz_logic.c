@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #define FUZZ_COMPONENTS 16u
 #define FUZZ_WIRES 64u
@@ -48,7 +49,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
     if (status == BL_OK) {
         for (size_t i = 0; i < component_count; ++i) {
             if (components[i].output < BL_LOW || components[i].output > BL_UNKNOWN) {
-                __builtin_trap();
+                abort();
             }
             for (size_t pin = 0; pin < components[i].input_count; ++pin) {
                 if (components[i].inputs[pin] < BL_LOW ||
