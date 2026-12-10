@@ -117,7 +117,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 
 ## Código legado preservado
 
-A primeira versão do BinLab continha ferramentas de conversão numérica, CLI/GUI Python, leitor estático de artefatos e uma fundação Web. Esses componentes não definem mais o produto ativo. Foram movidos para [archive/legacy-python](archive/legacy-python/) e não são dependências do simulador. O histórico Git original também permanece disponível.
+A primeira versão do BinLab continha ferramentas de conversão numérica, CLI/GUI Python, leitor estático de artefatos e uma fundação Web. Esses componentes não definem mais o produto ativo. Foram movidos para [archive/legacy-python](archive/legacy-python/) e os ativos visuais antigos para `archive/legacy-assets/`; não são dependências do simulador. O histórico Git original também permanece disponível.
 
 ## Licença e autoria
 
