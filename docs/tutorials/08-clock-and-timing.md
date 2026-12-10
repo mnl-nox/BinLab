@@ -29,5 +29,6 @@ Se T=10 ms, qual é a frequência? Em que intervalo o dado deve estar estável p
 - [All About Circuits — Serial-in, Serial-out Shift Register (timing, setup and hold)](https://www.allaboutcircuits.com/textbook/digital/chpt-12/serial-in-serial-out-shift-register/)
 - [All About Circuits — Edge-triggered Flip-Flops](https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops/)
 - [Neso Academy — Digital Electronics playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm)
+- Livro: Mano & Ciletti, *Digital Design*, análise de circuitos síncronos; Wakerly, *Digital Design: Principles and Practices*, temporização e parâmetros de flip-flops.
 
 **Limitação atual do BinLab:** o motor inicial é combinacional. Clock, setup/hold, atrasos e diagramas temporais ainda não estão implementados.
