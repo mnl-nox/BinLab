@@ -1,71 +1,20 @@
-name: Build and publish Linux release
+name: Simulator release (gated)
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  release:
-    name: Validate, package and publish Linux release
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
+  release-gate:
+    name: Release readiness gate
+    runs-on: ubuntu-latest
     steps:
-      - name: Check out tagged source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.13"
-      - name: Install package, tests and packager
+      - name: Explain release gate
         run: |
-          python -m pip install --upgrade pip build
-          python -m pip install ".[test]" "pyinstaller==6.16.0"
-          sudo apt-get update
-          sudo apt-get install -y ruby ruby-dev rpm desktop-file-utils xvfb xauth
-          sudo gem install --no-document fpm
-      - name: Compile sources and tests
-        run: python -m compileall -q src tests
-      - name: Verify package import
-        run: python -c "import binlab; print(binlab.__version__)"
-      - name: Run unit and property-based tests
-        run: python -m unittest discover -s tests -v
-      - name: Verify release tag
-        run: |
-          package_version="$(python -c 'import binlab; print(binlab.__version__)')"
-          if [ "v${package_version}" != "$GITHUB_REF_NAME" ]; then
-            echo "Release tag $GITHUB_REF_NAME does not match package version v${package_version}."
-            exit 1
-          fi
-      - name: Build source and wheel distributions
-        run: python -m build
-      - name: Build Linux packages
-        run: |
-          desktop-file-validate packaging/linux/binlab.desktop
-          bash packaging/build-linux.sh
-      - name: Install Debian package and smoke-test desktop launch
-        run: |
-          sudo apt-get install -y ./dist/*.deb
-          expected_version="v$(python -c 'import binlab; print(binlab.__version__)')"
-          printf '0\n' | /usr/bin/binlab | grep -F "$expected_version"
-          set +e
-          xvfb-run -a timeout 8s /usr/bin/binlab-gui
-          gui_status=$?
-          set -e
-          if [ "$gui_status" -ne 124 ]; then
-            echo "GUI smoke test failed or exited unexpectedly (status=$gui_status)." >&2
-            exit 1
-          fi
-      - name: Publish or update GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
-          fi
+          echo "::error::The legacy Python/Tkinter release pipeline is retired."
+          echo "A simulator release is blocked until the desktop host, C engine integration,"
+          echo "Linux packages, security audit, documentation and acceptance suite are complete."
+          echo "See docs/ROADMAP.md for the release criteria."
+          exit 1
