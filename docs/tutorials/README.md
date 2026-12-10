@@ -1,19 +1,19 @@
 # Tutoriais e referências
 
-Esta seção será organizada pela sequência didática do simulador. Os links abaixo são materiais de referência; não são conteúdo incorporado ao BinLab. Respeite licenças e direitos autorais dos autores e plataformas.
+Esta trilha acompanha somente as funcionalidades previstas para o BinLab Digital Logic Simulator. Cada módulo apresenta objetivos, fundamentos, prática, verificação e fontes externas. Os tutoriais são materiais originais do projeto; livros e vídeos permanecem sob os direitos de seus autores e provedores.
 
-## Sequência prevista
+## Módulos
 
-1. Bits, níveis lógicos e álgebra booleana.
-2. Portas AND, OR, NOT, NAND, NOR, XOR e XNOR.
-3. Tabelas verdade e simplificação de expressões.
-4. Circuitos combinacionais e propagação.
-5. Half adder, full adder e somadores em cascata.
-6. Multiplexadores, demultiplexadores e decodificadores.
-7. Latches, flip-flops e registradores.
-8. Clock, bordas, setup/hold e diagramas temporais.
-9. ALU introdutória e integração de blocos.
-10. Depuração de circuitos e análise de falhas.
+1. [Níveis lógicos e portas fundamentais](01-logic-levels-and-gates.md)
+2. [Álgebra booleana e tabelas verdade](02-boolean-algebra.md)
+3. [Circuitos combinacionais e propagação](03-combinational-circuits.md)
+4. [Half adder, full adder e somadores](04-adders.md)
+5. [Multiplexadores, demultiplexadores e decodificadores](05-mux-decoders.md)
+6. [Latches e flip-flops](06-latches-flip-flops.md)
+7. [Registradores e contadores](07-registers.md)
+8. [Clock, propagação e diagramas temporais](08-clock-and-timing.md)
+9. [ALU introdutória](09-basic-alu.md)
+10. [Depuração e análise de circuitos](10-circuit-debugging.md)
 
 ## Livros
 
@@ -21,14 +21,11 @@ Esta seção será organizada pela sequência didática do simulador. Os links a
 - David Money Harris e Sarah L. Harris — *Digital Design and Computer Architecture*. Integra lógica digital com datapaths e arquitetura; consulte a edição disponível no catálogo da editora.
 - [John F. Wakerly — *Digital Design: Principles and Practices*](https://www.wakerly.org/DDPP/). Página do autor com informações da 5ª edição, errata e recursos associados.
 
-Consulte bibliotecas, editoras e catálogos locais para edições, disponibilidade e ISBN. O projeto não distribui cópias dos livros.
-
 ## Aulas e materiais abertos
 
-- [Nandland — Digital Logic](https://nandland.com/): tutoriais e projetos de lógica digital em linguagem acessível.
-- [All About Circuits — Digital Circuits](https://www.allaboutcircuits.com/textbook/digital/): livro-texto online de acesso aberto.
-- [Neso Academy — Digital Electronics (playlist)](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm): aulas em vídeo sobre sinais, álgebra booleana, portas e circuitos digitais.
+- [Neso Academy — Digital Electronics (playlist)](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm): série de aulas sobre sinais, álgebra booleana, portas e circuitos digitais.
 - [Neso Academy — Introduction to Digital Electronics](https://www.youtube.com/watch?v=2xXErGeeb_Q): aula introdutória sobre sistemas e subsistemas digitais.
+- [All About Circuits — Digital Circuits](https://www.allaboutcircuits.com/textbook/digital/): livro-texto online de acesso aberto.
 - [Nand2Tetris](https://www.nand2tetris.org/): curso e materiais para construir uma hierarquia computacional a partir de portas lógicas.
 
 ## Política editorial
