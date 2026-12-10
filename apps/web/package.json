@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tauri:dev": "tauri dev --config ../desktop/src-tauri/tauri.conf.json",
-    "tauri:build": "tauri build --config ../desktop/src-tauri/tauri.conf.json"
+    "tauri:dev": "cd ../desktop && ../web/node_modules/.bin/tauri dev --config src-tauri/tauri.conf.json",
+    "tauri:build": "cd ../desktop && ../web/node_modules/.bin/tauri build --config src-tauri/tauri.conf.json"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.0",
