@@ -21,9 +21,9 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 0 | Auditoria e definição de produto | Escopo, ADRs, threat model, arquitetura e baseline documentados |
 | 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C versionada e testada |
 | 2 | Componentes sequenciais | Latches, flip-flops, registradores, clock e atualização por borda |
-| 3 | Editor de circuitos | Canvas, componentes, fios, pinos, seleção, edição e validação de conexões |
-| 4 | Integração motor/UI | Adaptador tipado, simulação interativa e estados consistentes |
-| 5 | Animações e timing | Propagação visual, timeline, diagramas temporais e inspeção |
+| 3 | Editor de circuitos | Canvas combinacional básico concluído; drag-and-drop, snap, seleção, undo/redo e debugger ainda pendentes |
+| 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
+| 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
 | 6 | Circuitos de referência | Somadores, mux/demux, decodificadores e ALU introdutória |
 | 7 | Projetos e tutoriais | Exemplos, documentação didática, import/export com schema versionado |
 | 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
@@ -39,8 +39,8 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Atualizar site, marca e documentação pública.
 - [x] Registrar ADR do motor C e fronteira de integração (protótipo C ABI).
 - [x] Registrar ADR Tauri 2 e estratégia de distribuição Linux.
-- [x] Criar scaffold Tauri 2, link estático C17 e comando de simulação de porta única; editor de grafo e integração completa pendentes.
-- [x] Integrar a bancada desktop ao motor C17 por DTOs tipados e ABI C; teste XOR e múltiplos drivers aprovados no CI.
+- [x] Criar scaffold Tauri 2, link estático C17, host Rust e comando de simulação combinacional de grafos.
+- [x] Integrar o editor de grafos desktop ao motor C17 por DTOs tipados e ABI C; teste XOR, múltiplos drivers e verificação cruzada com prévia aprovados no CI.
 - [x] Versionar lockfiles npm e Cargo; CI usa `npm ci` e `cargo test --locked`.
 - [x] Adicionar harness libFuzzer e smoke test de 10 s para o motor C17.
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
@@ -48,7 +48,8 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Entregar editor visual de grafos combinacionais, conexão por pinos, remoção de componentes/fios e simulação desktop via C17.
 - [x] Adicionar animação de fios ativos na bancada/editor com respeito a `prefers-reduced-motion`.
 - [ ] Evoluir editor com drag-and-drop, seleção, snap-to-grid, undo/redo e debugger visual.
-- [ ] Validar instaladores Flatpak, DEB e RPM em ambientes limpos; o shell Tauri e a integração de porta única já passam no CI.
+- [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
+- [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
