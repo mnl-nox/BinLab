@@ -63,9 +63,10 @@ The selected target's native packaging tools must be installed. Building all for
 
 ## Build Flatpak
 
-After building the desktop binary with `bash scripts/build-linux.sh deb`, install Flatpak Builder and the GNOME 51 runtime/SDK from Flathub:
+After building the desktop binary with `bash scripts/build-linux.sh deb`, install Flatpak and Flatpak Builder, then add Flathub and install the GNOME 51 runtime/SDK:
 
 ```bash
+sudo apt install flatpak flatpak-builder
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform//51 org.gnome.Sdk//51
 bash scripts/build-flatpak.sh
