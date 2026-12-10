@@ -7,7 +7,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 ## Regras de governança
 
 1. O escopo ativo é exclusivamente lógica digital e circuitos digitais.
-2. Código legado é preservado no histórico; não entra como dependência no produto novo.
+2. Código legado é preservado em `archive/` e no histórico; não entra como dependência no produto novo.
 3. Cada etapa exige código, testes, documentação e critérios de aceite.
 4. A interface visual não implementa semântica do motor.
 5. O núcleo C não depende de UI, sistema operacional ou bibliotecas gráficas.
@@ -40,10 +40,13 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Registrar ADR do motor C e fronteira de integração (protótipo C ABI).
 - [x] Registrar ADR Tauri 2 e estratégia de distribuição Linux.
 - [x] Criar scaffold Tauri 2, link estático C17 e comando de simulação de porta única; editor de grafo e integração completa pendentes.
+- [x] Integrar a bancada desktop ao motor C17 por DTOs tipados e ABI C; teste XOR e múltiplos drivers aprovados no CI.
+- [x] Versionar lockfiles npm e Cargo; CI usa `npm ci` e `cargo test --locked`.
+- [x] Adicionar harness libFuzzer e smoke test de 10 s para o motor C17.
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
 - [ ] Implementar elementos sequenciais e clock.
-- [ ] Entregar editor visual e animações.
-- [ ] Implementar e validar shell desktop Tauri 2, Flatpak, DEB e RPM em ambientes limpos.
+- [ ] Entregar editor visual de grafos e animações completas; a bancada de porta única já possui pulso visual com respeito a `prefers-reduced-motion`.
+- [ ] Validar instaladores Flatpak, DEB e RPM em ambientes limpos; o shell Tauri e a integração de porta única já passam no CI.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
@@ -58,7 +61,7 @@ A release estável exige, no mínimo:
 - Animações sincronizadas com o estado do motor, sem lógica paralela divergente.
 - Persistência versionada com validação de entrada e limites.
 - Testes de acessibilidade e interação por teclado.
-- Testes C com warnings estritos, ASan e UBSan; fuzzing dos parsers.
+- Testes C com warnings estritos, ASan e UBSan; fuzzing do motor e dos parsers quando forem implementados.
 - Build limpo e instalação real nos formatos e distribuições declarados.
 - Documentação de usuário, desenvolvedor, segurança, arquitetura e release atualizada.
 - Artefatos de release com SHA-256 e SBOM.
