@@ -126,10 +126,10 @@ jobs:
       - name: Install Clang and libFuzzer runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang libclang-rt-14-dev
+          sudo apt-get install -y clang-14 libfuzzer-14-dev
       - name: Build fuzz target
         run: |
-          clang -std=c17 -g -O1 -fno-omit-frame-pointer \
+          clang-14 -std=c17 -g -O1 -fno-omit-frame-pointer \
             -fsanitize=fuzzer,address,undefined \
             -I engine/include engine/src/logic.c engine/fuzz/fuzz_logic.c \
             -o /tmp/binlab-fuzz
