@@ -5,26 +5,31 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 ## Não lançado — transição para Digital Logic Simulator
 
 ### Produto e arquitetura
-- Redefinido o escopo ativo para simulador visual de lógica digital.
-- Preservado o código legado no histórico; funcionalidades anteriores deixam de ser promovidas como produto ativo.
-- Adicionado protótipo inicial do motor combinacional C17 com portas, estado UNKNOWN, validação de grafo e avaliação topológica.
-- Adicionada API C inicial e limites de componentes, fios e entradas.
-- Adicionados testes C para tabelas verdade, semântica UNKNOWN, ciclos e múltiplos drivers.
-- Adicionada documentação de arquitetura, ADR, escopo, API e estratégia de testes.
+- Redefinido o escopo ativo para o BinLab Digital Logic Simulator.
+- Movidos CLI, GUI Tkinter, leitor de artefatos, testes, empacotamento e documentação antiga para archive/.
+- Implementado motor combinacional C17 com portas fundamentais, semântica UNKNOWN, limites, validação de grafo, avaliação topológica e rejeição de ciclos/múltiplos drivers.
+- Criada ABI C inicial, com asserts de layout C/Rust e comandos Tauri tipados.
+- Implementado comando nativo simulate_combinational; testes Rust executam XOR e verificam rejeição de múltiplos drivers.
+- Criado editor visual de grafos combinacionais com entradas tri-state, paleta, conexões por pinos, remoção de componentes/fios e resultados por nó.
+- O desktop envia grafos ao motor C17; a Web usa avaliador TypeScript local como prévia.
+- Adicionado pulso animado nos fios ativos, com respeito a prefers-reduced-motion.
+- Adicionados testes TypeScript para tabelas XOR, propagação UNKNOWN, topologia, ciclos e múltiplos drivers.
 
-### Interface e identidade
-- Reduzida a navegação Web a um único simulador.
-- Adicionada bancada interativa inicial para portas lógicas e tabelas verdade; ainda não integrada ao motor C.
-- Atualizada a identidade visual para uma marca vetorial monocromática e minimalista.
-- Reescrito o site institucional para apresentar somente o simulador e suas referências didáticas.
+### Interface, tutoriais e identidade
+- Reduzida a navegação Web ao simulador e a dois modos: editor de circuitos e laboratório de portas.
+- Atualizada a marca para uma identidade vetorial monocromática minimalista/underground.
+- Reescrito o site institucional com layout minimalista e índice de dez tutoriais.
+- Criados dez módulos didáticos com exercícios, livros, autores e aulas de referência.
+- Atualizadas as políticas de privacidade/licenciamento para o modelo local-first.
 
-### CI e segurança
-- Adicionado job C17 com CMake, warnings estritos, AddressSanitizer e UndefinedBehaviorSanitizer.
-- Ajustado runner da matriz Python 3.8 para Ubuntu 22.04.
-- Removido do CI o empacotamento Linux da aplicação Python/Tkinter legada.
-- Bloqueado o pipeline antigo de release e removido o workflow de auto-publicação de feature releases para impedir publicar pacotes legados como versão do simulador.
-- Arquivados os scripts e metadados de empacotamento Python/Tkinter fora da árvore ativa.
-
+### CI, segurança e supply chain
+- Adicionado job C17 com CMake, warnings estritos, ASan e UBSan.
+- Adicionado harness libFuzzer e smoke test de 10 s para entradas inválidas e grafos aleatórios.
+- Adicionado job Tauri 2 em Ubuntu 22.04 com cargo test --locked e teste da ABI C.
+- Versionados package-lock.json e Cargo.lock; CI usa npm ci e cargo test --locked.
+- Configurado Dependabot para GitHub Actions, npm e Cargo.
+- Fixadas Actions externas em SHAs completos e mantidas permissões de PR read-only.
+- Removidos workflows de release e auto-publicação da geração Python/Tkinter; nenhum release do simulador foi publicado.
 ## 0.3.2 — 2026-11-04 (geração legada)
 
 A versão 0.3.2 pertence à geração anterior do BinLab, composta por CLI/GUI Python, leitor estático de artefatos e fundação Web numérica. Ela não é uma release do Digital Logic Simulator.
