@@ -196,3 +196,18 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
 .reset-button { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:8px 0; color:var(--muted); background:transparent; border:0; font-size:11px; }
 .reset-button:hover { color:var(--text); }
 @media(max-width:600px) { .logic-stage { grid-template-columns:minmax(92px,1fr) 22px 90px 22px 60px; gap:2px; }.signal-switch { min-width:0; padding:9px 6px; flex-direction:column; align-items:flex-start; }.signal-switch strong { font-size:8px; }.gate-symbol svg { max-width:90px; }.output-indicator { padding:10px 3px; } }
+
+
+@keyframes binlab-signal-travel {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.logic-wire i.wire-active {
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 42%, var(--accent) 58%, transparent 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 10px color-mix(in srgb,var(--accent) 55%,transparent);
+  animation: binlab-signal-travel .85s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logic-wire i.wire-active { animation: none; background: var(--accent); }
+}
