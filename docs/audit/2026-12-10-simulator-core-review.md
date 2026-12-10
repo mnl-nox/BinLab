@@ -54,7 +54,9 @@ Esta revisão não é auditoria independente, análise formal, fuzzing de longo 
 
 - O motor C17 com índice de IDs, listas de adjacência e testes transacionais compilou e passou no job C17 com ASan/UBSan.
 - Execução GitHub Actions `48573912278` (commit `ea75687cd21554dfe7df39bc7a0a58551c214c9f`): C17, testes/build Web, validação HTML/referências locais do site e regressão Python 3.8/3.13 concluídos com sucesso.
-- A UI continua sendo uma prévia e não um editor completo; não há integração C/UI.
+- Execução `48578503450` (commit `945c0070cbed992208333a8c12c1fc920844dea2`): host Tauri, testes Rust e simulação XOR/múltiplos drivers através da ABI C passaram; lockfiles npm/Cargo foram gerados e versionados.
+- Execução `48579510965` (commit `a43abe26554db1773d76040b3e5363760ef2344f`): job C17 libFuzzer smoke (10 s) compilou e passou; C17, Web, site e regressão Python também passaram. O job desktop ainda estava em andamento no momento desta revisão.
+- A UI tem bancada de uma porta e animação básica de fluxo de sinal; ainda não há editor de grafos completo, sequencial ou debugger visual.
 
 ## Conclusão
 
