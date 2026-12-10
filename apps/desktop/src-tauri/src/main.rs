@@ -122,7 +122,9 @@ fn simulate_combinational(
     wires: Vec<WireInput>,
 ) -> Result<SimulationResult, String> {
     if components.is_empty() || components.len() > MAX_COMPONENTS {
-        return Err(format!("Component count must be between 1 and {MAX_COMPONENTS}."));
+        return Err(format!(
+            "Component count must be between 1 and {MAX_COMPONENTS}."
+        ));
     }
     if wires.len() > MAX_WIRES {
         return Err(format!("Wire count exceeds {MAX_WIRES}."));
@@ -131,13 +133,21 @@ fn simulate_combinational(
     let mut native_components = Vec::with_capacity(components.len());
     for component in components {
         if component.input_count > MAX_GATE_INPUTS {
-            return Err(format!("Component {} exceeds the input pin limit.", component.id));
+            return Err(format!(
+                "Component {} exceeds the input pin limit.",
+                component.id
+            ));
         }
         let value = match component.value {
             Some(0) => 0,
             Some(1) => 1,
             Some(2) | None => 2,
-            Some(other) => return Err(format!("Invalid logic value {other} for component {}.", component.id)),
+            Some(other) => {
+                return Err(format!(
+                    "Invalid logic value {other} for component {}.",
+                    component.id
+                ));
+            }
         };
         native_components.push(CComponent {
             id: component.id,
@@ -218,17 +228,50 @@ mod tests {
     #[test]
     fn native_host_evaluates_xor_through_c_abi() {
         let components = vec![
-            ComponentInput { id: 1, kind: "INPUT".into(), input_count: 0, value: Some(1) },
-            ComponentInput { id: 2, kind: "INPUT".into(), input_count: 0, value: Some(0) },
-            ComponentInput { id: 3, kind: "XOR".into(), input_count: 2, value: None },
-            ComponentInput { id: 4, kind: "OUTPUT".into(), input_count: 1, value: None },
+            ComponentInput {
+                id: 1,
+                kind: "INPUT".into(),
+                input_count: 0,
+                value: Some(1),
+            },
+            ComponentInput {
+                id: 2,
+                kind: "INPUT".into(),
+                input_count: 0,
+                value: Some(0),
+            },
+            ComponentInput {
+                id: 3,
+                kind: "XOR".into(),
+                input_count: 2,
+                value: None,
+            },
+            ComponentInput {
+                id: 4,
+                kind: "OUTPUT".into(),
+                input_count: 1,
+                value: None,
+            },
         ];
         let wires = vec![
-            WireInput { source_id: 1, destination_id: 3, destination_pin: 0 },
-            WireInput { source_id: 2, destination_id: 3, destination_pin: 1 },
-            WireInput { source_id: 3, destination_id: 4, destination_pin: 0 },
+            WireInput {
+                source_id: 1,
+                destination_id: 3,
+                destination_pin: 0,
+            },
+            WireInput {
+                source_id: 2,
+                destination_id: 3,
+                destination_pin: 1,
+            },
+            WireInput {
+                source_id: 3,
+                destination_id: 4,
+                destination_pin: 0,
+            },
         ];
-        let result = simulate_combinational(components, wires).expect("C engine should evaluate XOR");
+        let result =
+            simulate_combinational(components, wires).expect("C engine should evaluate XOR");
         assert_eq!(result.engine_abi_version, 1);
         assert_eq!(result.values.iter().find(|v| v.id == 4).unwrap().value, 1);
     }
@@ -236,13 +279,36 @@ mod tests {
     #[test]
     fn native_host_rejects_multiple_drivers() {
         let components = vec![
-            ComponentInput { id: 1, kind: "INPUT".into(), input_count: 0, value: Some(1) },
-            ComponentInput { id: 2, kind: "INPUT".into(), input_count: 0, value: Some(0) },
-            ComponentInput { id: 3, kind: "NOT".into(), input_count: 1, value: None },
+            ComponentInput {
+                id: 1,
+                kind: "INPUT".into(),
+                input_count: 0,
+                value: Some(1),
+            },
+            ComponentInput {
+                id: 2,
+                kind: "INPUT".into(),
+                input_count: 0,
+                value: Some(0),
+            },
+            ComponentInput {
+                id: 3,
+                kind: "NOT".into(),
+                input_count: 1,
+                value: None,
+            },
         ];
         let wires = vec![
-            WireInput { source_id: 1, destination_id: 3, destination_pin: 0 },
-            WireInput { source_id: 2, destination_id: 3, destination_pin: 0 },
+            WireInput {
+                source_id: 1,
+                destination_id: 3,
+                destination_pin: 0,
+            },
+            WireInput {
+                source_id: 2,
+                destination_id: 3,
+                destination_pin: 0,
+            },
         ];
         let error = simulate_combinational(components, wires).unwrap_err();
         assert!(error.contains("multiple drivers"));
