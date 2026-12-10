@@ -10,7 +10,7 @@
 | Pacman | Arch Linux and AUR workflows | .tar.gz containing PKGBUILD and .SRCINFO |
 | Flatpak | Distribution-independent sandboxed installation | Planned; separate manifest and runtime validation required |
 
-The Tauri bundler supports DEB, RPM, AppImage and Pacman. Pacman output is an AUR-ready source package, not a prebuilt .pkg.tar.zst. Flatpak is not a native Tauri bundle target and will be maintained separately.
+The Tauri bundler supports DEB, RPM, AppImage and Pacman. Pacman output is an AUR-ready source package, not a prebuilt .pkg.tar.zst. Flatpak is not a native Tauri bundle target and is defined separately in `packaging/flatpak/` using the GNOME 51 runtime, which includes WebKitGTK.
 
 ## Build host
 
@@ -60,6 +60,18 @@ bash scripts/build-linux.sh pacman
 ```
 
 The selected target's native packaging tools must be installed. Building all formats on one host requires all relevant tools.
+
+## Build Flatpak
+
+After building the desktop binary with `bash scripts/build-linux.sh all`, install Flatpak Builder and the GNOME 51 runtime/SDK from Flathub:
+
+```bash
+flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
+flatpak-builder --force-clean --repo=flatpak-repo flatpak-build packaging/flatpak/org.binlab.simulator.yml
+flatpak build-bundle flatpak-repo BinLab.flatpak org.binlab.simulator stable
+```
+
+Install locally with `flatpak install --user ./BinLab.flatpak`. The manifest grants only IPC, Wayland/X11 display and GPU access; filesystem and network permissions are not requested by the current app.
 
 ## Installation and validation
 
