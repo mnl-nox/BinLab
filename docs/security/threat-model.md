@@ -1,71 +1,59 @@
-# Modelo de ameaças — BinLab local-first
+# Threat model — BinLab Digital Logic Simulator
 
 ## Escopo
 
-O BinLab inspeciona dados binários e fontes fornecidas pelo usuário. A evolução adicionará um servidor HTTP local, interface Web/Desktop e persistência. O modelo considera entradas não confiáveis, processos locais e origens Web potencialmente hostis.
+Este modelo cobre o simulador de circuitos digitais local-first: motor C17, fronteira de integração, UI, projetos serializados, armazenamento local e pipeline de distribuição. Não descreve mais a arquitetura do antigo leitor de artefatos Python.
 
 ## Ativos
 
-- Arquivos e diretórios do usuário.
-- Integridade do ambiente e do processo BinLab.
-- Dados locais de projetos e experimentos.
-- Segredos de sessão e configuração.
-- Disponibilidade do serviço local.
+- Integridade do processo e do motor C.
+- Projetos locais e dados de circuitos do usuário.
+- Disponibilidade do simulador e integridade dos resultados.
+- Integridade dos binários, dependências e metadados de release.
 
-## Atores e ameaças
+## Fronteiras de confiança
+
+1. Arquivo de projeto importado → parser de projeto.
+2. UI TypeScript → adaptador nativo/WASM.
+3. Adaptador → ABI pública C.
+4. Ferramentas de build e dependências → artefatos instaláveis.
+5. Site e documentação → links externos de referência.
+
+## Ameaças e controles
 
 | Ameaça | Cenário | Controle requerido |
 |---|---|---|
-| Arquivo malformado | Parser recebe entrada truncada ou hostil | Limites de tamanho, validação estrita e testes fuzz |
-| DoS local | Arquivo enorme ou endereço HEX esparso causa alocação excessiva | Limites de bytes, endereços, memória e tempo |
-| Execução indireta | Entrada controla comando externo | subprocess com argv, sem shell, opções validadas e timeout |
-| Acesso a arquivos | Caminho manipulado alcança arquivos fora do escopo | Seleção explícita, normalização e política de acesso |
-| CSRF/DNS rebinding | Site externo tenta acessar serviço em loopback | Token por sessão, validação Host/Origin, CORS restrito e proteção CSRF |
-| Exposição de serviço | API escuta em interface pública | Bind loopback por padrão e firewall não presumido |
-| Vazamento em logs | Tokens, conteúdo de arquivo ou caminhos sensíveis são registrados | Redação e minimização de logs |
-| Supply chain | Dependência ou action comprometida | Dependências mínimas, versões controladas, revisão e auditoria |
+| Corrupção de memória | Ponteiro, contagem ou índice inválido chega à ABI | Validação integral, ownership explícito, ASan/UBSan |
+| DoS por grafo | Projeto contém milhares de componentes, fios ou ciclos | Limites rígidos, algoritmo iterativo e orçamento de eventos |
+| Grafo malformado | IDs duplicados, referências inexistentes ou pinos inválidos | Validação estrutural antes da avaliação |
+| Resultado incorreto | Ordem não determinística ou estado sequencial aplicado parcialmente | Semântica formal, ordenação estável e atualização simultânea |
+| Multiple-driver | Dois componentes dirigem a mesma entrada | Rejeição com diagnóstico explícito |
+| Parser hostil | Projeto serializado contém payload excessivo ou profundamente aninhado | Schema versionado, limites de bytes/profundidade/itens |
+| Execução arbitrária | Projeto tenta embutir scripts ou macros | Formato declarativo; nenhum executor de conteúdo |
+| Supply chain | Dependência ou ação CI comprometida | Dependências controladas, SHA fixo, permissões mínimas, SBOM |
+| Pacote adulterado | Binário alterado em espelho ou transporte | SHA-256, proveniência e assinatura quando disponível |
 
-## Limites do leitor de artefatos
+## Controles já presentes no protótipo C
 
-| Entrada/operação | Limite |
-|---|---:|
-| Fonte C/Assembly | 2 MiB |
-| Arquivo binário | 8 MiB |
-| Texto HEX/Intel HEX | 4 MiB |\n| Linhas/registros HEX | 65.536 |
-| Saída decodificada HEX | 1 MiB |
-| Lacuna Intel HEX entre registros | 64 KiB |
-| Strings ASCII retornadas | 30, com até 160 caracteres cada |
-| Saída combinada do objdump | 64 KiB durante a drenagem dos pipes |
-| Timeout do objdump | 20 segundos |
-| Sequência binária analisada | 4096 bits |
-| Operandos inteiros das operações | 4096 bits |
-| Largura do NOT | 4096 bits |
-| Distância de shift | 4096 posições |
-| Texto numérico | 4096 dígitos |
+- API usa enumerações e status codes explícitos.
+- Limites iniciais: 4.096 componentes, 16.384 fios e 8 entradas por componente.
+- Validação de IDs duplicados, referências, pinos e múltiplos drivers.
+- Avaliação combinacional topológica e rejeição de ciclos.
+- CI compila com warnings estritos e sanitizers.
 
-Os limites são constantes internas do código, não parâmetros controláveis por entrada não confiável. Leitura de arquivos é limitada no próprio fluxo de leitura (limite + 1), e não apenas por uma verificação posterior de tamanho.
+Esses controles ainda não constituem auditoria completa. O protótipo não implementa estado sequencial, clock, atrasos, resolução de barramentos, parser de projetos ou integração com a UI.
 
-O parser Intel HEX limita o número de linhas/registros a 65.536, exige EOF único e terminal, valida contagem, checksum, endereço e campos dos tipos de registro suportados, rejeita sobreposição e não materializa intervalos esparsos acima dos limites. A reconstrução final é uma região contígua limitada a 1 MiB.
+## Requisitos antes do release
 
-O subprocesso usa argv sem shell, stdin fechado, ambiente reduzido, timeout e drenagem concorrente de stdout/stderr com teto combinado de memória. O limite de saída não depende de truncamento posterior a capture_output.
+1. Fuzzing da ABI e do parser de projetos.
+2. Testes de limites e comportamento sob pressão de memória.
+3. Testes de determinismo e regressão dos circuitos de referência.
+4. Revisão de ownership e lifecycle na fronteira nativa.
+5. Revisão de permissões do desktop host.
+6. Validação de instalação e atualização em distribuições Linux declaradas.
+7. SBOM, checksums e proveniência dos artefatos.
+8. Revisão de segurança independente antes de declarar o motor estável.
 
-## Requisitos de segurança
+## Limites residuais
 
-1. Nunca executar artefatos importados automaticamente.
-2. Limitar tamanho de arquivos, conteúdo decodificado, saída de subprocessos e tempo de execução.
-3. Invocar ferramentas externas sem shell e com argumentos validados.
-4. Não aceitar bind público por padrão.
-5. Autenticar todas as rotas não públicas; CORS sozinho não é autenticação.
-6. Validar Host e Origin para serviço loopback.
-7. Não persistir tokens em código, URLs, logs ou repositório.
-8. Usar permissões mínimas no Tauri e no GitHub Actions.
-9. Não expor traceback, segredo, caminho interno ou dados do usuário em respostas HTTP.
-10. Adicionar testes de abuso para parsers, rotas e integração com subprocessos.
-
-## Validação e limites residuais
-
-A suíte de regressão cobre entradas excessivas, endereços esparsos, EOF, checksum, tipos, sobreposição, strings, tipos de runtime e flood/timeout de subprocesso. Testes determinísticos de abuso não substituem fuzzing contínuo nem revisão independente.
-
-O leitor permanece estático: não executa nem compila os arquivos importados. A API não deve expor o leitor até que a suíte completa e a matriz de Python suportada passem no CI e a revisão da implementação seja concluída.
-
-Este documento é um modelo inicial, não uma certificação nem uma garantia de segurança. Deve ser revisado a cada novo laboratório e fronteira de execução.
+A lógica de três estados do protótipo é uma abstração digital; não modela tensões analógicas, metastabilidade, atrasos físicos, setup/hold, tri-state ou comportamento elétrico de famílias lógicas. O simulador não substitui ferramentas de verificação formal, SPICE ou validação de hardware físico.
