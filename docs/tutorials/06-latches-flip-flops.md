@@ -31,5 +31,7 @@ Por que um latch pode mudar durante todo o intervalo de enable ativo, enquanto u
 - [All About Circuits — The D Latch](https://www.allaboutcircuits.com/textbook/digital/chpt-10/d-latch/)
 - [All About Circuits — Edge-triggered Latches: Flip-Flops](https://www.allaboutcircuits.com/textbook/digital/chpt-10/edge-triggered-latches-flip-flops/)
 - [All About Circuits — The S-R Latch](https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch/)
+- [Neso Academy — capítulo 8: Flip Flops](https://www.nesoacademy.org/ec/05-digital-electronics)
+- [Nand2Tetris — Project 3: Memory e DFF](https://www.nand2tetris.org/project03)
 - [Neso Academy — Introduction to D Flip-Flop](https://www.youtube.com/watch?v=dnfXXpW7tIw)
 - Livro: Mano & Ciletti, *Digital Design*, capítulo de lógica sequencial; Wakerly, *Digital Design: Principles and Practices*, seção de storage elements.
