@@ -56,7 +56,7 @@ jobs:
           node-version: "22"
       - name: Install Web dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Run Web domain tests
         working-directory: apps/web
         run: npm test
@@ -115,47 +115,7 @@ jobs:
       - name: Check Rust formatting
         run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
       - name: Test desktop host and linked C ABI
-        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
-      - name: Upload generated lockfiles for review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: generated-lockfiles
-          path: |
-            apps/web/package-lock.json
-            apps/desktop/src-tauri/Cargo.lock
-          if-no-files-found: error
-
-  commit-generated-lockfiles:
-    name: Commit generated lockfiles (maintenance branch only)
-    needs: desktop-host
-    if: github.event_name == 'push' && github.ref == 'refs/heads/project/digital-logic-simulator'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out maintenance branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: project/digital-logic-simulator
-      - name: Download lockfile artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: generated-lockfiles
-          path: .
-      - name: Commit lockfiles if changed
-        run: |
-          mkdir -p apps/web apps/desktop/src-tauri
-          cp web/package-lock.json apps/web/package-lock.json
-          cp desktop/src-tauri/Cargo.lock apps/desktop/src-tauri/Cargo.lock
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/package-lock.json apps/desktop/src-tauri/Cargo.lock
-          if git diff --cached --quiet; then
-            echo "Lockfiles already match the generated dependency graph."
-            exit 0
-          fi
-          git commit -m "build: add reproducible npm and cargo lockfiles"
-          git push origin HEAD:project/digital-logic-simulator
+        run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
 
   fuzz-smoke:
     name: C17 libFuzzer smoke test
