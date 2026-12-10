@@ -116,3 +116,11 @@ jobs:
         run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
       - name: Test desktop host and linked C ABI
         run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+      - name: Upload generated lockfiles for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: generated-lockfiles
+          path: |
+            apps/web/package-lock.json
+            apps/desktop/src-tauri/Cargo.lock
+          if-no-files-found: error
