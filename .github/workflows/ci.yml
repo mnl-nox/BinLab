@@ -156,3 +156,24 @@ jobs:
           fi
           git commit -m "build: add reproducible npm and cargo lockfiles"
           git push origin HEAD:project/digital-logic-simulator
+
+  fuzz-smoke:
+    name: C17 libFuzzer smoke test
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Clang and libFuzzer runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang libclang-rt-14-dev
+      - name: Build fuzz target
+        run: |
+          clang -std=c17 -g -O1 -fno-omit-frame-pointer \
+            -fsanitize=fuzzer,address,undefined \
+            -I engine/include engine/src/logic.c engine/fuzz/fuzz_logic.c \
+            -o /tmp/binlab-fuzz
+      - name: Run bounded fuzz smoke
+        run: |
+          mkdir -p /tmp/binlab-corpus
+          /tmp/binlab-fuzz -max_total_time=10 -max_len=256 /tmp/binlab-corpus
