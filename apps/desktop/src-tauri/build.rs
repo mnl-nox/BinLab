@@ -1,7 +1,7 @@
 fn main() {
     cc::Build::new()
         .file("../../../engine/src/logic.c")
-        .include("../../engine/include")
+        .include("../../../engine/include")
         .std("c17")
         .warnings(true)
         .extra_warnings(true)
