@@ -35,6 +35,8 @@ Explique por que a avaliação topológica funciona em DAGs e por que um ciclo e
 
 ## Referências e aulas
 - [All About Circuits — Digital Circuits textbook](https://www.allaboutcircuits.com/textbook/digital/)
+- [Nand2Tetris — Project 1: Boolean Logic](https://www.nand2tetris.org/project01)
+- [Neso Academy — capítulo 7: Combinational Circuits](https://www.nesoacademy.org/ec/05-digital-electronics)
 - [Nand2Tetris — Hardware construction](https://www.nand2tetris.org/)
 - [Neso Academy — Digital Electronics playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm)
 - Livro: Harris & Harris, *Digital Design and Computer Architecture*.
