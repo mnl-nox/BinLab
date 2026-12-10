@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "tauri:dev": "tauri dev --config ../desktop/src-tauri/tauri.conf.json",
+    "tauri:build": "tauri build --config ../desktop/src-tauri/tauri.conf.json"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.0",
@@ -25,6 +27,7 @@
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
     "postcss": "8.5.23",
-    "autoprefixer": "10.4.20"
+    "autoprefixer": "10.4.20",
+    "@tauri-apps/cli": "2.13.0"
   }
 }
