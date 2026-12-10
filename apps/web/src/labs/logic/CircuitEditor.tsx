@@ -338,7 +338,7 @@ export default function CircuitEditor() {
           {components.every((component) => component.kind !== "OUTPUT") && <p className="empty-connections">Adicione um componente OUTPUT para observar o resultado.</p>}
         </section>
       </div>
-      <p className="circuit-footnote">Limite visual atual: 128 componentes. O motor nativo aceita até 4.096 componentes e 16.384 fios. A prévia Web é destinada a circuitos didáticos pequenos.</p>
+      <p className="circuit-footnote">Limite visual atual: 128 componentes. O motor nativo aceita até 4.096 componentes e 16.384 fios. A prévia Web é destinada a circuitos didáticos pequenos. A animação segue a ordem topológica, não representa atraso elétrico físico.</p>
     </div>
   );
 }
