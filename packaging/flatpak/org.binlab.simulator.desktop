@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=BinLab
+Comment=Digital logic and circuit simulator
+Exec=binlab
+Icon=org.binlab.simulator
+Terminal=false
+Type=Application
+Categories=Education;Science;Development;
+StartupWMClass=binlab
