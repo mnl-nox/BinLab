@@ -35,5 +35,7 @@ NOT possui uma única entrada: 0→1 e 1→0. AND só produz 1 se todas as entra
 
 ## Referências
 - [All About Circuits — Digital Signals and Gates](https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates/)
+- [Neso Academy — trilha oficial, capítulos 1 e 5](https://www.nesoacademy.org/ec/05-digital-electronics)
+- [Nand2Tetris — Project 1: Boolean Logic](https://www.nand2tetris.org/project01)
 - [Neso Academy — Digital Electronics playlist](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm)
 - Livro: Mano & Ciletti, *Digital Design*, capítulo sobre lógica digital.
