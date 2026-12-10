@@ -64,7 +64,7 @@ O motor C será independente de React, filesystem, rede e toolkit gráfico. A in
 
 ```bash
 cd apps/web
-npm ci
+npm install
 npm run dev
 ```
 
