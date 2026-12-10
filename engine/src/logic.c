@@ -3,6 +3,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+_Static_assert(sizeof(bl_gate_type) == sizeof(int), "C gate enum ABI mismatch");
+_Static_assert(sizeof(bl_logic_value) == sizeof(int), "C logic enum ABI mismatch");
+_Static_assert(sizeof(bl_status) == sizeof(int), "C status enum ABI mismatch");
+_Static_assert(sizeof(bl_component) == 48u, "bl_component ABI layout changed");
+_Static_assert(sizeof(bl_wire) == 12u, "bl_wire ABI layout changed");
+_Static_assert(sizeof(bl_diagnostic) == 12u, "bl_diagnostic ABI layout changed");
+
 typedef struct bl_component_ref {
     uint32_t id;
     size_t index;
