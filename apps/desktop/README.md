@@ -26,7 +26,7 @@ cd ../desktop/src-tauri
 cargo test
 ```
 
-Para executar em desenvolvimento, use o Tauri CLI 2 a partir de `apps/desktop/src-tauri`.
+Instale o Tauri CLI 2 uma vez (`cargo install tauri-cli --version '^2'`). Para executar em desenvolvimento, rode `cargo tauri dev` a partir de `apps/desktop/src-tauri`. Para build desktop, use `cargo tauri build` após ativar e validar o bundler.
 
 ## Integração C
 
