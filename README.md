@@ -107,6 +107,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 - [Escopo e critérios de aceite](docs/PRODUCT-SCOPE.md)
 - [Arquitetura do simulador](docs/architecture/digital-logic-simulator.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Plano de releases](docs/RELEASE-PLAN.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
