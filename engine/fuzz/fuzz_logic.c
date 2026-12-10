@@ -34,7 +34,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
     }
 
     for (size_t i = 0; i < wire_count; ++i) {
-        wires[i].source_id = (uint32_t)(data[offset++] % component_count) + 1u;
+        wires[i].source_id = (uint32_t)(data[offset++] % (component_count + 2u)) + 1u;
         wires[i].destination_id = (uint32_t)(data[offset++] % component_count) + 1u;
         wires[i].destination_pin = (uint8_t)(data[offset++] % 12u);
     }
