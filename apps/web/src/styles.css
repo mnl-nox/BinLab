@@ -325,3 +325,5 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
 @media(prefers-reduced-motion:reduce) {
   .circuit-wire-active { animation:none; stroke-dasharray:none; }
 }
+
+.node-input-value.is-unknown { border-color:#d19b42; color:#d19b42; }
