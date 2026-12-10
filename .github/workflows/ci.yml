@@ -129,6 +129,28 @@ jobs:
       - name: Build Tauri desktop binary without installer
         working-directory: apps/web
         run: npm run tauri:build -- --no-bundle
+      - name: Build Linux installer formats
+        working-directory: apps/web
+        run: npm run tauri:bundle:linux
+      - name: Validate generated Linux packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_dir="apps/desktop/src-tauri/target/release/bundle"
+          deb="$(find "$bundle_dir/deb" -maxdepth 1 -name '*.deb' -print -quit)"
+          rpm="$(find "$bundle_dir/rpm" -maxdepth 1 -name '*.rpm' -print -quit)"
+          appimage="$(find "$bundle_dir/appimage" -maxdepth 1 -name '*.AppImage' -o -name '*.appimage' -print -quit)"
+          pacman="$(find "$bundle_dir/pacman" -maxdepth 1 -name '*.tar.gz' -print -quit)"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          dpkg-deb --info "$deb"
+          rpm -qp --requires "$rpm"
+          tar -tzf "$pacman" | grep -q 'PKGBUILD'
+      - name: Upload Linux package artifacts for validation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: binlab-linux-packages
+          path: apps/desktop/src-tauri/target/release/bundle/
+          if-no-files-found: error
       - name: Upload generated lockfiles for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
