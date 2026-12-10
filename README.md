@@ -86,7 +86,10 @@ npm ci
 npm run tauri:dev
 # Binário desktop sem gerar instalador:
 npm run tauri:build -- --no-bundle
+npm run tauri:bundle:linux
 ```
+
+Build completo e dependências por distro: [docs/packaging/linux.md](docs/packaging/linux.md). Script único: `bash scripts/build-linux.sh all`.
 
 O Tauri CLI 2.13.0 está fixado como dependência de desenvolvimento e o lockfile é versionado.
 
