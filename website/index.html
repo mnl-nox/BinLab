@@ -54,7 +54,7 @@
           <a class="minimal-button primary" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Explorar o projeto <span>↗</span></a>
           <a class="minimal-text-link" href="#learn">Começar a aprender <span>↓</span></a>
         </div>
-        <div class="hero-meta"><span>LOCAL-FIRST</span><span>ENGINE EM C17</span><span>LINUX DESKTOP</span></div>
+        <div class="hero-meta"><span>LOCAL-FIRST</span><span>ENGINE EM C17</span><span>LINUX DESKTOP TARGET</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="circuit-grid"></div>
@@ -91,7 +91,7 @@
       <div class="feature-grid">
         <article><span>01</span><h3>Logic gates</h3><p>AND, OR, NOT, NAND, NOR, XOR e XNOR com semântica documentada.</p></article>
         <article><span>02</span><h3>Circuit builder</h3><p>Canvas, componentes, pinos, conexões e inspeção estrutural.</p></article>
-        <article><span>03</span><h3>Signal animation</h3><p>Propagação visual sincronizada com o estado real do motor.</p></article>
+        <article><span>03</span><h3>Signal animation</h3><p>Pulsos visuais nos fios ativos após a simulação; temporização real está em desenvolvimento.</p></article>
         <article><span>04</span><h3>Sequential logic</h3><p>Latches, flip-flops, registradores, clock e diagramas temporais.</p></article>
       </div>
       <p class="feature-note">Os itens acima representam o escopo do produto. Recursos ainda não implementados serão identificados como planejados dentro da aplicação.</p>
@@ -105,9 +105,10 @@
       </div>
       <div class="resource-list">
         <article><div><span>BOOK / 01</span><h3>M. Morris Mano & Michael D. Ciletti</h3><p>Digital Design — álgebra booleana, circuitos combinacionais e sequenciais.</p></div><a href="https://www.pearson.com/en-gb/subject-catalog/p/Mano-Digital-Design-e-Book-Global-Edition-6th-Edition/P200000004916" target="_blank" rel="noopener noreferrer">Pearson ↗</a></article>
-        <article><div><span>BOOK / 02</span><h3>John F. Wakerly</h3><p>Digital Design: Principles and Practices — fundamentos, temporização e projeto digital.</p></div><a href="https://www.wakerly.org/DDPP/" target="_blank" rel="noopener noreferrer">Página do autor ↗</a></article>
+        <article><div><span>BOOK / 02</span><h3>Sarah L. Harris & David Money Harris</h3><p>Digital Design and Computer Architecture — lógica combinacional, sequencial e blocos digitais.</p></div><a href="https://www.sciencedirect.com/book/9780128200643/digital-design-and-computer-architecture" target="_blank" rel="noopener noreferrer">Elsevier ↗</a></article>
+        <article><div><span>BOOK / 03</span><h3>John F. Wakerly</h3><p>Digital Design: Principles and Practices — fundamentos, temporização e projeto digital.</p></div><a href="https://www.wakerly.org/DDPP/" target="_blank" rel="noopener noreferrer">Página do autor ↗</a></article>
         <article><div><span>OPEN TEXTBOOK</span><h3>All About Circuits</h3><p>Texto aberto com capítulos de portas lógicas, álgebra booleana, somadores, multiplexadores e circuitos sequenciais.</p></div><a href="https://www.allaboutcircuits.com/textbook/digital/" target="_blank" rel="noopener noreferrer">Ler online ↗</a></article>
-        <article><div><span>VIDEO COURSE</span><h3>Neso Academy — Digital Electronics</h3><p>Playlist de aulas sobre sinais digitais, álgebra booleana, portas, circuitos combinacionais e sequenciais.</p></div><a href="https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm" target="_blank" rel="noopener noreferrer">Assistir playlist ↗</a></article>
+        <article><div><span>VIDEO COURSE</span><h3>Neso Academy — Digital Electronics</h3><p>Playlist de aulas sobre sinais digitais, álgebra booleana, portas, circuitos combinacionais e sequenciais.</p></div><a href="https://www.nesoacademy.org/ec/05-digital-electronics" target="_blank" rel="noopener noreferrer">Ver capítulos ↗</a></article>
         <article><div><span>PROJECT COURSE</span><h3>Nand2Tetris</h3><p>Construa uma hierarquia computacional a partir de portas lógicas e componentes básicos.</p></div><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener noreferrer">Acessar curso ↗</a></article>
       </div>
       <div class="tutorial-index">
@@ -131,11 +132,11 @@
         <p>O motor C17 concentra a semântica de simulação. A interface apresenta e edita o circuito, mas não é autoridade sobre o resultado lógico.</p>
       </div>
       <div class="architecture-flow">
-        <div><span>01 / PRESENTATION</span><strong>React · TypeScript</strong><small>Canvas, inspector, timeline</small></div>
+        <div><span>01 / PRESENTATION</span><strong>React · TypeScript</strong><small>Editor, ports, visual feedback</small></div>
         <i>↓</i>
-        <div><span>02 / ADAPTER</span><strong>Stable C ABI</strong><small>Validation, snapshots, errors</small></div>
+        <div><span>02 / DESKTOP HOST</span><strong>Tauri 2 · Rust</strong><small>IPC, typed DTOs, FFI boundary</small></div>
         <i>↓</i>
-        <div><span>03 / SIMULATION CORE</span><strong>C17</strong><small>Graph, logic, state, events</small></div>
+        <div><span>03 / SIMULATION CORE</span><strong>C17</strong><small>Graph validation, logic, evaluation</small></div>
       </div>
     </section>
 
