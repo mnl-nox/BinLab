@@ -45,7 +45,9 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Adicionar harness libFuzzer e smoke test de 10 s para o motor C17.
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
 - [ ] Implementar elementos sequenciais e clock.
-- [ ] Entregar editor visual de grafos e animações completas; a bancada de porta única já possui pulso visual com respeito a `prefers-reduced-motion`.
+- [x] Entregar editor visual de grafos combinacionais, conexão por pinos, remoção de componentes/fios e simulação desktop via C17.
+- [x] Adicionar animação de fios ativos na bancada/editor com respeito a `prefers-reduced-motion`.
+- [ ] Evoluir editor com drag-and-drop, seleção, snap-to-grid, undo/redo e debugger visual.
 - [ ] Validar instaladores Flatpak, DEB e RPM em ambientes limpos; o shell Tauri e a integração de porta única já passam no CI.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
