@@ -34,7 +34,7 @@ A versão inicial não implementa alta impedância, resolução de barramento, a
 
 A entrada é composta por arrays de componentes e fios. IDs são referências estáveis dentro do grafo, não índices de array. O motor verifica referências, IDs duplicados, tipos, aridade, pinos, múltiplos drivers e ciclos.
 
-A avaliação combinacional usa ordenação topológica. Circuitos com ciclos são rejeitados no MVP; feedback sequencial será suportado por uma etapa própria com estado e clock, não por exceção no algoritmo combinacional.
+A avaliação combinacional cria um índice ordenado de IDs e listas de adjacência limitadas, valida todas as entradas e constrói a ordem topológica antes de alterar os valores de simulação. Circuitos com ciclos são rejeitados no MVP; feedback sequencial será suportado por uma etapa própria com estado e clock, não por exceção no algoritmo combinacional. Falhas de validação estrutural preservam os valores de saída anteriores.
 
 ## Limites iniciais
 
