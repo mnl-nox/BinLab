@@ -32,7 +32,7 @@ npm run build
 
 ## Integração com o motor
 
-O motor C17 está em `engine/`. No desktop Tauri, a bancada de porta única chama `simulate_combinational` pela ABI C e usa o resultado nativo. No navegador, a bancada permanece como prévia local em TypeScript. A integração do grafo completo e do editor ainda não está concluída.
+O motor C17 está em `engine/`. No desktop Tauri, a bancada e o editor visual combinacional chamam `simulate_combinational` pela ABI C e usam o resultado nativo. No navegador, a bancada e o editor usam o avaliador local TypeScript como prévia. A integração de lógica sequencial e temporização ainda não está concluída.
 
 ## Fora do escopo ativo
 
