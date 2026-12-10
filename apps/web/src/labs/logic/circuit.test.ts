@@ -29,10 +29,14 @@ describe("combinational circuit domain", () => {
   });
 
   it("evaluates all XOR input combinations", () => {
-    expect(evaluateCircuit(...Object.values(xorCircuit(0, 0)) as [CircuitComponent[], CircuitWire[]]).values[4]).toBe(0);
-    expect(evaluateCircuit(...Object.values(xorCircuit(0, 1)) as [CircuitComponent[], CircuitWire[]]).values[4]).toBe(1);
-    expect(evaluateCircuit(...Object.values(xorCircuit(1, 0)) as [CircuitComponent[], CircuitWire[]]).values[4]).toBe(1);
-    expect(evaluateCircuit(...Object.values(xorCircuit(1, 1)) as [CircuitComponent[], CircuitWire[]]).values[4]).toBe(0);
+    const outputFor = (a: 0 | 1, b: 0 | 1) => {
+      const circuit = xorCircuit(a, b);
+      return evaluateCircuit(circuit.components, circuit.wires).values[4];
+    };
+    expect(outputFor(0, 0)).toBe(0);
+    expect(outputFor(0, 1)).toBe(1);
+    expect(outputFor(1, 0)).toBe(1);
+    expect(outputFor(1, 1)).toBe(0);
   });
 
   it("uses controlling values with UNKNOWN", () => {
