@@ -27,6 +27,6 @@ Não publique detalhes de uma vulnerabilidade explorável em issue pública. Use
 
 ## Estado
 
-O motor C17 inicial está em desenvolvimento e possui testes de portas, grafo, ciclos e múltiplos drivers. A API ainda não deve ser tratada como estabilizada; clock, elementos sequenciais, parser de projeto, integração desktop e auditoria independente permanecem pendentes.
+O motor C17 combinacional inicial possui testes de portas, grafo, ciclos, múltiplos drivers e fuzz smoke. O desktop Tauri já integra a simulação combinacional por ABI C; a API ainda não deve ser tratada como estabilizada. Clock, elementos sequenciais, parser/persistência de projetos, empacotamento Linux e auditoria independente permanecem pendentes.
 
 Consulte [docs/security/threat-model.md](docs/security/threat-model.md) para o modelo de ameaças atualizado.
