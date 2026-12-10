@@ -1,38 +1,27 @@
 # Licenciamento e propriedade intelectual
 
-## Licença do projeto
+## Código-fonte
 
-O BinLab está distribuído sob a licença **MIT**. O texto juridicamente aplicável é o arquivo [LICENSE](../../LICENSE), que deve acompanhar cópias e redistribuições do software.
+O código do BinLab Digital Logic Simulator é distribuído sob a licença **MIT**. O texto aplicável está em [LICENSE](../../LICENSE) e deve acompanhar cópias e redistribuições.
 
-A MIT permite uso, cópia, modificação, distribuição, sublicenciamento e venda, desde que o aviso de copyright e o texto da licença sejam preservados. O software é fornecido “como está”, sem garantias, conforme o texto integral da licença.
+## Identidade visual
 
-## Escopo
+Os ativos de marca em `branding/` e `website/assets/` são disponibilizados sob **Creative Commons Attribution 4.0 International (CC BY 4.0)**, conforme [branding/LICENSE](../../branding/LICENSE). Atribuição recomendada: “BinLab logo — mnl-nox, CC BY 4.0”. A licença não concede direitos de marca ou endosso.
 
-A intenção atual é aplicar a MIT ao código-fonte e à documentação do repositório, salvo indicação explícita em contrário em um arquivo ou diretório. Marcas, nomes e logotipos não concedem, por si só, direito de associação ou endosso. Conteúdo de terceiros mantém a licença definida por seus respectivos titulares.
+## Dependências
 
-## Dependências e ferramentas externas
+O projeto utiliza ferramentas e bibliotecas de terceiros na interface Web, shell desktop e motor nativo. Antes de cada release, a lista exata de dependências transitivas deve ser obtida do lockfile e incluída em SBOM SPDX ou CycloneDX. Cada licença deve ser verificada a partir do repositório oficial e do pacote efetivamente distribuído.
 
-- O runtime Python atual usa biblioteca padrão.
-- GNU `objdump` é uma ferramenta externa opcional; sua licença e distribuição são independentes da licença do BinLab.
-- Dependências futuras de frontend, backend, desktop, fontes, ícones e datasets devem ter licença compatível revisada antes da inclusão.
-- Toda dependência adicionada deve ser registrada com versão, origem e licença. Para distribuições, gerar inventário de componentes (SBOM) e incluir avisos de terceiros quando necessário.
+Nenhuma licença de dependência deve ser inferida apenas pelo nome do projeto. Avisos de terceiros devem acompanhar os pacotes quando exigidos.
 
-## Atribuição
+## Conteúdo didático
 
-O titular identificado pelo mantenedor é **Manoel E. S. S (mnl-nox)**. O aviso de copyright do projeto consta no arquivo [LICENSE](../../LICENSE).
+Livros, vídeos e materiais externos citados nos tutoriais não são incorporados ao repositório. Os links são referências; direitos autorais e termos de uso permanecem com seus autores e provedores. Diagramas, exercícios e textos originais do BinLab seguem a licença aplicável ao repositório, salvo indicação específica.
 
-Essa atribuição identifica o titular declarado para o projeto; ela não elimina direitos de terceiros sobre contribuições externas, dependências, marcas ou conteúdos que mantenham seus próprios avisos e licenças. Contribuições externas devem ser aceitas somente quando o autor tiver direito de licenciá-las sob os termos aplicáveis.
+## Contribuições
 
-## Política para contribuições
+Contribuidores devem ter direito de licenciar suas alterações sob MIT e preservar avisos de terceiros. O projeto não adota CLA neste momento. Conteúdo copiado de livros, vídeos, cursos ou outros projetos não deve ser incluído sem permissão ou licença compatível.
 
-Ao submeter uma contribuição, o autor deve ter direito de licenciá-la sob MIT e preservar avisos de terceiros. O projeto não adota CLA neste momento; isso deve ser revisto se houver necessidade de relicenciamento ou governança institucional.
+## Estado
 
-## Identificadores e contato
-
-- Licença SPDX: `MIT`.
-- Arquivo de licença: `LICENSE`.
-- Titular declarado: Manoel E. S. S (`mnl-nox`).
-- Contato do mantenedor: [ghostnether28@gmail.com](mailto:ghostnether28@gmail.com).
-- Versão atual do pacote na auditoria: `0.3.1`.
-
-Este documento é informativo e não substitui aconselhamento jurídico. A titularidade de contribuições externas e os avisos de terceiros devem ser revisados antes de uma distribuição comercial ou institucional.
+O simulador ainda não tem release estável. A geração Python/Tkinter anterior está preservada em `archive/legacy-python/` e não é a linha de produto ativa.
