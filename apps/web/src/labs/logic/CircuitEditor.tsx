@@ -176,7 +176,8 @@ export default function CircuitEditor() {
           components: nativeComponents,
           wires: nativeWires,
         });
-        values = Object.fromEntries(native.values.map((item) => [item.id, item.value]));
+        values = {};
+        for (const item of native.values) values[item.id] = item.value;
         setStatus("Motor C17 conectado · ABI " + native.engineAbiVersion);
       } else {
         values = evaluateCircuit(components, wires).values;
