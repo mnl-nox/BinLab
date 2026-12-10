@@ -229,7 +229,7 @@ export default function CircuitEditor() {
               const destination = componentById.get(wire.destinationId);
               if (!source || !destination) return null;
               const sx = source.x + 178;
-              const sy = source.y + 46;
+              const sy = source.y + 103;
               const dx = destination.x;
               const dy = portY(destination, wire.destinationPin);
               const curve = Math.max(44, (dx - sx) * 0.42);
