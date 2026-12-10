@@ -43,7 +43,12 @@ A arquitetura separa interface, domínio de circuitos, motor de simulação e in
 ```text
 React / TypeScript UI
   ├── Circuit editor, inspector, timeline and tutorials
-  └── Typed adapter
+  └── Typed Tauri commands
+        │ IPC
+        ▼
+Tauri 2 / Rust host
+  ├── lifecycle and platform integration
+  └── narrow C FFI adapter
         │ stable C ABI
         ▼
 C17 simulation core
@@ -51,9 +56,6 @@ C17 simulation core
   ├── combinational evaluation
   ├── sequential state and clock
   └── deterministic event scheduling
-        │
-        ├── Native desktop host
-        └── WebAssembly target (when justified and validated)
 ```
 
 O motor C será independente de React, filesystem, rede e toolkit gráfico. A interface não implementará regras elétricas/lógicas críticas. A fronteira nativa será pequena, versionada, validada e coberta por testes. Decisões finais de desktop e distribuição serão registradas em ADRs após protótipo de build.
