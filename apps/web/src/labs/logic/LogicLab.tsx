@@ -163,7 +163,7 @@ export default function LogicLab() {
             <BookOpen size={18}/>
             <div>
               <strong>Motor C17 e prévia Web</strong>
-              <p>No desktop, a saída selecionada é calculada pelo motor C17 por meio da ABI nativa. No navegador, a bancada usa cálculo local de portas binárias. O editor de circuitos conectados, estados sequenciais e temporização ainda estão em desenvolvimento.</p>
+              <p>No desktop, a bancada de porta isolada e o editor visual combinacional enviam grafos ao motor C17 pela ABI nativa. No navegador, a bancada usa cálculo local. Latches, flip-flops, registradores, clock, temporização e debugger ainda estão em desenvolvimento.</p>
               {engineError && <p className="engine-error">Falha nativa: {engineError}</p>}
             </div>
           </div>
