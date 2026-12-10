@@ -13,7 +13,7 @@ O simulador começa uma linha de versões própria. A versão legada 0.3.2 não 
 | Versão | Marco | Critérios |
 |---|---|---|
 | 0.1.0-alpha | Primeiro entregável funcional completo | Portas, editor de grafos, combinacional e sequencial, somadores, mux/demux, decodificadores, ALU introdutória, clock, timing diagrams, animações, tutoriais e persistência/import/export |
-| 0.2.0-beta | Feature freeze e validação de distribuição | Testes de referência, acessibilidade, benchmarks, fuzzing prolongado, Tauri host, Flatpak/DEB/RPM/AppImage validados em ambientes limpos |
+| 0.2.0-beta | Feature freeze e validação de distribuição | Testes de referência, acessibilidade, benchmarks, fuzzing prolongado, Tauri host, Flatpak/DEB/RPM/AppImage/Pacman validados em ambientes limpos |
 | 1.0.0 | Release estável desktop Linux | Auditoria independente, SBOM/proveniência, assinatura, checksums, documentação de instalação/atualização/rollback e matriz de compatibilidade |
 
 Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e evidência de testes.
@@ -36,7 +36,7 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 
 - Código-fonte versionado e arquivo source.
 - Flatpak como formato principal.
-- DEB e RPM para sistemas compatíveis.
+- DEB, RPM e Pacman para sistemas compatíveis.
 - AppImage apenas se a dependência WebKitGTK puder ser validada de ponta a ponta.
 - Checksums SHA-256, SBOM e metadados de proveniência.
 - Notas de release e instruções de atualização/desinstalação.
