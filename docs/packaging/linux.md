@@ -92,3 +92,12 @@ AppImage is not automatically independent of system libraries. Build against the
 ## Release gate
 
 CI package generation is a validation artifact, not a public release. No package is considered supported until clean-install and launch smoke tests pass on its target distribution. Flatpak, signing, SBOM and provenance remain release blockers.
+
+
+## Referências oficiais
+
+- [Tauri — Linux prerequisites](https://v2.tauri.app/start/prerequisites/)
+- [Tauri — distribution and bundle workflow](https://v2.tauri.app/distribute/)
+- [Tauri — AppImage baseline and limitations](https://v2.tauri.app/distribute/appimage/)
+- [Tauri — Flatpak packaging](https://v2.tauri.app/distribute/flatpak/)
+- [Flatpak — available runtimes](https://docs.flatpak.org/en/latest/available-runtimes.html)
