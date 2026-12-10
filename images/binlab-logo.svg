@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" role="img" aria-labelledby="title desc">
-  <title id="title">BL</title>
-  <desc id="desc">Monograma BL em azul escuro.</desc>
-  <text x="90" y="94" fill="#174EA6" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" letter-spacing="-7" text-anchor="middle">BL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
+  <title id="title">BinLab — Digital Logic Simulator</title>
+  <desc id="desc">Minimal monochrome circuit mark and BinLab wordmark.</desc>
+  <g fill="none" stroke="#f4f4f0" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M20 18h72v92H20z"/>
+    <path d="M36 42h20v20H36zM56 52h18M46 62v22h28"/>
+    <circle cx="36" cy="42" r="4" fill="#f4f4f0" stroke="none"/>
+    <circle cx="74" cy="52" r="4" fill="#f4f4f0" stroke="none"/>
+    <circle cx="74" cy="84" r="4" fill="#f4f4f0" stroke="none"/>
+    <path d="M20 34h-8m8 18h-8m8 18h-8m8 18h-8M92 34h8m-8 18h8m-8 18h8m-8 18h8"/>
+  </g>
+  <text x="124" y="76" fill="#f4f4f0" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="750" letter-spacing="-3">BINLAB</text>
+  <text x="128" y="101" fill="#a1a1aa" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="4">DIGITAL LOGIC SIMULATOR</text>
 </svg>
