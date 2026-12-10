@@ -39,7 +39,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Atualizar site, marca e documentação pública.
 - [x] Registrar ADR do motor C e fronteira de integração (protótipo C ABI).
 - [x] Registrar ADR Tauri 2 e estratégia de distribuição Linux.
-- [x] Criar scaffold Tauri 2 com link estático do motor C17; build de integração pendente.
+- [x] Criar scaffold Tauri 2, link estático C17 e comando de simulação de porta única; editor de grafo e integração completa pendentes.
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
 - [ ] Implementar elementos sequenciais e clock.
 - [ ] Entregar editor visual e animações.
