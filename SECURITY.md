@@ -1,13 +1,32 @@
-# Política de segurança
+# Política de segurança — BinLab Digital Logic Simulator
 
 ## Reporte responsável
 
-Não publique detalhes de uma vulnerabilidade explorável em issue pública. Abra um reporte privado pelos recursos de Security Advisories do GitHub deste repositório, quando habilitados. Inclua versão/commit afetado, impacto, pré-condições e passos mínimos para reproduzir sem dados de terceiros.
+Não publique detalhes de uma vulnerabilidade explorável em issue pública. Use GitHub Security Advisories quando habilitado ou o canal privado de contato definido nas configurações do repositório. Inclua versão/commit afetado, impacto, pré-condições e passos mínimos para reproduzir sem dados de terceiros.
 
-## Escopo de segurança
+## Superfícies em escopo
 
-O BinLab deve tratar arquivos e entradas externas como não confiáveis. A inspeção é estática por padrão. Não execute arquivos importados automaticamente.
+- Motor de simulação C17 e sua API pública.
+- Adaptadores entre C e a interface.
+- Parser e serialização de projetos de circuito.
+- UI Web/Desktop, armazenamento local e diálogos de arquivo.
+- Pipeline de build, dependências, artefatos e publicação.
 
-## Suporte
+## Requisitos obrigatórios
 
-Correções serão priorizadas conforme impacto, reprodutibilidade e versões mantidas. Até a publicação de uma política formal de versões suportadas, consulte o estado da branch principal e as releases disponíveis.
+1. Validar todos os ponteiros, enumerações, contagens, IDs e índices recebidos pela API C.
+2. Impor limites de componentes, fios, pinos, eventos, memória e tamanho de projeto.
+3. Não confiar em valores, grafos ou metadados fornecidos por arquivos importados.
+4. Não executar scripts, macros, binários ou conteúdo arbitrário carregado por um projeto.
+5. Não desserializar estruturas C diretamente de bytes externos.
+6. Compilar o núcleo com warnings estritos; executar ASan/UBSan e fuzzing nas fronteiras.
+7. Manter ownership de memória explícito na ABI.
+8. Restringir permissões do desktop host e dos workflows CI ao mínimo necessário.
+9. Não publicar pacotes até validar instalação, inicialização e encerramento em ambientes limpos.
+10. Documentar limitações, ameaças residuais e versões suportadas.
+
+## Estado
+
+O motor C17 inicial está em desenvolvimento e possui testes de portas, grafo, ciclos e múltiplos drivers. A API ainda não deve ser tratada como estabilizada; clock, elementos sequenciais, parser de projeto, integração desktop e auditoria independente permanecem pendentes.
+
+Consulte [docs/security/threat-model.md](docs/security/threat-model.md) para o modelo de ameaças atualizado.
