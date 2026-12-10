@@ -108,7 +108,7 @@ export default function CircuitEditor() {
   function toggleInput(id: number) {
     setComponents((current) => current.map((component) =>
       component.id === id
-        ? { ...component, value: component.value === 1 ? 0 : 1 }
+        ? { ...component, value: component.value === 0 ? 1 : component.value === 1 ? 2 : 0 }
         : component,
     ));
     invalidateSimulation("Entrada alterada · execute novamente");
@@ -258,7 +258,7 @@ export default function CircuitEditor() {
               </header>
               {component.kind === "INPUT" ? (
                 <button
-                  className={component.value === 1 ? "node-input-value is-high" : "node-input-value"}
+                  className={component.value === 1 ? "node-input-value is-high" : component.value === 2 ? "node-input-value is-unknown" : "node-input-value"}
                   onClick={() => toggleInput(component.id)}
                   aria-label={"Alternar entrada " + component.id}
                 >
