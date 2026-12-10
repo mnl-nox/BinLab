@@ -17,9 +17,9 @@ Esta seção será organizada pela sequência didática do simulador. Os links a
 
 ## Livros
 
-- M. Morris Mano e Michael D. Ciletti — *Digital Design*. Referência para álgebra booleana, circuitos combinacionais e sequenciais.
-- David Money Harris e Sarah L. Harris — *Digital Design and Computer Architecture*. Integra lógica digital com datapaths e arquitetura.
-- John F. Wakerly — *Digital Design: Principles and Practices*. Projeto e análise de circuitos digitais.
+- [M. Morris Mano e Michael D. Ciletti — *Digital Design*, 6ª edição (Pearson)](https://www.pearson.com/en-gb/subject-catalog/p/Mano-Digital-Design-e-Book-Global-Edition-6th-Edition/P200000004916). Referência para álgebra booleana, circuitos combinacionais e sequenciais.
+- David Money Harris e Sarah L. Harris — *Digital Design and Computer Architecture*. Integra lógica digital com datapaths e arquitetura; consulte a edição disponível no catálogo da editora.
+- [John F. Wakerly — *Digital Design: Principles and Practices*](https://www.wakerly.org/DDPP/). Página do autor com informações da 5ª edição, errata e recursos associados.
 
 Consulte bibliotecas, editoras e catálogos locais para edições, disponibilidade e ISBN. O projeto não distribui cópias dos livros.
 
@@ -27,7 +27,8 @@ Consulte bibliotecas, editoras e catálogos locais para edições, disponibilida
 
 - [Nandland — Digital Logic](https://nandland.com/): tutoriais e projetos de lógica digital em linguagem acessível.
 - [All About Circuits — Digital Circuits](https://www.allaboutcircuits.com/textbook/digital/): livro-texto online de acesso aberto.
-- [Neso Academy — Digital Electronics](https://www.youtube.com/@nesoacademy): aulas em vídeo sobre eletrônica digital.
+- [Neso Academy — Digital Electronics (playlist)](https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm): aulas em vídeo sobre sinais, álgebra booleana, portas e circuitos digitais.
+- [Neso Academy — Introduction to Digital Electronics](https://www.youtube.com/watch?v=2xXErGeeb_Q): aula introdutória sobre sistemas e subsistemas digitais.
 - [Nand2Tetris](https://www.nand2tetris.org/): curso e materiais para construir uma hierarquia computacional a partir de portas lógicas.
 
 ## Política editorial
