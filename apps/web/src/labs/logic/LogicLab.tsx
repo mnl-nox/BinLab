@@ -42,6 +42,7 @@ export default function LogicLab() {
     }
 
     let cancelled = false;
+    setNativeOutput(null);
     setEngineStatus("Motor C17 · simulando");
     setEngineError(null);
 
