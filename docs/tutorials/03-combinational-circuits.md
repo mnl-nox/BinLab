@@ -11,6 +11,15 @@ Um circuito combinacional é uma rede acíclica de componentes cuja saída depen
 
 O motor BinLab valida IDs, referências e pinos, rejeita múltiplos drivers em um pino e encontra uma ordem topológica para avaliar o grafo. Um ciclo combinacional não suportado é reportado, não executado em loop indefinido.
 
+## Laboratório no editor BinLab
+
+1. Abra a aba **Editor de circuitos**.
+2. O exemplo inicial contém duas entradas, uma AND e uma saída.
+3. Clique no pino `OUT` de A; depois clique em `IN 0` da AND.
+4. Repita para B em `IN 1`.
+5. Clique em **Simular circuito**.
+6. Alterne uma entrada e execute novamente. No desktop, o grafo é enviado ao motor C17; no navegador, o avaliador TypeScript é uma prévia.
+
 ## Laboratório
 
 Monte uma rede que calcule `Y = (A AND B) OR C`:
