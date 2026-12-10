@@ -22,7 +22,8 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 - Adicionado job C17 com CMake, warnings estritos, AddressSanitizer e UndefinedBehaviorSanitizer.
 - Ajustado runner da matriz Python 3.8 para Ubuntu 22.04.
 - Removido do CI o empacotamento Linux da aplicação Python/Tkinter legada.
-- Bloqueado o pipeline antigo de release para evitar publicar os pacotes legados como versão do simulador.
+- Bloqueado o pipeline antigo de release e removido o workflow de auto-publicação de feature releases para impedir publicar pacotes legados como versão do simulador.
+- Arquivados os scripts e metadados de empacotamento Python/Tkinter fora da árvore ativa.
 
 ## 0.3.2 — 2026-11-04 (geração legada)
 
