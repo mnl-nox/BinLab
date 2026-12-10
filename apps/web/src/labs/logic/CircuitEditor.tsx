@@ -174,21 +174,34 @@ export default function CircuitEditor() {
     }));
 
     try {
+      const preview = evaluateCircuit(components, wires);
       let values: Record<number, LogicValue>;
       if (desktop) {
         const native = await invoke<NativeSimulationResult>("simulate_combinational", {
           components: nativeComponents,
           wires: nativeWires,
         });
+        const nativeById = new Map<number, LogicValue>();
+        for (const item of native.values) nativeById.set(item.id, item.value);
         values = {};
-        for (const item of native.values) values[item.id] = item.value;
-        setStatus("Motor C17 conectado · ABI " + native.engineAbiVersion);
+        for (const component of components) {
+          const nativeValue = nativeById.get(component.id);
+          if (nativeValue === undefined || nativeValue !== preview.values[component.id]) {
+            throw new Error("C17/preview mismatch at component #" + component.id);
+          }
+          values[component.id] = nativeValue;
+        }
+        setStatus("Motor C17 conectado · ABI " + native.engineAbiVersion + " · verificação cruzada OK");
       } else {
-        values = evaluateCircuit(components, wires).values;
+        values = preview.values;
         setStatus("Prévia Web · grafo combinacional avaliado");
       }
+      const orderIndex = new Map(preview.order.map((id, index) => [id, index]));
+      const orderedWires = [...wires].sort(
+        (left, right) => (orderIndex.get(left.sourceId) ?? 0) - (orderIndex.get(right.sourceId) ?? 0),
+      );
       setResult(values);
-      setActiveWireIds(wires.map(wireKey));
+      setActiveWireIds(orderedWires.map(wireKey));
     } catch (simulationError) {
       setError(simulationError instanceof Error ? simulationError.message : String(simulationError));
       setStatus("Falha de simulação · verifique a topologia");
@@ -243,7 +256,7 @@ export default function CircuitEditor() {
                   key={wireKey(wire)}
                   d={"M " + sx + " " + sy + " C " + (sx + curve) + " " + sy + ", " + (dx - curve) + " " + dy + ", " + dx + " " + dy}
                   className={active ? "circuit-wire circuit-wire-active" : "circuit-wire"}
-                  style={{ animationDelay: (index * 90) + "ms" }}
+                  style={{ animationDelay: (activeWireIds.indexOf(wireKey(wire)) * 90) + "ms" }}
                 />
               );
             })}
