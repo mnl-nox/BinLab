@@ -52,3 +52,11 @@ cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZ
 cmake --build build/engine --parallel
 ctest --test-dir build/engine --output-on-failure
 ```
+
+## Integração desktop
+
+O host Tauri expõe `engine_abi_version` e `simulate_combinational`. O comando recebe DTOs JSON com `camelCase`, valida limites no lado Rust e converte os dados para estruturas `repr(C)`. O código C contém `_Static_assert` para tamanhos de enum e estruturas; o host Rust contém asserts de tamanho equivalentes para os tipos FFI.
+
+A UI não recebe nem manipula ponteiros. O host mantém os vetores temporários durante a chamada síncrona e retorna valores serializados. O teste Rust executa um XOR através da ABI real e verifica o resultado. A bancada de uma porta é a primeira integração; envio de grafos completos, sessão de simulação e eventos ainda estão pendentes.
+
+No navegador comum, a bancada usa uma prévia TypeScript local. Ela não deve ser confundida com o motor C nativo.
