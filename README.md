@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17 inicial e a bancada de portas/tabelas verdade já existem e passam no CI. O editor de circuitos, lógica sequencial, animações completas, integração nativa e instaladores Linux ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17 inicial e a bancada de portas/tabelas verdade já existem e passam no CI. A bancada desktop executa uma porta selecionada no motor C17 por Tauri; o editor de circuitos, lógica sequencial, animações completas e instaladores Linux ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
