@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binlab-legacy"
+description = "Archived legacy Python CLI, Tkinter and artifact reader; not part of the active BinLab simulator"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Manoel E. S. S", email = "ghostnether28@gmail.com" }]
+keywords = ["legacy", "archived", "education"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Education",
+  "Topic :: Utilities",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["hypothesis==6.98.3"]
+
+[project.urls]
+Homepage = "https://github.com/mnl-nox/BinLab"
+Repository = "https://github.com/mnl-nox/BinLab"
+Issues = "https://github.com/mnl-nox/BinLab/issues"
+Security = "https://github.com/mnl-nox/BinLab/security"
+
+[project.scripts]
+binlab-legacy = "binlab.cli:main"
+binlab-legacy-gui = "binlab.gui:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "binlab.__version__" }
