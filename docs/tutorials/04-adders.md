@@ -37,6 +37,7 @@ Dois half adders e uma OR podem compor um full adder. Encadear full adders forma
 ## Referências e aulas
 - [All About Circuits — Half-Adder](https://www.allaboutcircuits.com/textbook/digital/chpt-9/half-adder/)
 - [All About Circuits — Full-Adder](https://www.allaboutcircuits.com/textbook/digital/chpt-9/full-adder/)
+- [Nand2Tetris — Project 2: Boolean Arithmetic, Half Adder e Full Adder](https://www.nand2tetris.org/project02)
 - [Neso Academy — Half Adder](https://www.youtube.com/watch?v=aLUY-s7LSns)
 - [Neso Academy — Full Adder using Half Adder](https://www.youtube.com/watch?v=Z_DYRgtAXfw)
 - Livro: Mano & Ciletti, *Digital Design*, circuitos aritméticos.
