@@ -12,10 +12,9 @@ O simulador começa uma linha de versões própria. A versão legada 0.3.2 não 
 
 | Versão | Marco | Critérios |
 |---|---|---|
-| 0.1.0-alpha | Circuitos combinacionais | Motor C17 integrado, editor de circuitos, portas, fios, validação, persistência inicial e testes de referência |
-| 0.2.0-beta | Circuitos sequenciais | Latches, flip-flops, registradores, clock, stepping, timing diagrams e animações sincronizadas |
-| 0.3.0-beta | Bancada didática completa | Somadores, mux/demux, decodificadores, ALU introdutória, tutoriais e import/export versionado |
-| 1.0.0 | Release estável desktop Linux | Auditoria concluída, fuzzing, benchmarks, acessibilidade, Tauri host, Flatpak/DEB/RPM validados, documentação e SBOM |
+| 0.1.0-alpha | Primeiro entregável funcional completo | Portas, editor de grafos, combinacional e sequencial, somadores, mux/demux, decodificadores, ALU introdutória, clock, timing diagrams, animações, tutoriais e persistência/import/export |
+| 0.2.0-beta | Feature freeze e validação de distribuição | Testes de referência, acessibilidade, benchmarks, fuzzing prolongado, Tauri host, Flatpak/DEB/RPM/AppImage validados em ambientes limpos |
+| 1.0.0 | Release estável desktop Linux | Auditoria independente, SBOM/proveniência, assinatura, checksums, documentação de instalação/atualização/rollback e matriz de compatibilidade |
 
 Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e evidência de testes.
 
@@ -44,4 +43,4 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 
 ## Estado atual
 
-Nenhuma versão do simulador está pronta para publicação. O pipeline de release da geração Python/Tkinter foi removido para impedir publicação incorreta. Um novo workflow de release será criado depois que o build desktop e os critérios da versão 0.1.0-alpha estiverem implementados e testados.
+Nenhuma versão do simulador está pronta para publicação. O pipeline de release da geração Python/Tkinter foi removido para impedir publicação incorreta. O primeiro release público só será criado quando todo o primeiro entregável funcional estiver concluído; até lá, os builds são de validação interna. O workflow de release será criado após aprovação dos critérios de 0.1.0-alpha.
