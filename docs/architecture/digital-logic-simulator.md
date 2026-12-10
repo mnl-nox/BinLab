@@ -2,7 +2,7 @@
 
 ## Contexto
 
-O BinLab está sendo reconstruído como simulador de circuitos digitais. A aplicação atual React/TypeScript é apenas uma fundação numérica; o motor de circuitos ainda precisa ser implementado. A arquitetura abaixo é alvo de implementação, não uma declaração de componentes já entregues.
+O BinLab está sendo reconstruído como simulador de circuitos digitais. A UI React/TypeScript já oferece uma bancada de portas e tabelas verdade, e o motor C17 combinacional inicial já está implementado e testado. O editor de circuitos conectados, lógica sequencial, animações completas e integração C/UI ainda não estão concluídos. A arquitetura abaixo separa o que existe do que é alvo de implementação.
 
 ## Componentes e dependências
 
@@ -87,7 +87,7 @@ A ordem de iteração não pode depender da ordem de hash ou de endereços de me
 
 ## Desktop e distribuição
 
-A escolha final do shell desktop depende de um protótipo que compare integração C, instalação, atualização e consumo de memória. Tauri é candidato, mas não deve ser adotado sem validar dependências de sistema e custo de toolchain. DEB, RPM e Flatpak/AppImage serão selecionados após testes de instalação em ambientes limpos.
+Tauri 2 foi escolhido como direção e já existe um scaffold que compila o motor C17 e expõe a versão da ABI por comando Rust. O bundler permanece desativado até integração funcional, permissões, ícones e smoke tests. Flatpak é o formato primário planejado; DEB/RPM são secundários e AppImage depende de validação das bibliotecas WebKitGTK. Consulte [ADR 0002](adr/0002-tauri-desktop.md).
 
 ## ADRs
 
