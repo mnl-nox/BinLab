@@ -12,7 +12,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 
     const size_t component_count = (size_t)(data[0] % FUZZ_COMPONENTS) + 1u;
     const size_t wire_count = (size_t)(data[1] % (FUZZ_WIRES + 1u));
-    const size_t required = 2u + component_count * 2u + wire_count * 3u;
+    const size_t required = 2u + component_count * 3u + wire_count * 3u;
     if (size < required) return 0;
 
     bl_component components[FUZZ_COMPONENTS] = {0};
@@ -20,11 +20,9 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
     size_t offset = 2u;
 
     for (size_t i = 0; i < component_count; ++i) {
-        const bl_gate_type type = (bl_gate_type)(data[offset++] % 9u);
-        const uint8_t output = (uint8_t)(data[offset++] % 3u);
-        uint8_t input_count = 2u;
-        if (type == BL_GATE_INPUT) input_count = 0u;
-        else if (type == BL_GATE_NOT || type == BL_GATE_OUTPUT) input_count = 1u;
+        const bl_gate_type type = (bl_gate_type)(data[offset++] % 12u);
+        const uint8_t output = (uint8_t)(data[offset++] % 4u);
+        const uint8_t input_count = (uint8_t)(data[offset++] % 10u);
 
         components[i].id = (uint32_t)(i + 1u);
         components[i].type = type;
@@ -38,7 +36,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
     for (size_t i = 0; i < wire_count; ++i) {
         wires[i].source_id = (uint32_t)(data[offset++] % component_count) + 1u;
         wires[i].destination_id = (uint32_t)(data[offset++] % component_count) + 1u;
-        wires[i].destination_pin = (uint8_t)(data[offset++] % BL_MAX_GATE_INPUTS);
+        wires[i].destination_pin = (uint8_t)(data[offset++] % 12u);
     }
 
     bl_diagnostic diagnostic = {0};
