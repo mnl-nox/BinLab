@@ -64,7 +64,7 @@ export function evaluateGate(kind: GateKind, inputs: LogicValue[]): LogicValue {
   if (kind === "NOR") return hasHigh ? 0 : hasUnknown ? 2 : 1;
 
   if (hasUnknown) return 2;
-  const parity = inputs.reduce((sum, value) => sum ^ value, 0);
+  const parity = inputs.reduce<number>((sum, value) => sum ^ value, 0);
   if (kind === "XOR") return parity as LogicValue;
   if (kind === "XNOR") return (parity ^ 1) as LogicValue;
   throw new Error("Unsupported gate type.");
