@@ -13,18 +13,13 @@ O BinLab está sendo reconstruído como simulador de circuitos digitais. A aplic
 └──────────────────────┬───────────────────────────────┘
                        │ commands / immutable snapshots
 ┌──────────────────────▼───────────────────────────────┐
-│ Application adapter                                  │
-│ validation · project lifecycle · simulation session  │
+│ Tauri 2 / Rust host                                  │
+│ IPC commands · lifecycle · typed DTOs · permissions  │
 └──────────────────────┬───────────────────────────────┘
-                       │ stable versioned C ABI
+                       │ narrow C FFI / stable C ABI
 ┌──────────────────────▼───────────────────────────────┐
 │ C17 simulation core                                  │
 │ graph · components · evaluator · clock · event queue │
-└──────────────────────┬───────────────────────────────┘
-                       │
-┌──────────────────────▼───────────────────────────────┐
-│ Platform adapter                                     │
-│ desktop host · file dialog · packaging · WASM target │
 └──────────────────────────────────────────────────────┘
 ```
 
