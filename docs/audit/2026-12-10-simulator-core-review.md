@@ -52,9 +52,9 @@ Esta revisão não é auditoria independente, análise formal, fuzzing de longo 
 
 ## Resultado de CI
 
-- O protótipo anterior compilou e passou os testes no job C17 com ASan/UBSan.
-- A otimização de índice e listas de adjacência e os testes transacionais desta revisão precisam ser confirmados na execução CI subsequente.
-- Build Web e validação do site passaram na execução mais recente observada; a UI continua sendo uma prévia e não um editor completo.
+- O motor C17 com índice de IDs, listas de adjacência e testes transacionais compilou e passou no job C17 com ASan/UBSan.
+- Execução GitHub Actions `48573912278` (commit `ea75687cd21554dfe7df39bc7a0a58551c214c9f`): C17, testes/build Web, validação HTML/referências locais do site e regressão Python 3.8/3.13 concluídos com sucesso.
+- A UI continua sendo uma prévia e não um editor completo; não há integração C/UI.
 
 ## Conclusão
 
