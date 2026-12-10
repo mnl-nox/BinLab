@@ -29,12 +29,12 @@ Esta revisão não é auditoria independente, análise formal, fuzzing de longo 
 - **Impacto:** o motor atual é combinacional; não simula latch, flip-flop, registrador, clock, atraso ou setup/hold.
 - **Ação:** implementar estado sequencial e semântica de borda em fase isolada, com atualização simultânea e testes temporais.
 
-### BL-CORE-002 — Integração C/UI não implementada
+### BL-CORE-002 — Integração C/UI parcial
 
 - **Severidade:** bloqueador funcional para release completa.
-- **Estado:** aberto por escopo.
-- **Impacto:** a prévia React de portas lógicas calcula valores localmente e não consome a API C.
-- **Ação:** criar adaptador tipado, lifecycle explícito e contrato de snapshots/eventos; remover a lógica duplicada da UI quando integração estiver validada.
+- **Estado:** parcialmente mitigado.
+- **Impacto:** a bancada desktop chama o motor C17 por um comando Tauri tipado para simular uma porta isolada. O navegador continua em prévia local e o editor de grafos ainda não envia circuitos completos ao motor.
+- **Ação:** concluir o editor, DTOs versionados, lifecycle de sessão e snapshots; remover a lógica duplicada da UI quando a integração Web/Desktop estiver validada.
 
 ### BL-CORE-003 — Fuzzing e benchmark ainda ausentes
 
