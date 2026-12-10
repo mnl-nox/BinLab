@@ -196,7 +196,7 @@ export default function CircuitEditor() {
         values = preview.values;
         setStatus("Prévia Web · grafo combinacional avaliado");
       }
-      const orderIndex = new Map(preview.order.map((id, index) => [id, index]));
+      const orderIndex = new Map<number, number>(preview.order.map((id, index) => [id, index] as const));
       const orderedWires = [...wires].sort(
         (left, right) => (orderIndex.get(left.sourceId) ?? 0) - (orderIndex.get(right.sourceId) ?? 0),
       );
