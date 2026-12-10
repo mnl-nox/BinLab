@@ -63,12 +63,12 @@ The selected target's native packaging tools must be installed. Building all for
 
 ## Build Flatpak
 
-After building the desktop binary with `bash scripts/build-linux.sh all`, install Flatpak Builder and the GNOME 51 runtime/SDK from Flathub:
+After building the desktop binary with `bash scripts/build-linux.sh deb`, install Flatpak Builder and the GNOME 51 runtime/SDK from Flathub:
 
 ```bash
-flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
-flatpak-builder --force-clean --repo=flatpak-repo flatpak-build packaging/flatpak/org.binlab.simulator.yml
-flatpak build-bundle flatpak-repo BinLab.flatpak org.binlab.simulator stable
+flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.gnome.Platform//51 org.gnome.Sdk//51
+bash scripts/build-flatpak.sh
 ```
 
 Install locally with `flatpak install --user ./BinLab.flatpak`. The manifest grants only IPC, Wayland/X11 display and GPU access; filesystem and network permissions are not requested by the current app.
