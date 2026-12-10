@@ -61,14 +61,14 @@ struct WireInput {
     destination_pin: u8,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 struct SignalValue {
     id: u32,
     value: u8,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Debug)]
 #[serde(rename_all = "camelCase")]
 struct SimulationResult {
     engine_abi_version: u32,
