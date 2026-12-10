@@ -41,7 +41,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit 6c36a4130e2cf8e9d05b58d065929f16e2102d37.
 - [ ] Implementar elementos sequenciais e clock.
 - [ ] Entregar editor visual e animações.
-- [ ] Validar pacotes desktop Linux em ambientes limpos.
+- [ ] Implementar e validar shell desktop Tauri 2, Flatpak, DEB e RPM em ambientes limpos.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
