@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** redefinição de produto em andamento. A aplicação existente ainda é uma fundação numérica; o simulador de circuitos, o motor C e os instaladores dedicados fazem parte da entrega em desenvolvimento. Não confunda os recursos planejados com recursos já disponíveis.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17 inicial e a bancada de portas/tabelas verdade já existem e passam no CI. O editor de circuitos, lógica sequencial, animações completas, integração nativa e instaladores Linux ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -76,13 +76,19 @@ npm test
 npm run build
 ```
 
-### Motor C — em implementação
+### Motor C17 — protótipo combinacional implementado
 
-A documentação de desenvolvimento do motor, toolchain, sanitizers e testes será mantida em [docs/architecture/](docs/architecture/) e [docs/testing/](docs/testing/). Não há ainda um comando de compilação C oficial nesta fase.
+```bash
+cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+cmake --build build/engine --parallel
+ctest --test-dir build/engine --output-on-failure
+```
+
+O motor atual implementa portas fundamentais, UNKNOWN, validação do grafo e avaliação topológica. Latches, flip-flops, clock, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
 ## Desktop Linux
 
-A meta de distribuição é oferecer instalação simples para as principais famílias Linux, com pacotes verificáveis e dependências documentadas. DEB, RPM e Flatpak/AppImage serão avaliados em CI e em ambientes limpos; nenhum formato será anunciado como suportado antes de passar por instalação e smoke tests reais.
+O shell desktop Tauri 2 está em scaffold e liga o motor C17 por uma pequena ABI C chamada pelo processo Rust. A direção de distribuição é Flatpak primário e DEB/RPM secundários; AppImage só será considerado após validação de dependências WebKitGTK. Nenhum formato será anunciado como suportado antes de passar por instalação e smoke tests reais.
 
 ## Segurança e qualidade
 
@@ -94,7 +100,7 @@ A meta de distribuição é oferecer instalação simples para as principais fam
 - Testes unitários, propriedades, fuzzing de parsers e sanitizers C.
 - Builds e dependências auditáveis; permissões mínimas em CI.
 
-Consulte [SECURITY.md](SECURITY.md) para reporte responsável. A auditoria específica do simulador será publicada em `docs/audit/` conforme os componentes forem implementados.
+Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
 
 ## Documentação
 
