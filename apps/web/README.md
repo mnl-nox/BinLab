@@ -12,7 +12,7 @@ Esta é a interface de desenvolvimento do simulador de lógica digital. A aplica
 
 ```bash
 cd apps/web
-npm install
+npm ci
 npm run dev
 ```
 
