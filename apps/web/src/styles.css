@@ -164,3 +164,35 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
   .panel { padding: 17px; }
   .result-row { align-items: flex-start; flex-direction: column; gap: 7px; }
 }
+
+
+/* Digital Logic Simulator workbench */
+.signal-switch { width:100%; min-width:112px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:8px; text-align:left; }
+.signal-switch span { font:700 12px ui-monospace,monospace; }
+.signal-switch strong { color:var(--muted); font-size:10px; }
+.signal-switch.signal-on { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,var(--surface)); }
+.signal-switch.signal-on strong { color:var(--accent); }
+.logic-stage { display:grid; grid-template-columns:minmax(120px,1fr) 42px 120px 42px 74px; align-items:center; gap:5px; margin:28px 0 20px; min-height:170px; }
+.signal-column { display:grid; gap:14px; }
+.logic-wire { display:grid; gap:34px; }
+.logic-wire i { display:block; height:2px; width:100%; background:var(--border); transition:background .2s,box-shadow .2s; }
+.logic-wire i.wire-active { background:var(--accent); box-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent); }
+.gate-symbol { display:grid; justify-items:center; gap:8px; color:var(--text); }
+.gate-symbol span { font-size:10px; font-weight:800; letter-spacing:.12em; }
+.gate-symbol svg { width:100%; max-width:112px; overflow:visible; }
+.gate-symbol svg path,.gate-symbol svg circle { fill:var(--surface-2); stroke:var(--text); stroke-width:2; }
+.output-wire { display:block; }
+.output-indicator { display:grid; justify-items:center; gap:4px; padding:12px 5px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); }
+.output-indicator span { color:var(--muted); font:700 11px ui-monospace,monospace; }
+.output-indicator strong { color:var(--text); font:700 25px ui-monospace,monospace; }
+.output-indicator small { color:var(--muted); font-size:9px; }
+.output-indicator.output-high strong { color:var(--accent); }
+.truth-table-wrap { overflow-x:auto; }
+.truth-table { width:100%; border-collapse:collapse; font:13px ui-monospace,monospace; }
+.truth-table th,.truth-table td { padding:12px 15px; text-align:center; border-bottom:1px solid var(--border); }
+.truth-table th { color:var(--muted); font-size:10px; letter-spacing:.12em; }
+.truth-table td strong { color:var(--accent); }
+.truth-table tr.truth-active { background:color-mix(in srgb,var(--accent) 10%,var(--surface)); }
+.reset-button { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:8px 0; color:var(--muted); background:transparent; border:0; font-size:11px; }
+.reset-button:hover { color:var(--text); }
+@media(max-width:600px) { .logic-stage { grid-template-columns:minmax(92px,1fr) 22px 90px 22px 60px; gap:2px; }.signal-switch { min-width:0; padding:9px 6px; flex-direction:column; align-items:flex-start; }.signal-switch strong { font-size:8px; }.gate-symbol svg { max-width:90px; }.output-indicator { padding:10px 3px; } }
