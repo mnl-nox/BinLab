@@ -183,9 +183,6 @@ bl_status bl_circuit_evaluate(bl_component *components,
                 goto cleanup;
             }
         }
-        for (size_t p = 0; p < components[i].input_count; ++p) {
-            components[i].inputs[p] = BL_UNKNOWN;
-        }
     }
 
     for (size_t w = 0; w < wire_count; ++w) {
@@ -209,35 +206,26 @@ bl_status bl_circuit_evaluate(bl_component *components,
         indegree[dst]++;
     }
 
+    /* Validate every required input before changing any simulation value. */
+    for (size_t i = 0; i < component_count; ++i) {
+        for (size_t p = 0; p < components[i].input_count; ++p) {
+            if (driven[i * BL_MAX_GATE_INPUTS + p] == 0u) {
+                result = fail(diagnostic, BL_ERR_BAD_PIN, components[i].id, 0);
+                goto cleanup;
+            }
+        }
+    }
+
+    /* Build a deterministic topological order before evaluating anything. */
     size_t head = 0, tail = 0;
     for (size_t i = 0; i < component_count; ++i) {
         if (indegree[i] == 0) queue[tail++] = i;
     }
-
-    size_t processed = 0;
     while (head < tail) {
         size_t current = queue[head++];
-        bl_component *component = &components[current];
-        if (component->type != BL_GATE_INPUT) {
-            for (size_t p = 0; p < component->input_count; ++p) {
-                if (driven[current * BL_MAX_GATE_INPUTS + p] == 0u) {
-                    result = fail(diagnostic, BL_ERR_BAD_PIN, component->id, 0);
-                    goto cleanup;
-                }
-            }
-            bl_status gate_status = BL_OK;
-            component->output = bl_gate_evaluate(component->type, component->inputs,
-                                                  component->input_count, &gate_status);
-            if (gate_status != BL_OK) {
-                result = fail(diagnostic, gate_status, component->id, 0);
-                goto cleanup;
-            }
-        }
-        processed++;
         for (size_t w = 0; w < wire_count; ++w) {
-            if (wires[w].source_id != component->id) continue;
+            if (wires[w].source_id != components[current].id) continue;
             size_t dst = find_component(components, component_count, wires[w].destination_id);
-            components[dst].inputs[wires[w].destination_pin] = component->output;
             if (indegree[dst] == 0) {
                 result = fail(diagnostic, BL_ERR_BAD_REFERENCE, components[dst].id, (uint32_t)w);
                 goto cleanup;
@@ -246,10 +234,33 @@ bl_status bl_circuit_evaluate(bl_component *components,
             if (indegree[dst] == 0) queue[tail++] = dst;
         }
     }
-
-    if (processed != component_count) {
+    if (tail != component_count) {
         result = fail(diagnostic, BL_ERR_CYCLE, 0, 0);
         goto cleanup;
+    }
+
+    /* A valid order is known; initialize input pins and propagate values. */
+    for (size_t i = 0; i < component_count; ++i) {
+        for (size_t p = 0; p < components[i].input_count; ++p) {
+            components[i].inputs[p] = BL_UNKNOWN;
+        }
+    }
+    for (size_t order = 0; order < component_count; ++order) {
+        bl_component *component = &components[queue[order]];
+        if (component->type != BL_GATE_INPUT) {
+            bl_status gate_status = BL_OK;
+            component->output = bl_gate_evaluate(component->type, component->inputs,
+                                                  component->input_count, &gate_status);
+            if (gate_status != BL_OK) {
+                result = fail(diagnostic, gate_status, component->id, 0);
+                goto cleanup;
+            }
+        }
+        for (size_t w = 0; w < wire_count; ++w) {
+            if (wires[w].source_id != component->id) continue;
+            size_t dst = find_component(components, component_count, wires[w].destination_id);
+            components[dst].inputs[wires[w].destination_pin] = component->output;
+        }
     }
 
 cleanup:
