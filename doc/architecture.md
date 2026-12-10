@@ -9,7 +9,7 @@ Esses componentes permanecem no histórico do repositório e não integram a arq
 ## Estrutura histórica
 
 ```text
-src/binlab/
+archive/legacy-python/src/binlab/
 ├── domain/              parsing e operações numéricas
 ├── cli.py               interface de terminal
 ├── gui.py               interface Tkinter
