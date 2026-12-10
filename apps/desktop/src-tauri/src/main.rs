@@ -33,6 +33,10 @@ struct CDiagnostic {
     wire_index: u32,
 }
 
+const _: [(); 48] = [(); std::mem::size_of::<CComponent>()];
+const _: [(); 12] = [(); std::mem::size_of::<CWire>()];
+const _: [(); 12] = [(); std::mem::size_of::<CDiagnostic>()];
+
 extern "C" {
     fn bl_logic_abi_version() -> u32;
     fn bl_circuit_evaluate(
