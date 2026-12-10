@@ -1,0 +1,26 @@
+app-id: org.binlab.simulator
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: binlab
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+modules:
+  - name: binlab
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 binlab-desktop /app/bin/binlab
+      - install -Dm644 org.binlab.simulator.desktop /app/share/applications/org.binlab.simulator.desktop
+      - install -Dm644 icon.png /app/share/icons/hicolor/128x128/apps/org.binlab.simulator.png
+    sources:
+      - type: file
+        path: ../../apps/desktop/src-tauri/target/release/binlab-desktop
+        dest-filename: binlab-desktop
+      - type: file
+        path: org.binlab.simulator.desktop
+      - type: file
+        path: ../../apps/desktop/src-tauri/icons/icon.png
+        dest-filename: icon.png
