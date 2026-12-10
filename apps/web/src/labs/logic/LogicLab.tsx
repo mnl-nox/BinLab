@@ -1,7 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Activity, BookOpen, CircuitBoard, RotateCcw } from "lucide-react";
 
 type Gate = "AND" | "OR" | "NOT" | "NAND" | "NOR" | "XOR" | "XNOR";
+type NativeSimulationResult = {
+  engineAbiVersion: number;
+  values: Array<{ id: number; value: number }>;
+};
 
 const gates: Gate[] = ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR"];
 
@@ -23,6 +28,59 @@ export default function LogicLab() {
   const [b, setB] = useState(false);
   const output = useMemo(() => evaluate(gate, a, b), [gate, a, b]);
   const unary = gate === "NOT";
+  const desktop = isTauri();
+  const [nativeOutput, setNativeOutput] = useState<boolean | null>(null);
+  const [engineStatus, setEngineStatus] = useState("Prévia Web · cálculo local");
+  const [engineError, setEngineError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!desktop) {
+      setNativeOutput(null);
+      setEngineError(null);
+      setEngineStatus("Prévia Web · cálculo local");
+      return;
+    }
+
+    let cancelled = false;
+    setEngineStatus("Motor C17 · simulando");
+    setEngineError(null);
+
+    const components = [
+      { id: 1, kind: "INPUT", inputCount: 0, value: a ? 1 : 0 },
+      ...(!unary ? [{ id: 2, kind: "INPUT", inputCount: 0, value: b ? 1 : 0 }] : []),
+      { id: 3, kind: gate, inputCount: unary ? 1 : 2, value: null },
+      { id: 4, kind: "OUTPUT", inputCount: 1, value: null }
+    ];
+    const wires = [
+      { sourceId: 1, destinationId: 3, destinationPin: 0 },
+      ...(!unary ? [{ sourceId: 2, destinationId: 3, destinationPin: 1 }] : []),
+      { sourceId: 3, destinationId: 4, destinationPin: 0 }
+    ];
+
+    invoke<NativeSimulationResult>("simulate_combinational", { components, wires })
+      .then((result) => {
+        if (cancelled) return;
+        const value = result.values.find((item) => item.id === 4)?.value;
+        if (value !== 0 && value !== 1) {
+          setNativeOutput(null);
+          setEngineError("O motor retornou um valor não binário.");
+          setEngineStatus("Motor C17 · resposta inválida");
+          return;
+        }
+        setNativeOutput(value === 1);
+        setEngineStatus("Motor C17 conectado · ABI " + result.engineAbiVersion);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setNativeOutput(null);
+        setEngineError(error instanceof Error ? error.message : String(error));
+        setEngineStatus("Motor C17 · falha de simulação");
+      });
+
+    return () => { cancelled = true; };
+  }, [desktop, gate, a, b, unary]);
+
+  const displayedOutput = desktop && nativeOutput !== null ? nativeOutput : output;
 
   return (
     <div className="lab-content">
@@ -30,16 +88,16 @@ export default function LogicLab() {
         <div>
           <span className="eyebrow">BINLAB / DIGITAL SYSTEMS</span>
           <h2>Logic gate workbench</h2>
-          <p>Explore os níveis lógicos e a tabela verdade das portas fundamentais. Esta bancada é uma prévia de interação; a simulação de circuitos conectados será habilitada pelo motor C17.</p>
+          <p>Explore os níveis lógicos e a tabela verdade das portas fundamentais. No desktop, a saída selecionada é calculada pelo motor C17; no navegador, a bancada funciona como prévia local.</p>
         </div>
-        <span className="live-indicator"><i /> Prévia interativa</span>
+        <span className="live-indicator"><i /> {desktop ? "Motor nativo" : "Prévia Web"}</span>
       </div>
 
       <div className="tool-grid">
         <section className="panel">
           <div className="panel-heading">
             <div className="panel-icon"><CircuitBoard size={18} /></div>
-            <div><h3>Porta lógica</h3><p>Selecione a função booleana</p></div>
+            <div><h3>Porta lógica</h3><p>{engineStatus}</p></div>
           </div>
           <label className="field-label" htmlFor="gate-select">Componente</label>
           <select id="gate-select" className="full-input" value={gate} onChange={(event) => setGate(event.target.value as Gate)}>
@@ -48,28 +106,28 @@ export default function LogicLab() {
           <div className="logic-stage" aria-label="Visualização lógica">
             <div className="signal-column">
               <button className={a ? "signal-switch signal-on" : "signal-switch"} onClick={() => setA((value) => !value)} aria-pressed={a}>
-                <span> A </span><strong>{a ? "1 · HIGH" : "0 · LOW"}</strong>
+                <span>A</span><strong>{a ? "1 · HIGH" : "0 · LOW"}</strong>
               </button>
               {!unary && <button className={b ? "signal-switch signal-on" : "signal-switch"} onClick={() => setB((value) => !value)} aria-pressed={b}>
-                <span> B </span><strong>{b ? "1 · HIGH" : "0 · LOW"}</strong>
+                <span>B</span><strong>{b ? "1 · HIGH" : "0 · LOW"}</strong>
               </button>}
             </div>
             <div className="logic-wire" aria-hidden="true"><i className={a ? "wire-active" : ""}/><i className={!unary && b ? "wire-active" : ""}/></div>
-            <div className="gate-symbol" aria-label={`Porta ${gate}`}>
+            <div className="gate-symbol" aria-label={"Porta " + gate}>
               <span>{gate}</span>
-              <svg viewBox="0 0 112 76" role="img" aria-label={`Símbolo da porta ${gate}`}>
+              <svg viewBox="0 0 112 76" role="img" aria-label={"Símbolo da porta " + gate}>
                 {gate === "NOT" ? <><path d="M22 10 L22 66 L78 38 Z" /><circle cx="85" cy="38" r="6" /></> :
                   gate === "AND" || gate === "NAND" ? <><path d="M20 10 H48 A28 28 0 0 1 48 66 H20 Z" />{gate === "NAND" && <circle cx="83" cy="38" r="6" />}</> :
                   gate === "OR" || gate === "NOR" ? <><path d="M18 10 Q45 38 18 66 Q57 66 82 38 Q57 10 18 10 Z" />{gate === "NOR" && <circle cx="88" cy="38" r="6" />}</> :
                   <><path d="M18 10 Q45 38 18 66 Q57 66 82 38 Q57 10 18 10 Z" /><path d="M7 10 Q34 38 7 66" />{gate === "XNOR" && <circle cx="88" cy="38" r="6" />}</>}
               </svg>
             </div>
-            <div className="logic-wire output-wire" aria-hidden="true"><i className={output ? "wire-active" : ""}/></div>
-            <div className={output ? "output-indicator output-high" : "output-indicator"}>
-              <span>Y</span><strong>{output ? "1" : "0"}</strong><small>{output ? "HIGH" : "LOW"}</small>
+            <div className="logic-wire output-wire" aria-hidden="true"><i className={displayedOutput ? "wire-active" : ""}/></div>
+            <div className={displayedOutput ? "output-indicator output-high" : "output-indicator"}>
+              <span>Y</span><strong>{displayedOutput ? "1" : "0"}</strong><small>{displayedOutput ? "HIGH" : "LOW"}</small>
             </div>
           </div>
-          <div className="logic-result"><span>Saída calculada</span><code>{output ? "1 · HIGH" : "0 · LOW"}</code></div>
+          <div className="logic-result"><span>{desktop && nativeOutput !== null ? "Saída do motor C17" : "Saída da prévia"}</span><code>{displayedOutput ? "1 · HIGH" : "0 · LOW"}</code></div>
           <button className="reset-button" onClick={() => { setGate("AND"); setA(true); setB(false); }}><RotateCcw size={14}/> Restaurar estado inicial</button>
         </section>
 
@@ -84,7 +142,7 @@ export default function LogicLab() {
               <tbody>
                 {(unary ? [false, true].map((x) => [x, false] as const) : [[false,false],[false,true],[true,false],[true,true]] as const).map(([x,y]) => {
                   const active = x === a && (unary || y === b);
-                  return <tr key={`${Number(x)}-${Number(y)}`} className={active ? "truth-active" : ""}>
+                  return <tr key={Number(x) + "-" + Number(y)} className={active ? "truth-active" : ""}>
                     <td>{Number(x)}</td>{!unary && <td>{Number(y)}</td>}<td><strong>{Number(evaluate(gate, x, y))}</strong></td>
                   </tr>;
                 })}
@@ -94,7 +152,11 @@ export default function LogicLab() {
           <p className="helper-text">A linha destacada corresponde aos níveis lógicos selecionados. LOW representa 0 V lógico e HIGH representa 1 lógico; tensões elétricas reais dependem da família lógica e do circuito físico.</p>
           <div className="note-panel">
             <BookOpen size={18}/>
-            <div><strong>Semântica de três estados no motor</strong><p>O motor C17 já está sendo estruturado para representar LOW, HIGH e UNKNOWN. Esta prévia visual usa entradas binárias; valores desconhecidos, propagação entre componentes e temporização serão integrados nas próximas etapas.</p></div>
+            <div>
+              <strong>Motor C17 e prévia Web</strong>
+              <p>No desktop, a saída selecionada é calculada pelo motor C17 por meio da ABI nativa. No navegador, a bancada usa cálculo local de portas binárias. O editor de circuitos conectados, estados sequenciais e temporização ainda estão em desenvolvimento.</p>
+              {engineError && <p className="engine-error">Falha nativa: {engineError}</p>}
+            </div>
           </div>
         </section>
       </div>
