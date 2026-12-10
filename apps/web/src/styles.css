@@ -259,7 +259,7 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
 .native-dot,.preview-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); flex-shrink:0; }
 .preview-dot { background:var(--muted); }
 .circuit-error { border:1px solid #b85c4a55; background:#b85c4a0d; color:#b85c4a; border-radius:7px; padding:10px 12px; font-size:11px; }
-.circuit-viewport { overflow:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.circuit-viewport { overflow:auto; max-height:620px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
 .circuit-stage {
   position:relative; width:940px; min-height:470px;
   background-image:radial-gradient(var(--line) .7px,transparent .7px);
