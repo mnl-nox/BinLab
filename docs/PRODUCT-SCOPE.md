@@ -36,7 +36,7 @@ BinLab is a local-first desktop application for constructing, simulating and und
 
 ## Explicitly out of scope
 
-The active product will not include the old numerical converter, generic binary artifact reader, source/assembly inspection, general-purpose CPU/OS/network/security/AI labs, arbitrary script execution, remote account service or cloud collaboration in the first deliverable. The old code remains in Git history and is not a dependency of the new simulator.
+The active product will not include the old numerical converter, generic binary artifact reader, source/assembly inspection, general-purpose CPU/OS/network/security/AI labs, arbitrary script execution, remote account service or cloud collaboration in the first deliverable. The old code is preserved under `archive/` and in Git history; it is not a dependency of the new simulator.
 
 ## Semantic decisions required before stable release
 
