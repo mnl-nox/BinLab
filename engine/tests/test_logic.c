@@ -65,10 +65,11 @@ static void test_circuit(void) {
 static void test_invalid_graphs(void) {
     bl_diagnostic diagnostic;
     bl_component cyclic[] = {
-        { .id = 1, .type = BL_GATE_NOT, .input_count = 1, .output = BL_UNKNOWN }
+        { .id = 1, .type = BL_GATE_NOT, .input_count = 1, .output = BL_HIGH }
     };
     const bl_wire loop[] = {{ .source_id = 1, .destination_id = 1, .destination_pin = 0 }};
     assert(bl_circuit_evaluate(cyclic, 1, loop, 1, &diagnostic) == BL_ERR_CYCLE);
+    assert(cyclic[0].output == BL_HIGH); /* errors must not partially mutate state */
 
     bl_component driven[] = {
         { .id = 1, .type = BL_GATE_INPUT, .input_count = 0, .output = BL_HIGH },
@@ -86,6 +87,12 @@ static void test_invalid_graphs(void) {
         { .id = 7, .type = BL_GATE_INPUT, .input_count = 0, .output = BL_HIGH }
     };
     assert(bl_circuit_evaluate(duplicate, 2, NULL, 0, &diagnostic) == BL_ERR_DUPLICATE_ID);
+
+    bl_component missing_pin[] = {
+        { .id = 8, .type = BL_GATE_NOT, .input_count = 1, .output = BL_HIGH }
+    };
+    assert(bl_circuit_evaluate(missing_pin, 1, NULL, 0, &diagnostic) == BL_ERR_BAD_PIN);
+    assert(missing_pin[0].output == BL_HIGH);
 }
 
 static void test_invalid_arguments(void) {
