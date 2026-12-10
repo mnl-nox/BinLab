@@ -68,6 +68,8 @@ static void test_invalid_arguments(void) {
     assert(bl_gate_evaluate(BL_GATE_NOT, NULL, 1, &status) == BL_UNKNOWN);
     assert(status == BL_ERR_ARGUMENT);
     assert(bl_logic_abi_version() == BL_LOGIC_ABI_VERSION);
+    assert(bl_gate_evaluate((bl_gate_type)99, NULL, 0, &status) == BL_UNKNOWN);
+    assert(status == BL_ERR_INVALID_GATE);
 }
 
 int main(void) {
