@@ -80,9 +80,13 @@ export default function CircuitEditor() {
       setError("A bancada visual limita o exemplo a 128 componentes.");
       return;
     }
-    const count = components.filter((component) => component.kind === kind).length;
+    const columnCount = components.filter((component) => {
+      if (kind === "INPUT") return component.kind === "INPUT";
+      if (kind === "OUTPUT") return component.kind === "OUTPUT";
+      return component.kind !== "INPUT" && component.kind !== "OUTPUT";
+    }).length;
     const x = kind === "INPUT" ? 42 : kind === "OUTPUT" ? 700 : 360;
-    const y = 58 + count * 142;
+    const y = 58 + columnCount * 142;
     const id = Math.max(0, ...components.map((component) => component.id)) + 1;
     const component: CircuitComponent = {
       id,
