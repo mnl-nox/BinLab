@@ -24,7 +24,8 @@ NOT possui uma única entrada: 0→1 e 1→0. AND só produz 1 se todas as entra
 2. Percorra todas as combinações de A e B.
 3. Compare a saída com a tabela.
 4. Troque uma entrada por vez e observe quais saídas mudam.
-5. Para cada porta, escreva a expressão booleana equivalente.
+5. No editor de circuitos, clique na entrada para percorrer LOW → HIGH → UNKNOWN → LOW. Observe como UNKNOWN afeta AND, OR e XOR.
+6. Para cada porta, escreva a expressão booleana equivalente.
 
 ## Verificação
 
