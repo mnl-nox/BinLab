@@ -9,6 +9,7 @@ on:
       - "feature/**"
       - "stage/**"
       - "architecture/**"
+      - "project/**"
 
 permissions:
   contents: read
@@ -60,6 +61,19 @@ jobs:
       - name: Build Web application
         working-directory: apps/web
         run: npm run build
+
+  c-engine:
+    name: C17 logic engine
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure CMake with sanitizers
+        run: cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+      - name: Build C engine
+        run: cmake --build build/engine --parallel 2
+      - name: Run C engine tests
+        run: ctest --test-dir build/engine --output-on-failure
 
   linux-packages:
     name: Linux package smoke build
