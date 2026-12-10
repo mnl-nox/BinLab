@@ -4,7 +4,7 @@ Shell desktop inicial em Tauri 2, mantendo a interface React e ligando o motor C
 
 ## Estado
 
-Este é um scaffold de integração, não um instalador pronto para usuário final. O comando `engine_abi_version` valida o link do host com a biblioteca C. O editor visual, persistência, comandos de simulação, permissões de arquivo e packaging ainda precisam ser implementados.
+Este é um scaffold de integração, não um instalador pronto para usuário final. Os comandos `engine_abi_version` e `simulate_combinational` validam o link do host com a biblioteca C e permitem que a bancada de uma porta lógica execute o caso selecionado no motor nativo. O editor visual de grafos, persistência, comandos de arquivo, lógica sequencial, permissões de arquivo e packaging ainda precisam ser implementados.
 
 ## Requisitos de desenvolvimento Linux
 
@@ -30,7 +30,7 @@ Instale o Tauri CLI 2 uma vez (`cargo install tauri-cli --version '^2'`). Para e
 
 ## Integração C
 
-O `build.rs` compila `engine/src/logic.c` como biblioteca estática. A camada Rust expõe apenas uma chamada de versão no scaffold inicial. Não são expostos ponteiros, buffers arbitrários, shell ou acesso irrestrito ao filesystem.
+O `build.rs` compila `engine/src/logic.c` como biblioteca estática. A camada Rust expõe DTOs tipados, valida limites e converte os dados para estruturas `repr(C)`. A ABI valida os tamanhos das estruturas em tempo de compilação. Não são expostos ponteiros à UI, buffers arbitrários, shell ou acesso irrestrito ao filesystem.
 
 ## Empacotamento
 
