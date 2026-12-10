@@ -124,3 +124,32 @@ jobs:
             apps/web/package-lock.json
             apps/desktop/src-tauri/Cargo.lock
           if-no-files-found: error
+
+  commit-generated-lockfiles:
+    name: Commit generated lockfiles (maintenance branch only)
+    needs: desktop-host
+    if: github.event_name == 'push' && github.ref == 'refs/heads/project/digital-logic-simulator'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out maintenance branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: project/digital-logic-simulator
+      - name: Download lockfile artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: generated-lockfiles
+          path: .
+      - name: Commit lockfiles if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/package-lock.json apps/desktop/src-tauri/Cargo.lock
+          if git diff --cached --quiet; then
+            echo "Lockfiles already match the generated dependency graph."
+            exit 0
+          fi
+          git commit -m "build: add reproducible npm and cargo lockfiles"
+          git push origin HEAD:project/digital-logic-simulator
