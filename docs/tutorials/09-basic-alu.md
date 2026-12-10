@@ -24,6 +24,7 @@ Carry e overflow não são sinônimos: carry descreve transporte para fora da la
 Explique por que `1111 + 0001` em 4 bits produz carry, e por que a interpretação de overflow depende de os operandos serem assinados.
 
 ## Referências
+- [Nand2Tetris — Project 2: Boolean Arithmetic e ALU](https://www.nand2tetris.org/project02)
 - [Nand2Tetris — Build a Modern Computer from First Principles](https://www.nand2tetris.org/)
 - [All About Circuits — Digital Circuits textbook](https://www.allaboutcircuits.com/textbook/digital/)
 - Livro: Harris & Harris, *Digital Design and Computer Architecture*.
