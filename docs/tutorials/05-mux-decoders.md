@@ -30,3 +30,4 @@ Explique por que um MUX 4:1 exige duas linhas de seleção e por que um decoder 
 - [All About Circuits — Decoder](https://www.allaboutcircuits.com/textbook/digital/chpt-9/decoder/)
 - [Neso Academy — Introduction to Multiplexers](https://www.youtube.com/watch?v=FKvnmxte98A)
 - [Neso Academy — Demultiplexer as Decoder](https://www.youtube.com/watch?v=vMvvggyriCc)
+- Livro: Mano & Ciletti, *Digital Design*, capítulo de lógica combinacional; Harris & Harris, *Digital Design and Computer Architecture*, capítulo de combinational logic.
