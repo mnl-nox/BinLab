@@ -20,7 +20,7 @@ Instale Rust stable e Node.js 22. Em seguida:
 
 ```bash
 cd apps/web
-npm ci
+npm install
 npm run build
 cd ../desktop/src-tauri
 cargo test
