@@ -32,7 +32,7 @@ export default function App() {
           <LogicLab />
           <footer className="app-footer">
             <span>BINLAB <b>·</b> DIGITAL LOGIC SIMULATOR</span>
-            <span><CircuitBoard size={13} /> Motor C17 em desenvolvimento</span>
+            <span><CircuitBoard size={13} /> C17 · combinacional + DFF isolado</span>
           </footer>
         </div>
       </main>
