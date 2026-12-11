@@ -1,63 +1,90 @@
-# Revisão técnica — motor de lógica C17 — 2026-12-10
+# Revisão técnica — BinLab Digital Logic Simulator — 2026-12-10
 
-## Escopo
+## Escopo e classificação
 
-Revisão estática do primeiro protótipo do motor C17 em `engine/include/binlab/logic.h`, `engine/src/logic.c`, `engine/tests/test_logic.c` e `engine/CMakeLists.txt`. O escopo inclui avaliação de portas, validação do grafo combinacional, ciclo de build e limites atuais.
+Revisão estática e de evidências CI da implementação disponível nesta branch. Foram considerados o motor C17, a ABI nativa, o host Tauri/Rust, o editor React/TypeScript, os workflows e o empacotamento Linux.
 
-Esta revisão não é auditoria independente, análise formal, fuzzing de longo prazo nem certificação de segurança.
+Isto não é auditoria independente, pentest, verificação formal, análise dinâmica de todos os caminhos nem certificação de segurança. A conclusão é de protótipo funcional combinacional; não de produto estável.
+
+## Arquitetura observada
+
+- UI: React + TypeScript + Vite.
+- Desktop host: Tauri 2 + Rust.
+- Núcleo lógico: biblioteca C17, compilada e ligada estaticamente ao host.
+- Fronteira: DTOs tipados no comando Tauri e FFI C com versão ABI.
+- Web: avaliador TypeScript separado para prévia; não substitui o motor nativo do desktop.
+- Linux: configuração de bundle para DEB, RPM, AppImage e Pacman; manifesto Flatpak GNOME 51 separado.
 
 ## Controles implementados
 
-- API C com versão ABI e códigos de status explícitos.
 - Valores LOW, HIGH e UNKNOWN.
-- Validação de tipos, aridade, valores, IDs, referências, pinos e múltiplos drivers.
+- Validação de tipo, aridade, valores, IDs, referências, pinos e múltiplos drivers.
 - Limites de 4.096 componentes, 16.384 fios e 8 entradas por componente.
-- Índice de IDs ordenado e busca binária para referências.
-- Listas de adjacência para percorrer apenas conexões relacionadas ao componente.
-- Ordenação topológica antes da avaliação; ciclos são rejeitados.
-- Falhas de validação estrutural não devem alterar os valores de saída existentes.
-- Alocações temporárias verificadas e liberadas em caminho comum de saída.
-- Build C17 com warnings estritos e opção ASan/UBSan.
-- Testes para tabelas verdade, UNKNOWN, aridade, grafo, ciclo, múltiplos drivers, IDs duplicados e validação transacional.
+- Índice de IDs e listas de adjacência para avaliação de grafos.
+- Ordenação topológica; ciclos combinacionais são rejeitados.
+- Caminhos de erro e alocação temporária tratados no núcleo.
+- Warnings estritos, ASan/UBSan e testes C.
+- Harness libFuzzer para tipos, aridades, valores, pinos e referências; smoke de 10 segundos no CI.
+- Testes Rust que chamam a ABI real e verificam XOR, link do núcleo C17 e rejeição de múltiplos drivers.
+- No desktop, o editor envia o grafo ao C17 e compara o resultado com a prévia TypeScript antes de exibir.
+- Configuração Tauri desabilita o asset protocol não utilizado e define CSP restritiva.
 
-## Achados e riscos remanescentes
+## Evidência de CI disponível
 
-### BL-CORE-001 — Ausência de modelo sequencial e temporal
+No commit `0fdc4d73c28b9480c86234edc67a12109ede1376`:
 
-- **Severidade:** bloqueador funcional para release completa.
-- **Estado:** aberto por escopo.
-- **Impacto:** o motor atual é combinacional; não simula latch, flip-flop, registrador, clock, atraso ou setup/hold.
-- **Ação:** implementar estado sequencial e semântica de borda em fase isolada, com atualização simultânea e testes temporais.
+- Job C17: sucesso.
+- Job Web quality/tests: sucesso.
+- Site institucional: sucesso na validação de PR.
+- Testes Python arquivados em 3.8 e 3.13: sucesso.
+- Smoke libFuzzer: sucesso.
+- Testes Rust/ABI C17: 3 testes passaram.
+- Build de produção Tauri sem bundle: sucesso.
+- Geração de DEB, RPM, AppImage e pacote Pacman: concluída.
+- Job de validação dos pacotes falhou no teste do Pacman: o workflow procurava `PKGBUILD` dentro do arquivo tar.gz, embora o bundler gere `PKGBUILD` e `.SRCINFO` como arquivos adjacentes ao tarball. A checagem foi corrigida na branch; a nova execução precisa confirmar o resultado.
 
-### BL-CORE-002 — Integração C/UI parcial
+Portanto, os pacotes foram gerados, mas a validação automatizada integral ainda não está aprovada. Nenhuma instalação limpa foi comprovada.
 
-- **Severidade:** bloqueador funcional para release completa.
+## Achados e bloqueadores
+
+### BL-FUNC-001 — Lógica sequencial ausente
+- **Severidade:** bloqueador funcional.
+- **Estado:** aberto.
+- **Impacto:** latches, flip-flops, registradores, clock, bordas, reset e atualização simultânea ainda não existem.
+- **Ação:** implementar máquina de estados/eventos determinística e testes de sequência.
+
+### BL-FUNC-002 — Temporização física/diagramas ainda ausentes
+- **Severidade:** bloqueador funcional.
+- **Estado:** aberto.
+- **Impacto:** animação atual é uma indicação visual em ordem topológica; não representa atraso elétrico nem tempo de propagação físico.
+- **Ação:** definir modelo de atraso, delta cycles, escalonamento e diagramas temporais; manter animação desacoplada da semântica.
+
+### BL-FUNC-003 — Editor e fluxo de projetos incompletos
+- **Severidade:** alto.
+- **Estado:** aberto.
+- **Impacto:** faltam drag-and-drop refinado, snap, seleção múltipla, undo/redo, debugger e persistência/import/export versionado.
+- **Ação:** concluir UX e formato de projeto com parser limitado antes de ativar importação.
+
+### BL-SEC-001 — Fuzzing e revisão independentes
+- **Severidade:** alto.
 - **Estado:** parcialmente mitigado.
-- **Impacto:** a bancada desktop chama o motor C17 por um comando Tauri tipado para simular uma porta isolada. O navegador continua em prévia local e o editor de grafos ainda não envia circuitos completos ao motor.
-- **Ação:** concluir o editor, DTOs versionados, lifecycle de sessão e snapshots; remover a lógica duplicada da UI quando a integração Web/Desktop estiver validada.
+- **Impacto:** smoke de 10 s não substitui fuzzing prolongado, corpus mantido, análise de crashes e auditoria independente.
+- **Ação:** executar fuzzing contínuo/prolongado, guardar corpus e reproduções, revisar ABI e lifecycle.
 
-### BL-CORE-003 — Fuzzing prolongado e benchmark ainda pendentes
+### BL-PKG-001 — Instalação limpa e matriz de distribuição
+- **Severidade:** bloqueador de release estável.
+- **Estado:** aberto.
+- **Impacto:** CI gera quatro formatos em Ubuntu 22.04 x86_64, mas isso não prova instalação/execução em Debian, Ubuntu, Fedora, Arch ou openSUSE. Flatpak tem manifesto, ainda sem instalação e smoke comprovados.
+- **Ação:** validar em VMs limpas, checar dependências, launch, ícone, desktop entry, atualização e desinstalação.
 
-- **Severidade:** médio.
-- **Estado:** parcialmente mitigado.
-- **Impacto:** o harness libFuzzer e o smoke de 10 s exercitam entradas inválidas, mas não cobrem sessões longas, corpus persistente ou medição de limites máximos.
-- **Ação:** ampliar corpus, agendar fuzzing prolongado, manter crashes minimizados como regressões e executar benchmarks com grafos esparsos/densos.
-
-### BL-CORE-004 — Formato de projeto e parser ainda não definidos
-
-- **Severidade:** médio.
-- **Estado:** aberto por escopo.
-- **Impacto:** não há persistência nem superfície de importação no protótipo; portanto, não existe ainda schema de projeto para endurecer.
-- **Ação:** definir schema versionado, parser limitado, validação de IDs e migrações antes de habilitar import/export.
-
-## Resultado de CI
-
-- O motor C17 com índice de IDs, listas de adjacência e testes transacionais compilou e passou no job C17 com ASan/UBSan.
-- Execução GitHub Actions `48573912278` (commit `ea75687cd21554dfe7df39bc7a0a58551c214c9f`): C17, testes/build Web, validação HTML/referências locais do site e regressão Python 3.8/3.13 concluídos com sucesso.
-- Execução `48578503450` (commit `945c0070cbed992208333a8c12c1fc920844dea2`): host Tauri, testes Rust e simulação XOR/múltiplos drivers através da ABI C passaram; lockfiles npm/Cargo foram gerados e versionados.
-- Execução `48579510965` (commit `a43abe26554db1773d76040b3e5363760ef2344f`): job C17 libFuzzer smoke (10 s) compilou e passou; C17, Web, site e regressão Python também passaram. O job desktop ainda estava em andamento no momento desta revisão.
-- A UI tem bancada de uma porta e animação básica de fluxo de sinal; ainda não há editor de grafos completo, sequencial ou debugger visual.
+### BL-SUPPLY-001 — Governança de release
+- **Severidade:** bloqueador de release estável.
+- **Estado:** aberto.
+- **Impacto:** SBOM, proveniência, assinatura, checksums finais e política de publicação ainda precisam de validação.
+- **Ação:** gerar SBOM/proveniência, assinar artefatos e tag, publicar notas e hashes após aprovação dos gates.
 
 ## Conclusão
 
-O núcleo combinacional inicial apresenta separação adequada entre API e implementação, validação estrutural, limites explícitos e cobertura de testes básica. Ainda não está pronto para produção ou release estável. Os bloqueadores funcionais e de segurança acima devem ser encerrados com evidência verificável, não apenas documentação.
+O núcleo combinacional e a integração desktop já ultrapassaram o estágio de scaffold: existe execução de grafos pelo C17, editor visual e testes reais através da ABI. O build Tauri e a geração de pacotes Linux também funcionam em CI.
+
+O BinLab ainda não atende ao primeiro entregável completo porque não possui lógica sequencial, clock, temporização real, diagramas de timing, persistência e validação de instalação limpa. O release estável não deve ser publicado até esses gates serem concluídos. O erro de validação Pacman foi corrigido no workflow, mas precisa de uma execução verde posterior para ser considerado encerrado.
