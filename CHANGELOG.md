@@ -14,6 +14,9 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 - O desktop envia grafos ao motor C17; a Web usa avaliador TypeScript local como prévia.
 - Adicionado pulso animado nos fios ativos, com respeito a prefers-reduced-motion.
 - Adicionados testes TypeScript para tabelas XOR, propagação UNKNOWN, topologia, ciclos e múltiplos drivers.
+- Adicionado formato de projeto JSON v1 com validação de schema, limites, IDs, pinos, referências e drivers.
+- Adicionados salvamento local, importação/exportação JSON, histórico undo/redo e reposicionamento de nós por arraste com snap de 10 px.
+- Adicionados testes do parser/serializador de projetos para round-trip e entradas inválidas.
 
 ### Interface, tutoriais e identidade
 - Criado site institucional multi-página: produto, documentação, downloads, privacidade e 404.
@@ -28,6 +31,7 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 ### CI, segurança e supply chain
 - Corrigida validação Pacman: tarball do bundler validado como payload; PKGBUILD e .SRCINFO verificados como metadados adjacentes. .PKGINFO não é exigido antes de makepkg.
 - Padronizada instalação reproduzível de dependências Node com npm ci no CI.
+- Adicionada geração de inventário CycloneDX a partir de Cargo metadata e pacotes npm instalados, além de SHA-256 para artefatos de validação.
 - Adicionado job C17 com CMake, warnings estritos, ASan e UBSan.
 - Adicionado harness libFuzzer e smoke test de 10 s para entradas inválidas e grafos aleatórios.
 - Adicionado job Tauri 2 em Ubuntu 22.04 com cargo test --locked e teste da ABI C.

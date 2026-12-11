@@ -21,11 +21,11 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 0 | Auditoria e definição de produto | Escopo, ADRs, threat model, arquitetura e baseline documentados |
 | 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C versionada e testada |
 | 2 | Componentes sequenciais | Latches, flip-flops, registradores, clock e atualização por borda |
-| 3 | Editor de circuitos | Canvas combinacional básico concluído; drag-and-drop, snap, seleção, undo/redo e debugger ainda pendentes |
+| 3 | Editor de circuitos | Canvas, arraste de nós, snap de 10 px, undo/redo e import/export JSON v1 implementados; seleção múltipla e debugger pendentes |
 | 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
 | 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
 | 6 | Circuitos de referência | Somadores, mux/demux, decodificadores e ALU introdutória |
-| 7 | Projetos e tutoriais | Exemplos, documentação didática, import/export com schema versionado |
+| 7 | Projetos e tutoriais | JSON v1, salvamento local, import/export e parser defensivo implementados; migração de schema e exemplos de referência executáveis pendentes |
 | 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
 | 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |
 | 10 | Release estável | CI verde, notas, checksums, SBOM/proveniência e documentação final |
@@ -48,10 +48,11 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [ ] Implementar elementos sequenciais e clock.
 - [x] Entregar editor visual de grafos combinacionais, conexão por pinos, remoção de componentes/fios e simulação desktop via C17.
 - [x] Adicionar animação de fios ativos na bancada/editor com respeito a `prefers-reduced-motion`.
-- [ ] Evoluir editor com drag-and-drop, seleção, snap-to-grid, undo/redo e debugger visual.
+- [x] Adicionar arraste de nós, snap de 10 px, undo/redo e operações básicas de projeto JSON v1.
+- [ ] Adicionar seleção múltipla e debugger visual.
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
-- [ ] Implementar e validar todos os recursos funcionais do primeiro entregável.
+- [ ] Implementar sequencial, clock, timing e circuitos de referência; concluir migração de schema e validação de projetos.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release

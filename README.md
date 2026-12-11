@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: lógica sequencial, clock, temporização real, persistência/importação/exportação, validação de instalação e gates de supply chain continuam pendentes. Builds de CI não são releases suportadas.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: lógica sequencial, clock, temporização real, circuitos de referência, migração de projetos, validação de instalação e gates de supply chain continuam pendentes. O editor já oferece reposicionamento por arraste com snap, undo/redo, salvamento local e import/export JSON v1. Builds de CI não são releases suportadas.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -113,7 +113,7 @@ O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppIm
 - Limites explícitos para quantidade de componentes, conexões e pinos; limites de eventos serão definidos com o motor temporal.
 - Rejeição de referências inválidas, ciclos combinacionais não permitidos e estados inconsistentes.
 - Sem execução de scripts ou código arbitrário dentro de projetos de circuito.
-- Parser de projetos com limites de tamanho, profundidade e campos será obrigatório antes de habilitar importação.
+- Parser JSON v1 de projetos implementado com limites de tamanho, contagem, IDs, pinos e múltiplos drivers; migrações de schema e fuzzing específico continuam pendentes.
 - Testes unitários C/Rust, ASan/UBSan e smoke de fuzzing libFuzzer de 10 segundos no CI; fuzzing prolongado e testes de propriedades continuam pendentes.
 - Builds e dependências auditáveis; permissões mínimas em CI.
 

@@ -49,7 +49,8 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 - Flatpak tem manifesto GNOME 51 e script de build, mas ainda não foi instalado/testado em ambiente limpo.
 - O site institucional foi expandido para páginas de produto, documentação, downloads, privacidade e 404, com demo didática, SEO e sitemap.
 - A versão dos artefatos foi alinhada a 0.1.0-alpha.1 para não produzir builds com aparência de release estável.
-- O primeiro entregável funcional ainda está incompleto: lógica sequencial, clock, temporização real, timing diagrams, persistência e import/export versionado faltam.
+- O editor agora possui reposicionamento por arraste com snap de 10 px, undo/redo, salvamento local e import/export JSON v1 com validação defensiva. Migrações de schema e fuzzing do parser ainda faltam.
+- O primeiro entregável funcional ainda está incompleto: lógica sequencial, clock, temporização real, timing diagrams e circuitos de referência executáveis faltam.
 - Fuzzing prolongado, auditoria independente, SBOM/proveniência, assinatura e instalação em matriz de distribuições permanecem pendentes.
 
 **Status de publicação: NO-GO para release público 0.1.0-alpha.1 e 1.0.0.** Builds de CI são artefatos de validação, não pacotes suportados. O workflow de publicação deve ser habilitado apenas após todos os critérios do primeiro entregável e gates de segurança/distribuição serem aprovados. A versão legada 0.3.2 não deve ser reutilizada.

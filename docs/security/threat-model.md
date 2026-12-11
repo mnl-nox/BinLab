@@ -28,7 +28,7 @@ Este modelo cobre o simulador de circuitos digitais local-first: motor C17, fron
 | Grafo malformado | IDs duplicados, referências inexistentes ou pinos inválidos | Validação estrutural antes da avaliação |
 | Resultado incorreto | Ordem não determinística ou estado sequencial aplicado parcialmente | Semântica formal, ordenação estável e atualização simultânea |
 | Multiple-driver | Dois componentes dirigem a mesma entrada | Rejeição com diagnóstico explícito |
-| Parser hostil | Projeto serializado contém payload excessivo ou profundamente aninhado | Schema versionado, limites de bytes/profundidade/itens |
+| Parser hostil | Projeto serializado contém payload excessivo, campos inválidos ou referências forjadas | JSON v1, limite de 1 MiB, limite de componentes/fios, validação de IDs, tipos, posições, pinos e drivers |
 | Execução arbitrária | Projeto tenta embutir scripts ou macros | Formato declarativo; nenhum executor de conteúdo |
 | Supply chain | Dependência ou ação CI comprometida | Dependências controladas, SHA fixo, permissões mínimas, SBOM |
 | Pacote adulterado | Binário alterado em espelho ou transporte | SHA-256, proveniência e assinatura quando disponível |
@@ -43,11 +43,11 @@ Este modelo cobre o simulador de circuitos digitais local-first: motor C17, fron
 - Harness libFuzzer cobre enums, valores, aridades, pinos e referências; smoke de 10 s é executado no CI.
 - Host Tauri recebe DTOs tipados, aplica limites e chama a ABI C; layouts C/Rust são verificados em compilação.
 
-Esses controles ainda não constituem auditoria completa. A integração desktop já envia grafos combinacionais do editor para o C17; a prévia Web usa TypeScript. O protótipo não implementa estado sequencial, clock, atrasos, resolução de barramentos ou parser de projetos.
+O formato JSON v1 agora possui parser/serializador defensivo, limite de 1 MiB, até 128 componentes e 1.024 fios no editor, validação de referências e drivers, armazenamento local, import/export e testes de entradas inválidas. O parser ainda precisa de fuzzing dedicado e migrações de schema. Esses controles não constituem auditoria completa. A integração desktop já envia grafos combinacionais do editor para o C17; a prévia Web usa TypeScript. O protótipo não implementa estado sequencial, clock, atrasos ou resolução de barramentos.
 
 ## Requisitos antes do release
 
-1. Fuzzing prolongado da ABI e fuzzing do parser quando o formato de projeto for implementado.
+1. Fuzzing prolongado da ABI e do parser JSON v1; adicionar testes de migração quando novos schemas forem introduzidos.
 2. Testes de limites e comportamento sob pressão de memória.
 3. Testes de determinismo e regressão dos circuitos de referência.
 4. Revisão de ownership e lifecycle na fronteira nativa.

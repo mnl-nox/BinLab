@@ -3,61 +3,46 @@
 **Data da atualização:** 2026-12-10  
 **Branch:** project/digital-logic-simulator  
 **Pull request:** [#26 — foco no simulador de lógica digital](https://github.com/mnl-nox/BinLab/pull/26)  
-**Commit desta atualização:** c3f4aa3915377311f8465316df71741ef62b2ede
-
-## Produto e escopo
-
-O produto ativo está concentrado exclusivamente no BinLab Digital Logic Simulator. A geração antiga foi preservada em archive/ e no histórico Git, sem ser carregada como dependência do simulador.
+**Último commit de produto:** 5d322c100ab3e2f6abb24e942d0606e4d598e250
 
 ## Entregas implementadas
 
 - Motor combinacional C17 com LOW/HIGH/UNKNOWN, validação estrutural, limites, avaliação topológica e rejeição de ciclos/múltiplos drivers.
-- Testes C com warnings estritos, ASan/UBSan e smoke de fuzzing libFuzzer.
+- Testes C, warnings estritos, ASan/UBSan e smoke de fuzzing libFuzzer.
 - Host desktop Tauri 2/Rust com FFI C e DTOs tipados.
-- Editor visual combinacional React/TypeScript com componentes, pinos, fios, entradas alternáveis e simulação.
-- Execução do grafo no C17 no desktop e comparação diferencial com a prévia TypeScript.
-- Animação topológica de sinais; não representa atraso físico.
-- Site institucional multi-página: página do produto, demo interativa de portas, documentação, downloads, privacidade e 404.
-- SEO/Open Graph, sitemap, robots.txt, tema claro/escuro, navegação móvel e layout responsivo.
-- Documentação de arquitetura, escopo, ADRs, tutoriais, threat model, auditoria, roadmap, release e distribuição.
-- Licença MIT para código e CC BY 4.0 para ativos visuais identificados em branding/LICENSE.
-- CI para C17, Rust/ABI, Web, site, Python legado arquivado e fuzz smoke.
+- Editor visual React/TypeScript com componentes, pinos, fios, entradas alternáveis e simulação desktop via C17.
+- Reposicionamento de componentes por arraste, snap de 10 px, histórico undo/redo e atalhos Ctrl+Z/Ctrl+Y.
+- Formato JSON v1 de projeto com limite de 1 MiB, 128 componentes e 1.024 fios, validação de schema, IDs, tipos, posições, referências, pinos e múltiplos drivers.
+- Salvamento local, importação e exportação JSON; testes de round-trip e entradas inválidas.
+- Site multi-página com produto, demo didática, documentação, downloads, privacidade, 404, SEO/Open Graph, sitemap e robots.txt.
+- Tutoriais de lógica digital, arquitetura, threat model, auditoria, release plan e checklist de release.
+- Licença MIT para código e CC BY 4.0 para ativos visuais identificados.
+- CI para C17, Rust/ABI, Web, site, Python legado e fuzz smoke; geração de SBOM CycloneDX e checksums adicionada ao pipeline.
 
-## Distribuição
-
-O CI gera DEB, RPM, AppImage e um tarball de payload Pacman acompanhado por PKGBUILD/.SRCINFO. Isso ainda não prova instalação limpa nem suporte oficial. O manifesto Flatpak existe, mas precisa de build e execução em runtime limpo.
-
-A versão dos artefatos foi alinhada a 0.1.0-alpha.1 para evitar que builds de validação pareçam uma release estável.
-
-## Falhas conhecidas e correções
-
-A validação Pacman anterior exigia .PKGINFO dentro do tarball. O Tauri gera o tarball de payload e os arquivos de receita AUR como itens separados; .PKGINFO é produzido por makepkg. O workflow foi ajustado para validar a listagem do tarball e os campos de PKGBUILD/.SRCINFO. A CI do commit atual precisa confirmar esse ajuste.
-
-A validação do site passou no workflow de preview associado ao PR. O deploy público do GitHub Pages só ocorre após integração em main.
-
-## Itens funcionais ainda não entregues
+## Limitações funcionais remanescentes
 
 - Latches, flip-flops, registradores e semântica sequencial.
-- Clock, atrasos, event scheduling, timing diagrams e debugger temporal.
-- Somadores, multiplexadores, demultiplexadores, decodificadores e ALU implementados como circuitos de referência executáveis.
-- Editor com drag-and-drop refinado, snap, seleção múltipla e undo/redo.
-- Persistência e import/export com schema versionado, migração e limites.
-- Fuzzing prolongado, benchmarks e auditoria independente.
-- Instalação limpa e launch smoke tests em distros declaradas.
-- Validação Flatpak em ambiente limpo.
-- SBOM completa, proveniência, assinatura e checksums de release.
+- Clock, event scheduling, atrasos configuráveis, timing diagrams e debugger temporal.
+- Somadores, multiplexadores, demultiplexadores, decodificadores e ALU como circuitos de referência executáveis.
+- Seleção múltipla e debugger visual.
+- Migrações entre versões de schema e fuzzing específico do parser JSON.
+
+## Distribuição e supply chain
+
+O CI gera DEB, RPM, AppImage e tarball de payload Pacman com PKGBUILD/.SRCINFO. A validação de pacote foi corrigida para não exigir .PKGINFO antes de makepkg. A execução atual ainda precisa confirmar geração, metadados, SBOM e checksums. Instalação limpa, inicialização e remoção em distros-alvo não foram demonstradas. Flatpak tem manifesto e script, mas precisa de execução em runtime limpo.
+
+A versão dos artefatos está alinhada a 0.1.0-alpha.1. Isso identifica uma linha de pré-release; não representa publicação pública.
 
 ## Avaliação
 
-**NO-GO para publicar 0.1.0-alpha.1 como primeiro entregável completo.** A página e o site estão entregues na branch, mas o aplicativo ainda não cumpre todos os critérios funcionais definidos no plano de release. Não anunciar recursos planejados como implementados e não tratar artefatos de CI como releases suportadas.
+**NO-GO para publicar 0.1.0-alpha.1 como primeiro entregável completo.** O site e os recursos de edição/projeto foram ampliados, mas o simulador ainda não cumpre os critérios sequenciais/temporais e de distribuição definidos no plano de release. Não tratar builds de CI como releases suportadas.
 
 ## Próximos gates
 
-1. Confirmar CI verde, incluindo validação dos pacotes.
+1. Confirmar CI verde, incluindo validação Pacman, SBOM e checksums.
 2. Implementar sequencial, clock e semântica temporal determinística no motor e UI.
-3. Implementar projetos versionados, undo/redo e interação essencial do editor.
-4. Completar circuitos de referência e tutoriais executáveis.
-5. Fazer fuzzing prolongado, benchmarks, revisão de segurança e acessibilidade.
-6. Testar instalação/execução/desinstalação em VMs limpas por distro/formato.
-7. Gerar SBOM, proveniência, SHA-256 e assinatura.
-8. Criar tag e release apenas depois da aprovação dos gates.
+3. Implementar circuitos de referência e debugger temporal.
+4. Fuzzing prolongado do motor/parser, benchmarks, revisão de segurança e acessibilidade.
+5. Instalação/execução/desinstalação em VMs limpas por distro/formato.
+6. Proveniência, assinatura e verificação dos artefatos.
+7. Criar tag e release apenas após aprovação de todos os gates.
