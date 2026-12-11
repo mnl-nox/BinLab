@@ -152,11 +152,23 @@ jobs:
           grep -Eq "^[[:space:]]*pkgver=" "$bundle_dir/pacman/PKGBUILD"
           grep -q "source=" "$bundle_dir/pacman/PKGBUILD"
           grep -q "^pkgbase =" "$bundle_dir/pacman/.SRCINFO"
+      - name: Generate CycloneDX dependency inventory
+        run: |
+          python -m py_compile scripts/generate-sbom.py
+          mkdir -p dist
+          python scripts/generate-sbom.py --npm-root apps/web --cargo-manifest apps/desktop/src-tauri/Cargo.toml --output dist/binlab-sbom.cdx.json
+      - name: Generate SHA-256 checksums for validation artifacts
+        run: |
+          find apps/desktop/src-tauri/target/release/bundle -type f -print0 | sort -z | xargs -0 sha256sum > dist/SHA256SUMS
+          sha256sum dist/binlab-sbom.cdx.json >> dist/SHA256SUMS
       - name: Upload Linux package artifacts for validation
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: binlab-linux-packages
-          path: apps/desktop/src-tauri/target/release/bundle/
+          path: |
+            apps/desktop/src-tauri/target/release/bundle/
+            dist/binlab-sbom.cdx.json
+            dist/SHA256SUMS
           if-no-files-found: error
       - name: Upload generated lockfiles for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
