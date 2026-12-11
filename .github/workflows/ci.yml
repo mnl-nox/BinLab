@@ -144,7 +144,9 @@ jobs:
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
           rpm -qp --requires "$rpm"
-          tar -tzf "$pacman" | grep -q 'PKGBUILD'
+          tar -tzf "$pacman" | grep -q '\\.PKGINFO'
+          test -f "$bundle_dir/pacman/PKGBUILD"
+          test -f "$bundle_dir/pacman/.SRCINFO"
       - name: Upload Linux package artifacts for validation
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
