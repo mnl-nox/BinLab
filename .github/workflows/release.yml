@@ -1,0 +1,167 @@
+name: Publish BinLab release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version from Tauri/Cargo/npm metadata (for example 0.1.0-alpha.1)"
+        required: true
+        type: string
+      publish:
+        description: "Explicitly authorize publication after release gates are approved"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binlab-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-sign:
+    if: inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out approved main branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Verify release approval, source and version
+        env:
+          RELEASE_VERSION: \${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          test "$(python -c 'import json; print(json.load(open("apps/desktop/src-tauri/tauri.conf.json"))["version"])')" = "$RELEASE_VERSION"
+          test "$(sed -n 's/^version = "\(.*\)"/\1/p' apps/desktop/src-tauri/Cargo.toml | head -n1)" = "$RELEASE_VERSION"
+          test "$(node -p 'require("./apps/web/package.json").version')" = "$RELEASE_VERSION"
+          tag="sim-v$RELEASE_VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Release tag already exists: $tag" >&2
+            exit 1
+          fi
+          test -f "docs/releases/$tag.md"
+
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+            cmake clang rpm fakeroot patchelf libfuse2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Test and build browser application
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Install Rust stable
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Rust and C engine
+        run: |
+          cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
+          cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+          cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+          cmake --build build/engine --parallel 2
+          ctest --test-dir build/engine --output-on-failure
+
+      - name: Build desktop binary and Linux bundles
+        working-directory: apps/web
+        run: |
+          npm run tauri:build -- --no-bundle
+          npm run tauri:bundle:linux
+
+      - name: Assemble release payload and dependency inventory
+        env:
+          RELEASE_VERSION: \${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/release
+          cp -a apps/desktop/src-tauri/target/release/bundle/. dist/release/
+          python scripts/generate-sbom.py \
+            --npm-root apps/web \
+            --cargo-manifest apps/desktop/src-tauri/Cargo.toml \
+            --output dist/release/binlab-sbom.cdx.json
+          git archive --format=tar.gz --prefix="BinLab-$RELEASE_VERSION/" \
+            "$GITHUB_SHA" -o "dist/release/BinLab-source-$RELEASE_VERSION.tar.gz"
+          printf '%s\n' "$GITHUB_SHA" > dist/release/SOURCE-COMMIT.txt
+
+      - name: Sign release payload with configured project key
+        env:
+          GPG_PRIVATE_KEY: \${{ secrets.BINLAB_GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: \${{ secrets.BINLAB_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GPG_PRIVATE_KEY" ] || [ -z "$GPG_PASSPHRASE" ]; then
+            echo "Configure BINLAB_GPG_PRIVATE_KEY and BINLAB_GPG_PASSPHRASE before publishing." >&2
+            exit 1
+          fi
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          key_id="$(gpg --batch --list-secret-keys --with-colons | awk -F: '$1 == "sec" {print $5; exit}')"
+          test -n "$key_id"
+          gpg --batch --armor --export "$key_id" > dist/release/BinLab-release-public-key.asc
+          (
+            cd dist/release
+            find . -type f ! -name 'SHA256SUMS' ! -name '*.asc' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          )
+          for file in dist/release/*; do
+            case "$file" in
+              *.asc) continue ;;
+            esac
+            gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "$GPG_PASSPHRASE" --local-user "$key_id" \
+              --armor --detach-sign "$file"
+          done
+
+      - name: Upload signed release payload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: binlab-release-payload
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
+    needs: build-and-sign
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Download signed payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974449e92b4886f43607fa02 # v4
+        with:
+          name: binlab-release-payload
+          path: dist/release
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RELEASE_VERSION: \${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          tag="sim-v$RELEASE_VERSION"
+          notes="docs/releases/$tag.md"
+          test -f "$notes"
+          args=()
+          if [[ "$RELEASE_VERSION" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$tag" dist/release/* \
+            --title "BinLab Digital Logic Simulator $RELEASE_VERSION" \
+            --notes-file "$notes" \
+            "\${args[@]}"
