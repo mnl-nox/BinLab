@@ -56,7 +56,7 @@ jobs:
           sudo apt-get install --no-install-recommends -y \
             libwebkit2gtk-4.1-dev build-essential curl wget file \
             libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-            cmake clang rpm fakeroot patchelf libfuse2
+            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -82,12 +82,35 @@ jobs:
           cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
           cmake --build build/engine --parallel 2
           ctest --test-dir build/engine --output-on-failure
+          clang-14 -std=c17 -g -O1 -fno-omit-frame-pointer \
+            -fsanitize=fuzzer,address,undefined -I engine/include \
+            engine/src/logic.c engine/fuzz/fuzz_logic.c -o /tmp/binlab-fuzz
+          mkdir -p /tmp/binlab-corpus
+          /tmp/binlab-fuzz -max_total_time=30 -max_len=256 /tmp/binlab-corpus
 
       - name: Build desktop binary and Linux bundles
         working-directory: apps/web
         run: |
           npm run tauri:build -- --no-bundle
           npm run tauri:bundle:linux
+
+      - name: Validate Linux package payloads
+        run: |
+          set -euo pipefail
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+          deb="$(find "$bundle/deb" -maxdepth 1 -name "*.deb" -print -quit)"
+          rpm="$(find "$bundle/rpm" -maxdepth 1 -name "*.rpm" -print -quit)"
+          appimage="$(find "$bundle/appimage" -maxdepth 1 -type f \\( -name "*.AppImage" -o -name "*.appimage" \\) -print -quit)"
+          pacman="$(find "$bundle/pacman" -maxdepth 1 -name "*.tar.gz" -print -quit)"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          dpkg-deb --info "$deb"
+          rpm -qp --requires "$rpm"
+          tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-files.txt"
+          test -s "$RUNNER_TEMP/pacman-files.txt"
+          grep -Eq "^[[:space:]]*pkgname=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgver=" "$bundle/pacman/PKGBUILD"
+          grep -q "source=" "$bundle/pacman/PKGBUILD"
+          grep -q "^pkgbase =" "$bundle/pacman/.SRCINFO"
 
       - name: Assemble release payload and dependency inventory
         env:
@@ -125,7 +148,7 @@ jobs:
           gpg --batch --armor --export "$key_id" > dist/release/BinLab-release-public-key.asc
           (
             cd dist/release
-            find . -type f ! -name 'SHA256SUMS' ! -name '*.asc' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+            find . -type f ! -name 'SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           )
           while IFS= read -r -d "" file; do
             case "$file" in
