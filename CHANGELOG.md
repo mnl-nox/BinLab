@@ -27,6 +27,8 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 - Criado site institucional multi-página: produto, documentação, downloads, privacidade e 404.
 - Adicionada demonstração interativa de portas lógicas no site, identificada como demo didática separada do motor C17.
 - Incluídos metadados SEO/Open Graph, sitemap, robots.txt, navegação acessível, tema persistente e layout responsivo.
+- Publicação Pages passou a incluir a prévia React em /app/, com avaliador TypeScript no navegador e distinção explícita do motor C17 desktop.
+- Criado workflow manual de release, bloqueado por variável de aprovação e chave GPG; gera pacotes, SBOM, checksums e assinaturas.
 - Reduzida a navegação Web ao simulador e a dois modos: editor de circuitos e laboratório de portas.
 - Atualizada a marca para uma identidade vetorial monocromática minimalista/underground.
 - Reescrito o site institucional com layout minimalista e índice de dez tutoriais.

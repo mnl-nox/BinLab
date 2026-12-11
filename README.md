@@ -141,6 +141,7 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Modelo de ameaças](docs/security/threat-model.md)
 - [Plano de releases](docs/RELEASE-PLAN.md)
 - [Checklist de release](docs/RELEASE-CHECKLIST.md)
+- [Template de notas de release](docs/RELEASE-TEMPLATE.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)

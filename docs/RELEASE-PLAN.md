@@ -20,6 +20,9 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 
 ## Pipeline de publicação
 
+O workflow `.github/workflows/release.yml` foi preparado, mas permanece bloqueado por padrão. Ele só executa se o operador disparar manualmente em `main`, marcar `publish=true` e a variável de repositório `BINLAB_RELEASE_APPROVED` estiver definida como `true`. A etapa de assinatura exige os secrets `BINLAB_GPG_PRIVATE_KEY` (chave privada ASCII-armored) e `BINLAB_GPG_PASSPHRASE`. O workflow valida versão consistente, CI funcional, engine, fuzz smoke, bundles e metadados, gera SBOM/checksums, assina os artefatos e publica tags `sim-vVERSION`. Também exige notas revisadas em `docs/releases/sim-vVERSION.md`. Não configure a variável de aprovação até que o checklist esteja concluído.
+
+
 1. Congelar escopo e atualizar CHANGELOG.
 2. Executar CI em branch protegida.
 3. Validar CMake Release e Debug + ASan/UBSan.

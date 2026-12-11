@@ -3,7 +3,7 @@
 **Data da atualização:** 2026-12-10  
 **Branch:** project/digital-logic-simulator  
 **Pull request:** [#26 — foco no simulador de lógica digital](https://github.com/mnl-nox/BinLab/pull/26)  
-**Último commit de produto:** 600442f6d78dbbeb28d075610dcbf6cee153029e
+**Último commit de produto:** 7aae17d987382e069ed8fea53a17d2aa229c3b1d
 
 ## Entregas implementadas
 
@@ -16,10 +16,11 @@
 - Reposicionamento de componentes por arraste, snap de 10 px, histórico undo/redo e atalhos Ctrl+Z/Ctrl+Y.
 - Formato JSON v1 de projeto com limite de 1 MiB, 128 componentes e 1.024 fios, validação de schema, IDs, tipos, posições, referências, pinos e múltiplos drivers.
 - Salvamento local, importação e exportação JSON; testes de round-trip e entradas inválidas.
-- Site multi-página com produto, demo didática, documentação, downloads, privacidade, 404, SEO/Open Graph, sitemap e robots.txt.
+- Site multi-página com produto, demo didática, documentação, downloads, privacidade, 404, SEO/Open Graph, sitemap e robots.txt; prévia React do simulador também é publicada em /app/ no artefato Pages.
 - Tutoriais de lógica digital, arquitetura, threat model, auditoria, release plan e checklist de release.
 - Licença MIT para código e CC BY 4.0 para ativos visuais identificados.
-- CI para C17, Rust/ABI, Web, site, Python legado e fuzz smoke; geração de SBOM CycloneDX e checksums adicionada ao pipeline.
+- CI para C17, Rust/ABI, Web, site, Python legado e fuzz smoke; geração preliminar de SBOM CycloneDX e checksums adicionada ao pipeline.
+- Workflow de release manual e bloqueado por aprovação explícita, com GPG signing, version checks, fuzz smoke, validação de pacotes, SBOM e SHA-256.
 
 ## Limitações funcionais remanescentes
 

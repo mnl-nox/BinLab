@@ -48,6 +48,8 @@ Este checklist é um bloqueio operacional. Um item só pode ser marcado após ev
 - [ ] SHA-256 de todos os artefatos.
 - [ ] Assinatura e procedimento de verificação documentados.
 - [ ] CHANGELOG, notas, versão e schema compatíveis.
+- [ ] Variável BINLAB_RELEASE_APPROVED e secrets GPG configurados somente após aprovação formal.
+- [ ] Notas de release específicas em docs/releases/sim-vVERSION.md, sem placeholders.
 - [ ] Release tag anotada e criada a partir de commit aprovado.
 - [ ] Instruções de instalação, atualização, remoção e rollback publicadas.
 
