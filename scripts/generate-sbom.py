@@ -15,7 +15,7 @@ from urllib.parse import quote
 def license_entries(value: object) -> list[dict[str, object]]:
     if isinstance(value, str) and value.strip():
         expression = value.strip()
-        if re.fullmatch(r"[A-Za-z0-9.+-]+(?:\\s+(?:AND|OR|WITH)\\s+[A-Za-z0-9.+-]+)*", expression):
+        if re.fullmatch(r"[A-Za-z0-9.+-]+(?:\s+(?:AND|OR|WITH)\s+[A-Za-z0-9.+-]+)*", expression):
             return [{"expression": expression}]
         return [{"license": {"name": expression}}]
     if isinstance(value, dict):
