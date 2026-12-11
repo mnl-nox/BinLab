@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Activity, BookOpen, CircuitBoard, RotateCcw } from "lucide-react";
 import CircuitEditor from "./CircuitEditor";
+import SequentialLab from "./SequentialLab";
 
 type Gate = "AND" | "OR" | "NOT" | "NAND" | "NOR" | "XOR" | "XNOR";
 type NativeSimulationResult = {
@@ -24,7 +25,7 @@ function evaluate(gate: Gate, a: boolean, b: boolean): boolean {
 }
 
 export default function LogicLab() {
-  const [view, setView] = useState<"circuit" | "gate">("circuit");
+  const [view, setView] = useState<"circuit" | "gate" | "sequential">("circuit");
   const [gate, setGate] = useState<Gate>("AND");
   const [a, setA] = useState(true);
   const [b, setB] = useState(false);
@@ -90,8 +91,9 @@ export default function LogicLab() {
       <div className="lab-view-tabs" role="tablist" aria-label="Modo de laboratório">
         <button role="tab" aria-selected={view === "circuit"} className={view === "circuit" ? "active" : ""} onClick={() => setView("circuit")}>Editor de circuitos</button>
         <button role="tab" aria-selected={view === "gate"} className={view === "gate" ? "active" : ""} onClick={() => setView("gate")}>Laboratório de portas</button>
+        <button role="tab" aria-selected={view === "sequential"} className={view === "sequential" ? "active" : ""} onClick={() => setView("sequential")}>Flip-flop D</button>
       </div>
-      {view === "circuit" ? <CircuitEditor /> : (
+      {view === "circuit" ? <CircuitEditor /> : view === "sequential" ? <SequentialLab /> : (
       <>
       <div className="section-heading">
         <div>
