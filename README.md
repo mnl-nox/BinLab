@@ -131,6 +131,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
 - [Auditorias](docs/audit/)
+- [Relatório de entrega — 10/12/2026](docs/reports/2026-12-10-delivery-status.md)
 - [Como contribuir](CONTRIBUTING.md)
 - [Histórico de alterações](CHANGELOG.md)
 
