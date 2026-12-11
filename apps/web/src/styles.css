@@ -336,3 +336,9 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
   .circuit-actions { flex-wrap:wrap; }
   .circuit-actions button { flex:1 1 calc(33.333% - 8px); }
 }
+
+
+/* Direct manipulation of circuit nodes */
+.circuit-node header { cursor:grab; touch-action:none; user-select:none; }
+.circuit-node header:active { cursor:grabbing; }
+.circuit-stage { touch-action:pan-x pan-y; }

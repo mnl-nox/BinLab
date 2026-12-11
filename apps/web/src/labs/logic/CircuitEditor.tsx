@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type PointerEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Cable, Download, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
 import {
@@ -56,6 +56,8 @@ export default function CircuitEditor() {
   const [history, setHistory] = useState<Array<{ components: CircuitComponent[]; wires: CircuitWire[] }>>([]);
   const [future, setFuture] = useState<Array<{ components: CircuitComponent[]; wires: CircuitWire[] }>>([]);
   const fileInput = useRef<HTMLInputElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef<{ id: number; offsetX: number; offsetY: number; originalComponents: CircuitComponent[]; originalWires: CircuitWire[]; moved: boolean } | null>(null);
   const desktop = isTauri();
 
   useEffect(() => {
@@ -115,6 +117,60 @@ export default function CircuitEditor() {
     setComponents(nextComponents);
     setWires(nextWires);
     invalidateSimulation(message);
+  }
+
+  function startDrag(event: PointerEvent<HTMLElement>, componentId: number) {
+    if ((event.target as HTMLElement).closest("button")) return;
+    const stage = stageRef.current;
+    const component = componentById.get(componentId);
+    if (!stage || !component) return;
+    const rect = stage.getBoundingClientRect();
+    const scrollLeft = stage.parentElement?.scrollLeft ?? 0;
+    const scrollTop = stage.parentElement?.scrollTop ?? 0;
+    dragState.current = {
+      id: componentId,
+      offsetX: event.clientX - rect.left + scrollLeft - component.x,
+      offsetY: event.clientY - rect.top + scrollTop - component.y,
+      originalComponents: components,
+      originalWires: wires,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const drag = dragState.current;
+    const stage = stageRef.current;
+    if (!drag || !stage) return;
+    const rect = stage.getBoundingClientRect();
+    const scrollLeft = stage.parentElement?.scrollLeft ?? 0;
+    const scrollTop = stage.parentElement?.scrollTop ?? 0;
+    const rawX = event.clientX - rect.left + scrollLeft - drag.offsetX;
+    const rawY = event.clientY - rect.top + scrollTop - drag.offsetY;
+    const x = Math.max(0, Math.min(940 - 178, Math.round(rawX / 10) * 10));
+    const y = Math.max(0, Math.min(10000, Math.round(rawY / 10) * 10));
+    if (!drag.moved && Math.abs(rawX - (components.find((item) => item.id === drag.id)?.x ?? x)) < 2 &&
+        Math.abs(rawY - (components.find((item) => item.id === drag.id)?.y ?? y)) < 2) return;
+    drag.moved = true;
+    setComponents((current) => current.map((component) =>
+      component.id === drag.id ? { ...component, x, y } : component,
+    ));
+  }
+
+  function endDrag() {
+    const drag = dragState.current;
+    if (!drag) return;
+    dragState.current = null;
+    if (!drag.moved) return;
+    setHistory((current) => [...current.slice(-49), {
+      components: drag.originalComponents,
+      wires: drag.originalWires,
+    }]);
+    setFuture([]);
+    setResult(null);
+    setActiveWireIds([]);
+    setError(null);
+    setStatus("Componente reposicionado · execute novamente");
   }
 
   function undo() {
@@ -344,7 +400,7 @@ export default function CircuitEditor() {
       {error && <div className="circuit-error" role="alert">{error}</div>}
 
       <div className="circuit-viewport">
-        <div className="circuit-stage" style={{ height: stageHeight }}>
+        <div ref={stageRef} className="circuit-stage" style={{ height: stageHeight }} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
           <svg className="circuit-wires" width="940" height={stageHeight} aria-label="Conexões do circuito">
             {wires.map((wire) => {
               const source = componentById.get(wire.sourceId);
@@ -373,7 +429,7 @@ export default function CircuitEditor() {
               className={"circuit-node" + (selectedSource === component.id ? " circuit-node-selected" : "")}
               style={{ left: component.x, top: component.y }}
             >
-              <header>
+              <header onPointerDown={(event) => startDrag(event, component.id)} title="Arraste para mover o componente">
                 <span>{component.kind}</span>
                 <small>#{component.id}</small>
                 <button className="node-remove" onClick={() => removeComponent(component.id)} aria-label={"Remover componente " + component.id}><Trash2 size={12}/></button>
