@@ -14,7 +14,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: binlab-release
@@ -92,7 +92,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/release
-          cp -a apps/desktop/src-tauri/target/release/bundle/. dist/release/
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+          find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -exec cp {} dist/release/ \;
+          find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -exec cp {} dist/release/ \;
+          find "$bundle/appimage" -maxdepth 1 -type f \( -name "*.AppImage" -o -name "*.appimage" \) -exec cp {} dist/release/ \;
+          find "$bundle/pacman" -maxdepth 1 -type f \( -name "*.tar.gz" -o -name "PKGBUILD" -o -name ".SRCINFO" \) -exec cp {} dist/release/ \;
+          test -n "$(find dist/release -maxdepth 1 -type f | head -n1)"
           python scripts/generate-sbom.py \
             --npm-root apps/web \
             --cargo-manifest apps/desktop/src-tauri/Cargo.toml \
@@ -119,14 +124,14 @@ jobs:
             cd dist/release
             find . -type f ! -name 'SHA256SUMS' ! -name '*.asc' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           )
-          for file in dist/release/*; do
+          while IFS= read -r -d "" file; do
             case "$file" in
               *.asc) continue ;;
             esac
             gpg --batch --yes --pinentry-mode loopback \
               --passphrase "$GPG_PASSPHRASE" --local-user "$key_id" \
               --armor --detach-sign "$file"
-          done
+          done < <(find dist/release -maxdepth 1 -type f -print0)
 
       - name: Upload signed release payload
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -140,6 +145,8 @@ jobs:
     if: inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
     needs: build-and-sign
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out release notes
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
