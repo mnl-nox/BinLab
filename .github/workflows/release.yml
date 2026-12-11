@@ -108,10 +108,10 @@ jobs:
           rpm -qp --requires "$rpm"
           tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-files.txt"
           test -s "$RUNNER_TEMP/pacman-files.txt"
-          grep -Eq "^[[:space:]]*pkgname=" "$bundle/pacman/PKGBUILD"
-          grep -Eq "^[[:space:]]*pkgver=" "$bundle/pacman/PKGBUILD"
-          grep -q "source=" "$bundle/pacman/PKGBUILD"
-          grep -q "^pkgbase =" "$bundle/pacman/.SRCINFO"
+          grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgver[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*source[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgbase[[:space:]]*=" "$bundle/pacman/.SRCINFO"
 
       - name: Assemble release payload and dependency inventory
         env:

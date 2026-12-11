@@ -148,10 +148,10 @@ jobs:
           test -s "$RUNNER_TEMP/pacman-archive-files.txt"
           test -f "$bundle_dir/pacman/PKGBUILD"
           test -f "$bundle_dir/pacman/.SRCINFO"
-          grep -Eq "^[[:space:]]*pkgname=" "$bundle_dir/pacman/PKGBUILD"
-          grep -Eq "^[[:space:]]*pkgver=" "$bundle_dir/pacman/PKGBUILD"
-          grep -q "source=" "$bundle_dir/pacman/PKGBUILD"
-          grep -q "^pkgbase =" "$bundle_dir/pacman/.SRCINFO"
+          grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgver[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*source[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgbase[[:space:]]*=" "$bundle_dir/pacman/.SRCINFO"
       - name: Generate CycloneDX dependency inventory
         run: |
           python -m py_compile scripts/generate-sbom.py
