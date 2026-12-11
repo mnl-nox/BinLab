@@ -368,3 +368,11 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
 .seq-trace th { color:var(--muted); font-size:8px; letter-spacing:.1em; }
 .seq-trace td strong { color:var(--accent); }
 @media(max-width:760px) { .sequential-grid { grid-template-columns:1fr; } .seq-input-row { grid-template-columns:1fr; gap:5px; } }
+
+
+/* Reproducible circuit templates */
+.circuit-template-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:12px; }
+.template-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.template-buttons button { display:inline-flex; align-items:center; min-height:29px; padding:0 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); font-size:9px; cursor:pointer; }
+.template-buttons button:hover { border-color:var(--accent); color:var(--accent); }
+.circuit-stage { width:1160px; }

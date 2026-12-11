@@ -10,6 +10,7 @@ import {
   type LogicValue,
 } from "./circuit";
 import { parseProject, serializeProject } from "./project";
+import { circuitTemplates, loadCircuitTemplate } from "./templates";
 
 type NativeSimulationResult = {
   engineAbiVersion: number;
@@ -94,6 +95,10 @@ export default function CircuitEditor() {
     () => Math.max(470, ...components.map((component) => component.y + 150)),
     [components],
   );
+  const stageWidth = useMemo(
+    () => Math.max(940, ...components.map((component) => component.x + 220)),
+    [components],
+  );
   const componentById = useMemo(
     () => new Map(components.map((component) => [component.id, component])),
     [components],
@@ -147,7 +152,7 @@ export default function CircuitEditor() {
     const scrollTop = stage.parentElement?.scrollTop ?? 0;
     const rawX = event.clientX - rect.left + scrollLeft - drag.offsetX;
     const rawY = event.clientY - rect.top + scrollTop - drag.offsetY;
-    const x = Math.max(0, Math.min(940 - 178, Math.round(rawX / 10) * 10));
+    const x = Math.max(0, Math.min(stageWidth - 178, Math.round(rawX / 10) * 10));
     const y = Math.max(0, Math.min(10000, Math.round(rawY / 10) * 10));
     if (!drag.moved && Math.abs(rawX - (components.find((item) => item.id === drag.id)?.x ?? x)) < 2 &&
         Math.abs(rawY - (components.find((item) => item.id === drag.id)?.y ?? y)) < 2) return;
@@ -238,6 +243,13 @@ export default function CircuitEditor() {
       setError(importError instanceof Error ? importError.message : String(importError));
       setStatus("Falha ao importar projeto");
     }
+  }
+
+  function loadReferenceTemplate(id: string) {
+    const template = loadCircuitTemplate(id);
+    if (!template) return;
+    commitCircuit(template.components, template.wires, "Circuito de referência carregado · " + template.name);
+    setSelectedSource(null);
   }
 
   function addComponent(kind: GateKind) {
@@ -383,6 +395,15 @@ export default function CircuitEditor() {
         </div>
       </div>
 
+      <div className="circuit-template-row">
+        <span className="field-label">Circuitos de referência</span>
+        <div className="template-buttons">
+          {circuitTemplates.map((template) => (
+            <button key={template.id} onClick={() => loadReferenceTemplate(template.id)}>{template.name}</button>
+          ))}
+        </div>
+      </div>
+
       <div className="circuit-palette">
         <span className="field-label">Adicionar componente</span>
         <div className="palette-buttons">
@@ -400,8 +421,8 @@ export default function CircuitEditor() {
       {error && <div className="circuit-error" role="alert">{error}</div>}
 
       <div className="circuit-viewport">
-        <div ref={stageRef} className="circuit-stage" style={{ height: stageHeight }} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
-          <svg className="circuit-wires" width="940" height={stageHeight} aria-label="Conexões do circuito">
+        <div ref={stageRef} className="circuit-stage" style={{ height: stageHeight, width: stageWidth }} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
+          <svg className="circuit-wires" width={stageWidth} height={stageHeight} aria-label="Conexões do circuito">
             {wires.map((wire) => {
               const source = componentById.get(wire.sourceId);
               const destination = componentById.get(wire.destinationId);
