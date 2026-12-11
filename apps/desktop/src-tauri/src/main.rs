@@ -141,7 +141,13 @@ fn logic_code(value: u8, label: &str) -> Result<i32, String> {
 }
 
 #[tauri::command]
-fn step_d_flip_flop(q: u8, previous_clock: u8, data: u8, clock: u8, reset: u8) -> Result<DffStepResult, String> {
+fn step_d_flip_flop(
+    q: u8,
+    previous_clock: u8,
+    data: u8,
+    clock: u8,
+    reset: u8,
+) -> Result<DffStepResult, String> {
     let mut state = CDffState {
         q: logic_code(q, "Q")?,
         previous_clock: logic_code(previous_clock, "previous clock")?,
@@ -157,7 +163,10 @@ fn step_d_flip_flop(q: u8, previous_clock: u8, data: u8, clock: u8, reset: u8) -
     if status != 0 {
         return Err(status_name(status).to_string());
     }
-    Ok(DffStepResult { q: state.q as u8, previous_clock: state.previous_clock as u8 })
+    Ok(DffStepResult {
+        q: state.q as u8,
+        previous_clock: state.previous_clock as u8,
+    })
 }
 
 #[tauri::command]
@@ -263,7 +272,9 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, WireInput};
+    use super::{
+        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, WireInput,
+    };
 
     #[test]
     fn native_host_links_c17_engine() {
