@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas e o editor visual de grafos combinacionais já existem. O desktop envia o circuito completo ao motor C17 por Tauri; o navegador usa um avaliador TypeScript de prévia. Lógica sequencial, timing diagrams, debugger, persistência e instaladores Linux ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas e o editor visual de grafos combinacionais já existem. O desktop compila e executa o motor C17 e envia grafos combinacionais completos por Tauri 2/Rust; o resultado nativo é comparado com a prévia TypeScript. A CI já gera pacotes DEB, RPM, AppImage e Pacman, mas a validação automatizada dos metadados de Pacman está sendo corrigida. Lógica sequencial, temporização real, timing diagrams, debugger, persistência e testes de instalação limpa ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -58,7 +58,7 @@ C17 simulation core
   └── deterministic event scheduling
 ```
 
-O motor C será independente de React, filesystem, rede e toolkit gráfico. A interface não implementará regras elétricas/lógicas críticas. A fronteira nativa será pequena, versionada, validada e coberta por testes. A decisão de desktop Tauri 2 está registrada em ADRs; a matriz final de distribuição Linux depende de builds e instalações limpas.
+O motor C17 é independente de React, filesystem, rede e toolkit gráfico. A interface não implementa regras lógicas críticas no desktop. A fronteira nativa é pequena, versionada, validada e coberta por testes. A decisão de desktop Tauri 2 está registrada em ADRs.
 
 ## Desenvolvimento
 
@@ -101,11 +101,11 @@ cmake --build build/engine --parallel
 ctest --test-dir build/engine --output-on-failure
 ```
 
-O motor atual implementa portas fundamentais, UNKNOWN, validação do grafo e avaliação topológica. Latches, flip-flops, clock, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
+O motor atual implementa portas fundamentais, UNKNOWN, validação do grafo, rejeição de ciclos/múltiplos drivers e avaliação topológica. Latches, flip-flops, clock, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
 ## Desktop Linux
 
-O shell desktop Tauri 2 está em scaffold e liga o motor C17 por uma pequena ABI C chamada pelo processo Rust. A direção de distribuição é Flatpak primário e DEB/RPM secundários; AppImage só será considerado após validação de dependências WebKitGTK. Nenhum formato será anunciado como suportado antes de passar por instalação e smoke tests reais.
+O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppImage e pacote-fonte Pacman/AUR em Ubuntu 22.04 x86_64. Flatpak possui manifesto GNOME 51 e script de build separados. **Geração de pacote não equivale a suporte oficial**: ainda faltam instalações limpas, launch smoke tests e verificação de atualização/desinstalação nas distribuições-alvo. Consulte [guia de empacotamento](docs/packaging/linux.md).
 
 ## Segurança e qualidade
 
@@ -114,7 +114,7 @@ O shell desktop Tauri 2 está em scaffold e liga o motor C17 por uma pequena ABI
 - Rejeição de referências inválidas, ciclos combinacionais não permitidos e estados inconsistentes.
 - Sem execução de scripts ou código arbitrário dentro de projetos de circuito.
 - Parser de projetos com limites de tamanho, profundidade e campos será obrigatório antes de habilitar importação.
-- Testes unitários, propriedades, fuzzing libFuzzer do motor C17 e sanitizers C.
+- Testes unitários C/Rust, ASan/UBSan e smoke de fuzzing libFuzzer de 10 segundos no CI; fuzzing prolongado e testes de propriedades continuam pendentes.
 - Builds e dependências auditáveis; permissões mínimas em CI.
 
 Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
@@ -124,6 +124,8 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 - [Escopo e critérios de aceite](docs/PRODUCT-SCOPE.md)
 - [Arquitetura do simulador](docs/architecture/digital-logic-simulator.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Build e instalação Linux](docs/packaging/linux.md)
+- [Modelo de ameaças](docs/security/threat-model.md)
 - [Plano de releases](docs/RELEASE-PLAN.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
