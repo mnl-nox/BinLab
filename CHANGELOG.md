@@ -36,7 +36,8 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 ### CI, segurança e supply chain
 - Corrigida validação Pacman: tarball do bundler validado como payload; PKGBUILD e .SRCINFO verificados como metadados adjacentes. .PKGINFO não é exigido antes de makepkg.
 - Padronizada instalação reproduzível de dependências Node com npm ci no CI.
-- Adicionada geração de inventário CycloneDX a partir de Cargo metadata e pacotes npm instalados, além de SHA-256 para artefatos de validação.
+- Adicionada geração de inventário CycloneDX 1.5 a partir de Cargo metadata e pacotes npm instalados, além de SHA-256 para artefatos de validação.
+- Alinhados metadados de licença MIT em package.json e Cargo.toml; CC BY 4.0 permanece restrita aos ativos visuais.
 - Adicionado job C17 com CMake, warnings estritos, ASan e UBSan.
 - Adicionado harness libFuzzer e smoke test de 10 s para entradas inválidas e grafos aleatórios.
 - Adicionado job Tauri 2 em Ubuntu 22.04 com cargo test --locked e teste da ABI C.

@@ -116,6 +116,7 @@ O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppIm
 - Parser JSON v1 de projetos implementado com limites de tamanho, contagem, IDs, pinos e múltiplos drivers; migrações de schema e fuzzing específico continuam pendentes.
 - Testes unitários C/Rust, ASan/UBSan e smoke de fuzzing libFuzzer de 10 segundos no CI; fuzzing prolongado e testes de propriedades continuam pendentes.
 - Builds e dependências auditáveis; permissões mínimas em CI.
+- CI gera inventário CycloneDX 1.5 preliminar e SHA-256 dos artefatos de validação; revisão manual das licenças e proveniência final ainda são gates de release.
 
 Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
 

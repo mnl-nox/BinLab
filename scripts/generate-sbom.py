@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import re
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -12,7 +14,10 @@ from urllib.parse import quote
 
 def license_entries(value: object) -> list[dict[str, object]]:
     if isinstance(value, str) and value.strip():
-        return [{"license": {"name": value.strip()}}]
+        expression = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9.+-]+(?:\\s+(?:AND|OR|WITH)\\s+[A-Za-z0-9.+-]+)*", expression):
+            return [{"expression": expression}]
+        return [{"license": {"name": expression}}]
     if isinstance(value, dict):
         name = value.get("type") or value.get("name")
         if isinstance(name, str) and name.strip():
@@ -26,7 +31,7 @@ def license_entries(value: object) -> list[dict[str, object]]:
 
 
 def component(kind: str, name: str, version: str, license_value: object) -> dict[str, object]:
-    namespace = quote(name, safe="@/-._")
+    namespace = quote(name, safe="/-._")
     purl = f"pkg:{kind}/{namespace}@{quote(version, safe='.+-')}"
     result: dict[str, object] = {
         "type": "library",
@@ -92,6 +97,7 @@ def main() -> int:
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
+        "serialNumber": "urn:uuid:" + str(uuid.uuid4()),
         "version": 1,
         "metadata": {
             "timestamp": datetime.now(timezone.utc).isoformat(),

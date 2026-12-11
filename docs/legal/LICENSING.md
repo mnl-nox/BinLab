@@ -10,7 +10,7 @@ Os ativos de marca em `branding/` e `website/assets/` são disponibilizados sob 
 
 ## Dependências
 
-O projeto utiliza ferramentas e bibliotecas de terceiros na interface Web, shell desktop e motor nativo. Antes de cada release, a lista exata de dependências transitivas deve ser obtida do lockfile e incluída em SBOM SPDX ou CycloneDX. Cada licença deve ser verificada a partir do repositório oficial e do pacote efetivamente distribuído.
+O projeto utiliza ferramentas e bibliotecas de terceiros na interface Web, shell desktop e motor nativo. O CI gera um inventário CycloneDX 1.5 a partir de Cargo metadata e dos package.json instalados em node_modules, além de SHA-256 dos artefatos de validação. Antes de release, a SBOM deve ser revisada contra os lockfiles, metadados upstream e conteúdo efetivamente empacotado; entradas sem licença declarada exigem triagem manual. Cada licença deve ser verificada a partir do repositório oficial e do pacote efetivamente distribuído.
 
 Nenhuma licença de dependência deve ser inferida apenas pelo nome do projeto. Avisos de terceiros devem acompanhar os pacotes quando exigidos.
 
@@ -24,4 +24,4 @@ Contribuidores devem ter direito de licenciar suas alterações sob MIT e preser
 
 ## Estado
 
-O simulador ainda não tem release estável. A geração Python/Tkinter anterior está preservada em `archive/legacy-python/` e não é a linha de produto ativa.
+O código-fonte e o pacote Web declaram MIT; o Cargo manifest também declara MIT. A identidade visual mantém CC BY 4.0 separada. A SBOM gerada no CI é inventário automatizado preliminar, não parecer jurídico nem aprovação automática de compatibilidade. O simulador ainda não tem release estável. A geração Python/Tkinter anterior está preservada em `archive/legacy-python/` e não é a linha de produto ativa.
