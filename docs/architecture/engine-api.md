@@ -33,6 +33,8 @@ A versão inicial não implementa alta impedância, resolução de barramento, a
 
 ## D flip-flop isolado
 
+Decisão registrada em [ADR 0003](adr/0003-dff-state-transition.md).
+
 bl_dff_step() recebe estado caller-owned (Q e clock anterior), D, clock atual e reset. O reset é assíncrono ativo em HIGH e tem prioridade; a borda positiva LOW → HIGH captura D; sem borda, Q é mantido. Reset UNKNOWN, clock UNKNOWN ou clock anterior UNKNOWN propagam UNKNOWN de forma conservadora. A função não mantém estado global: o chamador precisa armazenar e devolver o estado entre os passos.
 
 Essa API é um elemento sequencial isolado para o laboratório didático. Ainda não existe integração de flip-flops, latches ou registradores ao grafo combinacional; feedback sequencial e event scheduling exigem uma camada temporal própria.

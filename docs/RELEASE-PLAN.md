@@ -45,7 +45,7 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 
 - A linha de versões do simulador está separada da versão legada 0.3.2.
 - O host desktop Tauri/Rust executa o motor C17 pela ABI e os testes de XOR/múltiplos drivers passam.
-- CI gerou DEB, RPM, AppImage e pacote-fonte Pacman em Ubuntu 22.04 x86_64. A primeira validação falhou por uma checagem incorreta do conteúdo Pacman; a checagem foi corrigida para validar `.PKGINFO` dentro do tarball e `PKGBUILD`/`.SRCINFO` como arquivos adjacentes. A execução posterior ainda precisa confirmar o ajuste.
+- CI gerou DEB, RPM, AppImage e pacote-fonte Pacman em Ubuntu 22.04 x86_64. A primeira validação falhou por uma checagem incorreta do conteúdo Pacman. A checagem atual valida a integridade/listagem do tarball de payload e os campos essenciais de PKGBUILD/.SRCINFO como arquivos adjacentes; `.PKGINFO` só é produzido após makepkg. A execução CI mais recente ainda precisa confirmar o ajuste.
 - Flatpak tem manifesto GNOME 51 e script de build, mas ainda não foi instalado/testado em ambiente limpo.
 - O site institucional foi expandido para páginas de produto, documentação, downloads, privacidade e 404, com demo didática, SEO e sitemap.
 - A versão dos artefatos foi alinhada a 0.1.0-alpha.1 para não produzir builds com aparência de release estável.

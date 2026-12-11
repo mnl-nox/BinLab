@@ -132,6 +132,8 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 
 - [Escopo e critérios de aceite](docs/PRODUCT-SCOPE.md)
 - [Arquitetura do simulador](docs/architecture/digital-logic-simulator.md)
+- [Formato de projetos JSON v1](docs/architecture/project-format-v1.md)
+- [ADR — estado de D flip-flop](docs/architecture/adr/0003-dff-state-transition.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Build e instalação Linux](docs/packaging/linux.md)
 - [Modelo de ameaças](docs/security/threat-model.md)

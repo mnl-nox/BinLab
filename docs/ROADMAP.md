@@ -53,7 +53,8 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [ ] Adicionar seleção múltipla e debugger visual.
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
-- [ ] Implementar sequencial, clock, timing e circuitos de referência; concluir migração de schema e validação de projetos.
+- [ ] Implementar latches, registradores, integração sequencial ao grafo, clock/event scheduler e timing diagrams.
+- [ ] Adicionar demux e ALU introdutória; concluir migração de schema e fuzzing do parser.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
