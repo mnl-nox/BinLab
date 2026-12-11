@@ -5,6 +5,9 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 ## Não lançado — transição para Digital Logic Simulator
 
 ### Produto e arquitetura
+- Adicionada API C17 para transição de D flip-flop por borda positiva, com reset assíncrono ativo em HIGH e propagação conservadora de UNKNOWN.
+- Integrado comando Tauri/Rust para chamar o DFF C17 e laboratório visual de estado/clock com prévia Web e histórico discreto de amostras.
+- Adicionados testes C e Rust para borda de subida, retenção, reset e integração ABI.
 - Redefinido o escopo ativo para o BinLab Digital Logic Simulator.
 - Movidos CLI, GUI Tkinter, leitor de artefatos, testes, empacotamento e documentação antiga para archive/.
 - Implementado motor combinacional C17 com portas fundamentais, semântica UNKNOWN, limites, validação de grafo, avaliação topológica e rejeição de ciclos/múltiplos drivers.

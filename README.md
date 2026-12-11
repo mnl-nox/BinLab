@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: lógica sequencial, clock, temporização real, circuitos de referência, migração de projetos, validação de instalação e gates de supply chain continuam pendentes. O editor já oferece reposicionamento por arraste com snap, undo/redo, salvamento local e import/export JSON v1. Builds de CI não são releases suportadas.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: integração sequencial ao grafo, latches, registradores, clock completo, temporização real, circuitos de referência, migração de projetos, validação de instalação e gates de supply chain continuam pendentes. O editor já oferece reposicionamento por arraste com snap, undo/redo, salvamento local e import/export JSON v1. Builds de CI não são releases suportadas.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -101,7 +101,7 @@ cmake --build build/engine --parallel
 ctest --test-dir build/engine --output-on-failure
 ```
 
-O motor atual implementa portas fundamentais, UNKNOWN, validação do grafo, rejeição de ciclos/múltiplos drivers e avaliação topológica. Latches, flip-flops, clock, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
+O motor C17 implementa o grafo combinacional e uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH). O laboratório DFF já usa essa API no desktop. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
 ## Desktop Linux
 

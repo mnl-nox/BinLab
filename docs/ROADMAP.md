@@ -20,7 +20,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 |---|---|---|
 | 0 | Auditoria e definição de produto | Escopo, ADRs, threat model, arquitetura e baseline documentados |
 | 1 | Motor lógico C17 | Portas, grafo, avaliação combinacional, validação e API C versionada e testada |
-| 2 | Componentes sequenciais | Latches, flip-flops, registradores, clock e atualização por borda |
+| 2 | Componentes sequenciais | API isolada de D flip-flop por borda positiva e laboratório visual implementados; latches, registradores, clock integrado e grafo sequencial pendentes |
 | 3 | Editor de circuitos | Canvas, arraste de nós, snap de 10 px, undo/redo e import/export JSON v1 implementados; seleção múltipla e debugger pendentes |
 | 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
 | 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
@@ -45,7 +45,8 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Versionar lockfiles npm e Cargo; CI usa `npm ci` e `cargo test --locked`.
 - [x] Adicionar harness libFuzzer e smoke test de 10 s para o motor C17.
 - [x] Implementar protótipo inicial do motor combinacional C17; build e testes ASan/UBSan aprovados no CI do commit ea75687cd21554dfe7df39bc7a0a58551c214c9f.
-- [ ] Implementar elementos sequenciais e clock.
+- [x] Implementar transição isolada de D flip-flop em C17, comando Tauri e laboratório visual com testes de borda/reset.
+- [ ] Integrar elementos sequenciais ao grafo e implementar latches, registradores, clock e escalonamento de eventos.
 - [x] Entregar editor visual de grafos combinacionais, conexão por pinos, remoção de componentes/fios e simulação desktop via C17.
 - [x] Adicionar animação de fios ativos na bancada/editor com respeito a `prefers-reduced-motion`.
 - [x] Adicionar arraste de nós, snap de 10 px, undo/redo e operações básicas de projeto JSON v1.

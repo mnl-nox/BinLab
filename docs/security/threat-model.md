@@ -43,7 +43,7 @@ Este modelo cobre o simulador de circuitos digitais local-first: motor C17, fron
 - Harness libFuzzer cobre enums, valores, aridades, pinos e referências; smoke de 10 s é executado no CI.
 - Host Tauri recebe DTOs tipados, aplica limites e chama a ABI C; layouts C/Rust são verificados em compilação.
 
-O formato JSON v1 agora possui parser/serializador defensivo, limite de 1 MiB, até 128 componentes e 1.024 fios no editor, validação de referências e drivers, armazenamento local, import/export e testes de entradas inválidas. O parser ainda precisa de fuzzing dedicado e migrações de schema. Esses controles não constituem auditoria completa. A integração desktop já envia grafos combinacionais do editor para o C17; a prévia Web usa TypeScript. O protótipo não implementa estado sequencial, clock, atrasos ou resolução de barramentos.
+O formato JSON v1 agora possui parser/serializador defensivo, limite de 1 MiB, até 128 componentes e 1.024 fios no editor, validação de referências e drivers, armazenamento local, import/export e testes de entradas inválidas. O parser ainda precisa de fuzzing dedicado e migrações de schema. Esses controles não constituem auditoria completa. A integração desktop já envia grafos combinacionais do editor para o C17; a prévia Web usa TypeScript. Uma API isolada de D flip-flop já implementa borda positiva, reset assíncrono ativo em HIGH e propagação conservadora de UNKNOWN; o host Tauri chama essa API. Isso ainda não integra estado sequencial ao grafo. Latches, registradores, clock integrado, atrasos ou resolução de barramentos permanecem ausentes.
 
 ## Requisitos antes do release
 

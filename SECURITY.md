@@ -27,6 +27,6 @@ Não publique detalhes de uma vulnerabilidade explorável em issue pública. Use
 
 ## Estado
 
-O motor C17 combinacional inicial possui testes de portas, grafo, ciclos, múltiplos drivers e fuzz smoke. O desktop Tauri já integra a simulação combinacional por ABI C; a API ainda não deve ser tratada como estabilizada. Clock e elementos sequenciais permanecem pendentes. Projetos JSON v1 já possuem validação defensiva, armazenamento local e import/export; fuzzing do parser e migrações de schema ainda estão pendentes. Empacotamento Linux e auditoria independente permanecem pendentes.
+O motor C17 combinacional inicial possui testes de portas, grafo, ciclos, múltiplos drivers e fuzz smoke. O desktop Tauri já integra a simulação combinacional por ABI C; a API ainda não deve ser tratada como estabilizada. Uma API isolada de D flip-flop e um laboratório C17 estão implementados e testados; latches, registradores, integração sequencial ao grafo e clock/event scheduling completos permanecem pendentes. Projetos JSON v1 já possuem validação defensiva, armazenamento local e import/export; fuzzing do parser e migrações de schema ainda estão pendentes. Empacotamento Linux e auditoria independente permanecem pendentes.
 
 Consulte [docs/security/threat-model.md](docs/security/threat-model.md) para o modelo de ameaças atualizado.
