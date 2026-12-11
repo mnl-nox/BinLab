@@ -3,7 +3,7 @@
 **Data da atualização:** 2026-12-10  
 **Branch:** project/digital-logic-simulator  
 **Pull request:** [#26 — foco no simulador de lógica digital](https://github.com/mnl-nox/BinLab/pull/26)  
-**Último commit de produto:** de8a188409b89833691a6f27d403048749ddc02a
+**Último commit de produto:** 600442f6d78dbbeb28d075610dcbf6cee153029e
 
 ## Entregas implementadas
 

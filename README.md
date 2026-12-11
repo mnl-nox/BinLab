@@ -24,7 +24,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Portas lógicas: AND, OR, NOT, NAND, NOR, XOR e XNOR.
 - Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
 - Simulação determinística de circuitos combinacionais.
-- Elementos sequenciais: latches, flip-flops e registradores.
+- Laboratório isolado de D flip-flop já disponível; latches, registradores e integração sequencial ao grafo fazem parte do escopo pendente.
 - Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
