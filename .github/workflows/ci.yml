@@ -144,9 +144,12 @@ jobs:
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
           rpm -qp --requires "$rpm"
-          tar -tzf "$pacman" | grep -Fq ".PKGINFO"
+          tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-archive-files.txt"
           test -f "$bundle_dir/pacman/PKGBUILD"
           test -f "$bundle_dir/pacman/.SRCINFO"
+          test -s "$RUNNER_TEMP/pacman-archive-files.txt"
+          grep -Eq "(^|/)usr/bin/(binlab|binlab-desktop)$" "$RUNNER_TEMP/pacman-archive-files.txt"
+          grep -q "source=" "$bundle_dir/pacman/PKGBUILD"
       - name: Upload Linux package artifacts for validation
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

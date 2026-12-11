@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f"><meta name="description" content="Estado dos downloads e instruções de build do BinLab Digital Logic Simulator.">
+  <link rel="canonical" href="https://mnl-nox.github.io/BinLab/download.html">
+  <title>Download e instalação — BinLab</title><link rel="icon" href="./assets/binlab-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><script defer src="./main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header"><a class="brand" href="./"><img class="brand-logo" src="./assets/binlab-logo.svg" alt="BinLab"></a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button><nav id="site-nav" class="site-nav" aria-label="Navegação principal"><a href="./#produto">Produto</a><a href="./#recursos">Recursos</a><a href="./docs.html">Documentação</a><a href="./download.html" aria-current="page">Download</a></nav><div class="header-actions"><button class="theme-toggle" type="button" aria-label="Ativar tema claro"><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button><a class="button button-small button-outline" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></header>
+  <main id="main" class="section-wrap">
+    <section class="page-hero"><p class="eyebrow">BINLAB / DISTRIBUTION</p><h1>Instalação com<br><em>rastreabilidade.</em></h1><p>Esta página distingue os artefatos de CI de uma release pública suportada. Não instale builds experimentais em máquinas de produção.</p></section>
+    <section class="page-content">
+      <div class="notice"><strong>Primeiro release público ainda não disponível.</strong> Os pacotes gerados pelo CI são artefatos de validação. Ainda faltam instalação limpa por distribuição, validação de runtime, SBOM/proveniência e assinatura. Nenhum pacote deve ser tratado como estável.</div>
+      <div class="content-grid">
+        <article class="content-card"><h2>DEB — Debian / Ubuntu</h2><p>Formato previsto para sistemas com WebKitGTK 4.1. A compatibilidade precisa ser confirmada em instalações limpas.</p><span class="tag tag-planned">Validação pendente</span></article>
+        <article class="content-card"><h2>RPM — Fedora e derivados</h2><p>Pacote gerado no ambiente de CI. Dependências e inicialização gráfica ainda precisam de teste nas versões declaradas.</p><span class="tag tag-planned">Validação pendente</span></article>
+        <article class="content-card"><h2>AppImage</h2><p>Artefato portátil, mas não totalmente independente do WebKitGTK do sistema. Não há suporte declarado ainda.</p><span class="tag tag-planned">Validação pendente</span></article>
+        <article class="content-card"><h2>Pacman / Arch</h2><p>O Tauri gera um tarball de fontes/arquivos acompanhado por PKGBUILD e .SRCINFO. O pacote instalável final é produzido pelo makepkg.</p><span class="tag tag-planned">Validação pendente</span></article>
+        <article class="content-card"><h2>Flatpak</h2><p>Manifesto e script existem, mas a construção, instalação, permissões e execução em runtime limpo ainda precisam ser testadas.</p><span class="tag tag-planned">Validação pendente</span></article>
+        <article class="content-card"><h2>Release e integridade</h2><p>Uma publicação suportada incluirá changelog, SHA-256, SBOM, proveniência, licença e instruções de atualização/remoção.</p><span class="tag tag-planned">Gate de release</span></article>
+      </div>
+      <h2 style="margin:48px 0 14px;font-size:23px;letter-spacing:-.04em">Executar a partir do código-fonte</h2>
+      <p style="max-width:750px;color:var(--muted);font-size:11px;line-height:1.9">Para desenvolvimento e avaliação técnica, use o branch de trabalho e siga as dependências oficiais do Tauri para sua distribuição. Este fluxo não representa uma instalação de release.</p>
+      <pre class="code-block"><code>git clone https://github.com/mnl-nox/BinLab.git
+cd BinLab
+git switch project/digital-logic-simulator
+cd apps/web
+npm ci
+npm run dev</code></pre>
+      <p style="color:var(--muted);font-size:10px">Para o host desktop, instale Node.js 22, Rust stable, CMake, compilador C e dependências WebKitGTK 4.1 da sua distribuição.</p>
+      <div class="release-actions"><a class="button button-primary" href="https://github.com/mnl-nox/BinLab/releases" target="_blank" rel="noopener noreferrer">Consultar releases no GitHub ↗</a><a class="button button-quiet" href="https://github.com/mnl-nox/BinLab/actions" target="_blank" rel="noopener noreferrer">Ver builds do CI ↗</a></div>
+      <h2 style="margin:55px 0 15px;font-size:23px;letter-spacing:-.04em">Critérios antes da primeira publicação</h2>
+      <div class="doc-list">
+        <a href="https://github.com/mnl-nox/BinLab/blob/main/docs/RELEASE-PLAN.md"><strong>Plano de releases</strong><small>Versões, artefatos, critérios de saída e publicação ↗</small></a>
+        <a href="https://github.com/mnl-nox/BinLab/blob/main/docs/packaging/linux.md"><strong>Build e empacotamento Linux</strong><small>Dependências, formatos e validação por distro ↗</small></a>
+        <a href="https://github.com/mnl-nox/BinLab/blob/main/docs/testing/README.md"><strong>Estratégia de testes</strong><small>Testes nativos, UI, fuzzing e regressões ↗</small></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><a class="footer-brand" href="./"><img src="./assets/binlab-mark.svg" alt="" width="30" height="30"><strong>BINLAB</strong></a><p>Digital Logic Simulator · MIT</p><div class="footer-links"><a href="./docs.html">Documentação</a><a href="./privacy.html">Privacidade</a><a href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 BinLab contributors</span><span>Pacotes experimentais não são releases suportadas.</span></div></footer>
+</body></html>

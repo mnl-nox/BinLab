@@ -1,19 +1,23 @@
 # Site institucional — BinLab
 
-Site estático do BinLab Digital Logic Simulator, publicado via GitHub Pages a partir de `website/`. A página apresenta apenas o simulador de lógica digital, sua arquitetura, referências didáticas e roadmap.
+Site estático oficial do BinLab Digital Logic Simulator, publicado via GitHub Pages a partir de `website/`. O site é parte do produto: apresenta capacidades reais, status de release, documentação, tutoriais, instalação, segurança e privacidade.
+
+## Páginas
+
+- `index.html`: página principal, arquitetura, recursos verificados e demonstração interativa de portas.
+- `docs.html`: índice de documentação, tutoriais, arquitetura, segurança e contribuição.
+- `download.html`: status de distribuição e instruções de build. Não anuncia pacotes experimentais como release.
+- `privacy.html`: comportamento local-first e limites da política.
+- `404.html`: página de erro.
 
 ## Arquivos
 
-- `index.html`: apresentação do produto e referências de estudo.
-- `styles.css`: sistema visual responsivo, minimalista e monocromático.
-- `main.js`: navegação móvel e alternância de tema.
-- `assets/binlab-logo.svg`, `assets/binlab-logo-light.svg`: wordmark.
-- `assets/binlab-mark.svg`: símbolo compacto/fav icon.
-- `validate.py`: validação estrutural e referências locais.
+- `styles.css`: design system responsivo e acessível.
+- `main.js`: menu móvel, tema persistente e demo lógica.
+- `assets/`: marca vetorial.
+- `validate.py`: verificação de páginas, âncoras, imagens e referências locais.
 
 ## Validação local
-
-Na raiz do repositório:
 
 ```bash
 python website/validate.py
@@ -22,8 +26,6 @@ node --check website/main.js
 
 ## Publicação
 
-O workflow `.github/workflows/pages.yml` valida e publica a pasta `website/`. A publicação real ocorre somente após merge em `main` e conclusão bem-sucedida do workflow. A URL configurada é https://mnl-nox.github.io/BinLab/.
+O workflow `.github/workflows/pages.yml` valida e publica a pasta `website/` após push/merge em `main`. URL: https://mnl-nox.github.io/BinLab/.
 
-## Escopo
-
-O site não hospeda API nem aplicação executável. Não promove CLI, leitor de artefatos, laboratórios genéricos ou outros produtos fora do escopo atual.
+O site não hospeda API nem executa a aplicação desktop. A demonstração de portas é uma pequena calculadora didática no navegador; não é o motor C17.

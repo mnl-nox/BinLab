@@ -1,165 +1,181 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="BinLab é um simulador open source de lógica digital para projetar, simular e compreender circuitos digitais.">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="BinLab é um simulador open source de lógica digital. Construa circuitos combinacionais, teste portas lógicas e estude arquitetura digital em uma bancada local-first.">
   <link rel="canonical" href="https://mnl-nox.github.io/BinLab/">
   <meta property="og:title" content="BinLab — Digital Logic Simulator">
-  <meta property="og:description" content="Projete circuitos. Observe sinais. Entenda a lógica digital.">
-  <meta property="og:locale" content="pt_BR">
+  <meta property="og:description" content="Projete circuitos. Inspecione sinais. Entenda a lógica digital.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://mnl-nox.github.io/BinLab/">
   <meta property="og:image" content="https://mnl-nox.github.io/BinLab/assets/binlab-logo.svg">
-  <meta property="og:image:alt" content="BinLab — Digital Logic Simulator">
+  <meta property="og:image:alt" content="BinLab Digital Logic Simulator">
   <meta name="twitter:card" content="summary_large_image">
   <title>BinLab — Digital Logic Simulator</title>
   <link rel="icon" href="./assets/binlab-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BinLab Digital Logic Simulator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Linux",
+    "license": "https://opensource.org/license/mit/",
+    "codeRepository": "https://github.com/mnl-nox/BinLab",
+    "description": "Local-first open source digital logic simulator with a C17 combinational engine and visual circuit editor."
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="BinLab — início">
-      <img class="brand-logo" src="./assets/binlab-logo.svg" alt="BinLab Digital Logic Simulator">
+    <a class="brand" href="./" aria-label="BinLab — início">
+      <img class="brand-logo" src="./assets/binlab-logo.svg" alt="BinLab">
     </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span>
-    </button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Navegação principal">
-      <a href="#simulator">Simulador</a>
-      <a href="#features">Recursos</a>
-      <a href="#learn">Aprender</a>
-      <a href="#architecture">Arquitetura</a>
-      <a href="#roadmap">Roadmap</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+      <a href="#produto">Produto</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#aprender">Aprender</a>
+      <a href="./docs.html">Documentação</a>
+      <a href="./download.html">Download</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+      <button class="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema">
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
       </button>
-      <a class="header-github" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="button button-small button-outline" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="minimal-hero">
-      <div class="hero-inner">
-        <span class="minimal-kicker">OPEN SOURCE · DIGITAL SYSTEMS</span>
-        <h1>Logic, made<br><em>visible.</em></h1>
-        <p>Projete circuitos digitais. Acompanhe a propagação dos sinais. Compreenda o comportamento lógico — componente por componente.</p>
-        <div class="minimal-actions">
-          <a class="minimal-button primary" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Explorar o projeto <span>↗</span></a>
-          <a class="minimal-text-link" href="#learn">Começar a aprender <span>↓</span></a>
+    <section class="hero section-wrap" id="produto">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> OPEN SOURCE · DIGITAL SYSTEMS</p>
+        <h1>A lógica digital,<br><em>visível.</em></h1>
+        <p class="hero-lede">Projete circuitos, aplique sinais e acompanhe a avaliação lógica. Uma bancada local-first para aprender, experimentar e investigar sistemas digitais.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Explorar o código <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="./download.html">Estado do primeiro release <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-meta"><span>LOCAL-FIRST</span><span>ENGINE EM C17</span><span>LINUX DESKTOP TARGET</span></div>
+        <div class="hero-meta"><span>C17 ENGINE</span><span>TAURI 2 · RUST</span><span>MIT LICENSE</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="circuit-grid"></div>
-        <svg viewBox="0 0 680 360" role="presentation">
-          <g class="circuit-lines" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M35 90H170V180H250M35 270H170V180M430 180H530V90H640M530 180V270H640"/>
-            <path d="M430 180H530"/>
-          </g>
-          <g class="circuit-nodes" fill="currentColor">
-            <circle cx="35" cy="90" r="5"/><circle cx="35" cy="270" r="5"/><circle cx="640" cy="90" r="5"/><circle cx="640" cy="270" r="5"/>
-          </g>
-          <g class="gate-box">
-            <rect x="250" y="130" width="180" height="100" rx="3"/>
-            <path d="M295 150H330A30 30 0 0 1 330 210H295Z"/>
-            <text x="370" y="186" text-anchor="middle">AND</text>
-          </g>
-          <g class="signal-points"><circle cx="170" cy="90" r="5"/><circle cx="170" cy="270" r="5"/><circle cx="530" cy="90" r="5"/><circle cx="530" cy="270" r="5"/></g>
+      <div class="hero-visual" aria-label="Ilustração de um circuito lógico com duas entradas conectadas a uma porta AND e uma saída">
+        <div class="visual-chrome"><span>BINLAB / CIRCUIT VIEW</span><span>EXAMPLE 001</span></div>
+        <svg class="circuit-illustration" viewBox="0 0 620 340" role="img" aria-labelledby="circuit-title circuit-desc">
+          <title id="circuit-title">Circuito lógico AND</title>
+          <desc id="circuit-desc">Duas entradas digitais percorrem fios até uma porta AND. A saída segue para um indicador lógico.</desc>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+          <rect width="620" height="340" fill="url(#grid)"/>
+          <g class="wire"><path d="M58 112H210V150H276M58 250H210V190H276M430 170H545"/></g>
+          <g class="wire-node"><circle cx="58" cy="112" r="5"/><circle cx="58" cy="250" r="5"/><circle cx="545" cy="170" r="5"/></g>
+          <g class="logic-gate"><rect x="276" y="112" width="154" height="116" rx="7"/><path d="M312 135H346A35 35 0 0 1 346 205H312Z"/><text x="384" y="176">AND</text></g>
+          <g class="signal-label"><text x="35" y="88">A · HIGH</text><text x="35" y="280">B · LOW</text><text x="520" y="146">Y</text></g>
+          <circle class="signal-pulse pulse-a" cx="150" cy="112" r="5"/><circle class="signal-pulse pulse-b" cx="180" cy="250" r="5"/>
         </svg>
-        <div class="hero-art-label">SIGNAL FLOW / 001</div>
+        <div class="visual-footer"><span>COMBINATIONAL LOGIC</span><span>LOW / HIGH / UNKNOWN</span></div>
       </div>
     </section>
 
-    <section id="simulator" class="minimal-section simulator-section">
-      <div class="section-label">01 — THE WORKBENCH</div>
-      <div class="section-heading-min">
-        <h2>From a single gate<br>to a complete system.</h2>
-        <p>Uma bancada visual para construir, testar e investigar circuitos combinacionais e sequenciais. O simulador está em desenvolvimento ativo; esta página acompanha apenas funcionalidades verificadas no código.</p>
-      </div>
-      <div class="status-line"><span class="status-dot"></span><strong>Em desenvolvimento</strong><span>Motor C17 + editor combinacional · lógica sequencial em desenvolvimento</span></div>
-    </section>
-
-    <section id="features" class="minimal-section features-section">
-      <div class="section-label">02 — CAPABILITIES</div>
-      <div class="feature-grid">
-        <article><span>01</span><h3>Logic gates</h3><p>AND, OR, NOT, NAND, NOR, XOR e XNOR com semântica documentada.</p></article>
-        <article><span>02</span><h3>Circuit builder</h3><p>Canvas, componentes, pinos, conexões e inspeção estrutural.</p></article>
-        <article><span>03</span><h3>Signal animation</h3><p>Pulsos visuais nos fios ativos após a simulação; temporização real está em desenvolvimento.</p></article>
-        <article><span>04</span><h3>Sequential logic</h3><p>Latches, flip-flops, registradores, clock e diagramas temporais.</p></article>
-      </div>
-      <p class="feature-note">Os itens acima representam o escopo do produto. Recursos ainda não implementados serão identificados como planejados dentro da aplicação.</p>
-    </section>
-
-    <section id="learn" class="minimal-section learn-section">
-      <div class="section-label">03 — LEARNING LIBRARY</div>
-      <div class="section-heading-min">
-        <h2>Study the logic<br>behind the circuit.</h2>
-        <p>Uma trilha de estudo baseada em fundamentos de projeto digital, materiais abertos e aulas em vídeo. Os links direcionam aos autores e provedores originais.</p>
-      </div>
-      <div class="resource-list">
-        <article><div><span>BOOK / 01</span><h3>M. Morris Mano & Michael D. Ciletti</h3><p>Digital Design — álgebra booleana, circuitos combinacionais e sequenciais.</p></div><a href="https://www.pearson.com/en-gb/subject-catalog/p/Mano-Digital-Design-e-Book-Global-Edition-6th-Edition/P200000004916" target="_blank" rel="noopener noreferrer">Pearson ↗</a></article>
-        <article><div><span>BOOK / 02</span><h3>Sarah L. Harris & David Money Harris</h3><p>Digital Design and Computer Architecture — lógica combinacional, sequencial e blocos digitais.</p></div><a href="https://www.sciencedirect.com/book/9780128200643/digital-design-and-computer-architecture" target="_blank" rel="noopener noreferrer">Elsevier ↗</a></article>
-        <article><div><span>BOOK / 03</span><h3>John F. Wakerly</h3><p>Digital Design: Principles and Practices — fundamentos, temporização e projeto digital.</p></div><a href="https://www.wakerly.org/DDPP/" target="_blank" rel="noopener noreferrer">Página do autor ↗</a></article>
-        <article><div><span>OPEN TEXTBOOK</span><h3>All About Circuits</h3><p>Texto aberto com capítulos de portas lógicas, álgebra booleana, somadores, multiplexadores e circuitos sequenciais.</p></div><a href="https://www.allaboutcircuits.com/textbook/digital/" target="_blank" rel="noopener noreferrer">Ler online ↗</a></article>
-        <article><div><span>VIDEO COURSE</span><h3>Neso Academy — Digital Electronics</h3><p>Playlist de aulas sobre sinais digitais, álgebra booleana, portas, circuitos combinacionais e sequenciais.</p></div><a href="https://www.nesoacademy.org/ec/05-digital-electronics" target="_blank" rel="noopener noreferrer">Ver capítulos ↗</a></article>
-        <article><div><span>PROJECT COURSE</span><h3>Nand2Tetris</h3><p>Construa uma hierarquia computacional a partir de portas lógicas e componentes básicos.</p></div><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener noreferrer">Acessar curso ↗</a></article>
-      </div>
-      <div class="tutorial-index">
-        <div><span>01</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/01-logic-levels-and-gates.md">Níveis lógicos e portas</a></div>
-        <div><span>02</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/02-boolean-algebra.md">Álgebra booleana</a></div>
-        <div><span>03</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/03-combinational-circuits.md">Circuitos combinacionais</a></div>
-        <div><span>04</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/04-adders.md">Somadores binários</a></div>
-        <div><span>05</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/05-mux-decoders.md">MUX, DEMUX e decodificadores</a></div>
-        <div><span>06</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/06-latches-flip-flops.md">Latches e flip-flops</a></div>
-        <div><span>07</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/07-registers.md">Registradores e contadores</a></div>
-        <div><span>08</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/08-clock-and-timing.md">Clock e timing diagrams</a></div>
-        <div><span>09</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/09-basic-alu.md">ALU introdutória</a></div>
-        <div><span>10</span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/tutorials/10-circuit-debugging.md">Depuração de circuitos</a></div>
+    <section class="status-band">
+      <div class="section-wrap status-band-inner">
+        <div><span class="status-indicator status-building"></span><strong>Desenvolvimento ativo</strong></div>
+        <p>O motor combinacional e o editor visual estão implementados. O primeiro release público ainda depende da conclusão e validação das próximas etapas.</p>
+        <a href="./download.html">Ver critérios de release <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section id="architecture" class="minimal-section architecture-section">
-      <div class="section-label">04 — ENGINEERING</div>
-      <div class="section-heading-min">
-        <h2>Small surface.<br><em>Strict boundaries.</em></h2>
-        <p>No desktop, o host Tauri/Rust envia o grafo ao motor C17, que calcula o resultado. No navegador, o avaliador TypeScript oferece uma prévia local. A UI não manipula diretamente ponteiros nem estruturas nativas.</p>
+    <section class="section section-wrap" id="recursos">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CAPACIDADES</p><h2>Uma bancada.<br><em>Fundamentos sólidos.</em></h2></div>
+        <p>O escopo ativo é exclusivamente lógica digital. A tabela separa o que já pode ser usado do que ainda precisa ser construído e testado.</p>
       </div>
-      <div class="architecture-flow">
-        <div><span>01 / PRESENTATION</span><strong>React · TypeScript</strong><small>Editor, ports, visual feedback</small></div>
-        <i>↓</i>
-        <div><span>02 / DESKTOP HOST</span><strong>Tauri 2 · Rust</strong><small>IPC, typed DTOs, FFI boundary</small></div>
-        <i>↓</i>
-        <div><span>03 / SIMULATION CORE</span><strong>C17</strong><small>Graph validation, logic, evaluation</small></div>
+      <div class="capability-grid">
+        <article class="capability-card capability-live"><span class="card-index">01 — IMPLEMENTADO</span><div class="capability-icon">∧</div><h3>Portas lógicas</h3><p>AND, OR, NOT, NAND, NOR, XOR e XNOR, com LOW, HIGH e UNKNOWN.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card capability-live"><span class="card-index">02 — IMPLEMENTADO</span><div class="capability-icon">⌘</div><h3>Editor de circuitos</h3><p>Componentes, conexões por pinos, validação de grafo e inspeção de sinais combinacionais.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card capability-live"><span class="card-index">03 — IMPLEMENTADO</span><div class="capability-icon">C17</div><h3>Motor nativo</h3><p>Engine C17 com avaliação topológica, limites de recursos e integração desktop por ABI.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card"><span class="card-index">04 — PRÓXIMA ETAPA</span><div class="capability-icon">◷</div><h3>Lógica sequencial</h3><p>Latches, flip-flops, registradores, clock e atualização determinística de estado.</p><span class="tag tag-planned">Em desenvolvimento</span></article>
+        <article class="capability-card"><span class="card-index">05 — PRÓXIMA ETAPA</span><div class="capability-icon">⌁</div><h3>Temporização</h3><p>Escalonamento de eventos, atrasos configuráveis, timeline e timing diagrams.</p><span class="tag tag-planned">Em desenvolvimento</span></article>
+        <article class="capability-card"><span class="card-index">06 — PRÓXIMA ETAPA</span><div class="capability-icon">▤</div><h3>Projetos portáveis</h3><p>Salvar, abrir e exportar projetos com schema versionado e validação defensiva.</p><span class="tag tag-planned">Planejado</span></article>
       </div>
     </section>
 
-    <section id="roadmap" class="minimal-section roadmap-section">
-      <div class="section-label">05 — ROADMAP</div>
-      <div class="section-heading-min">
-        <h2>Built in stages.<br>Released with evidence.</h2>
-        <p>O release estável será publicado somente após a conclusão dos testes, auditoria, documentação e validação de instalação em Linux.</p>
+    <section class="section section-alt">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / EXPERIMENTE</p><h2>Teste uma porta<br><em>sem instalar nada.</em></h2></div>
+          <p>Esta demonstração executa uma tabela verdade simples no navegador. Ela ilustra a lógica booleana e não substitui o motor nativo do aplicativo.</p>
+        </div>
+        <div class="demo-panel">
+          <div class="demo-controls">
+            <label for="demo-gate">Porta lógica</label>
+            <select id="demo-gate"><option>AND</option><option>OR</option><option>XOR</option><option>NAND</option><option>NOR</option><option>XNOR</option><option>NOT</option></select>
+            <div class="demo-inputs">
+              <div><span>Entrada A</span><button class="signal-toggle" id="input-a" type="button" aria-pressed="true">1 · HIGH</button></div>
+              <div id="input-b-wrap"><span>Entrada B</span><button class="signal-toggle" id="input-b" type="button" aria-pressed="false">0 · LOW</button></div>
+            </div>
+            <div class="demo-output" aria-live="polite"><span>SAÍDA Y</span><strong id="demo-output">0</strong><small id="demo-output-label">LOW</small></div>
+          </div>
+          <div class="demo-truth">
+            <div class="demo-truth-heading"><strong>Tabela verdade</strong><span>Resultado calculado no cliente</span></div>
+            <table><thead><tr><th>A</th><th id="truth-b-head">B</th><th>Y</th></tr></thead><tbody id="truth-body"><tr><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+            <p id="demo-explanation">AND retorna HIGH somente quando todas as entradas estão em HIGH.</p>
+          </div>
+        </div>
       </div>
-      <ol class="roadmap-list">
-        <li><span>01</span><strong>Motor lógico C17</strong><small>Em implementação</small></li>
-        <li><span>02</span><strong>Elementos sequenciais e clock</strong><small>Planejado</small></li>
-        <li><span>03</span><strong>Editor visual de circuitos</strong><small>Planejado</small></li>
-        <li><span>04</span><strong>Animações e diagramas temporais</strong><small>Planejado</small></li>
-        <li><span>05</span><strong>Hardening, pacotes e release Linux</strong><small>Planejado</small></li>
-      </ol>
+    </section>
+
+    <section class="section section-wrap" id="arquitetura">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / ARQUITETURA</p><h2>Separação de responsabilidades.<br><em>Sem caixa-preta.</em></h2></div>
+        <p>A interface apresenta o circuito. O host desktop valida a fronteira IPC. O motor C executa a semântica lógica. Cada camada tem contrato e testes próprios.</p>
+      </div>
+      <div class="architecture">
+        <article><span>01 / INTERFACE</span><strong>React + TypeScript</strong><p>Editor, controles, inspeção e apresentação de resultados.</p></article>
+        <div class="architecture-arrow" aria-hidden="true">↓</div>
+        <article><span>02 / HOST DESKTOP</span><strong>Tauri 2 + Rust</strong><p>Lifecycle, IPC tipado, limites de entrada e adaptador FFI.</p></article>
+        <div class="architecture-arrow" aria-hidden="true">↓</div>
+        <article><span>03 / ENGINE</span><strong>C17</strong><p>Validação do grafo, avaliação topológica e diagnóstico determinístico.</p></article>
+      </div>
+      <div class="engineering-notes"><span>ENGINEERING NOTES</span><ul><li>ABI versionada e layout C/Rust verificado.</li><li>Limites explícitos para componentes, fios e pinos.</li><li>Testes C com ASan/UBSan e fuzz smoke no CI.</li><li>Sem execução de scripts ou macros em circuitos.</li></ul></div>
+    </section>
+
+    <section class="section section-alt" id="aprender">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / BIBLIOTECA DE ESTUDO</p><h2>Aprenda a lógica<br><em>por trás do circuito.</em></h2></div>
+          <p>Trilha técnica baseada em livros reconhecidos, materiais abertos e tutoriais reproduzíveis. Conteúdo externo permanece sob os direitos dos autores e provedores.</p>
+        </div>
+        <div class="learning-grid">
+          <a href="https://www.allaboutcircuits.com/textbook/digital/" target="_blank" rel="noopener noreferrer"><span>OPEN TEXTBOOK</span><strong>All About Circuits</strong><small>Portas, álgebra booleana, somadores e circuitos sequenciais ↗</small></a>
+          <a href="https://www.nand2tetris.org/" target="_blank" rel="noopener noreferrer"><span>PROJECT-BASED COURSE</span><strong>Nand2Tetris</strong><small>Construa hardware lógico a partir de portas fundamentais ↗</small></a>
+          <a href="https://www.pearson.com/en-gb/subject-catalog/p/Mano-Digital-Design-e-Book-Global-Edition-6th-Edition/P200000004916" target="_blank" rel="noopener noreferrer"><span>REFERENCE BOOK</span><strong>Mano & Ciletti</strong><small>Digital Design — fundamentos e projeto digital ↗</small></a>
+          <a href="https://www.wakerly.org/DDPP/" target="_blank" rel="noopener noreferrer"><span>REFERENCE BOOK</span><strong>John F. Wakerly</strong><small>Digital Design: Principles and Practices ↗</small></a>
+        </div>
+        <div class="tutorial-strip">
+          <a href="https://github.com/mnl-nox/BinLab/tree/main/docs/tutorials" target="_blank" rel="noopener noreferrer">Abrir os 10 tutoriais do BinLab <span aria-hidden="true">↗</span></a>
+          <span>Portas · Álgebra · Somadores · MUX · Flip-flops · Clock · ALU · Debug</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="release">
+      <div class="release-card">
+        <div><p class="eyebrow">05 / RELEASE ENGINEERING</p><h2>Sem promessas vazias.<br><em>Release com evidência.</em></h2><p>O BinLab ainda não tem uma versão pública suportada do simulador. O primeiro release será publicado após concluir os recursos funcionais, validar os instaladores, auditar dependências e anexar checksums e SBOM.</p><a class="button button-primary" href="./download.html">Acompanhar o primeiro release <span aria-hidden="true">→</span></a></div>
+        <div class="release-checks"><div><span class="check-pending">01</span><span><strong>Funcionalidade</strong><small>Sequencial, clock, timing e projetos</small></span></div><div><span class="check-pending">02</span><span><strong>Qualidade</strong><small>Testes, fuzzing, acessibilidade e auditoria</small></span></div><div><span class="check-pending">03</span><span><strong>Distribuição</strong><small>Instalação limpa, SBOM, hashes e assinatura</small></span></div></div>
+      </div>
     </section>
   </main>
 
-  <footer class="minimal-footer">
-    <a href="#top"><img src="./assets/binlab-mark.svg" alt="BinLab" width="34" height="34"> BINLAB</a>
-    <span>Digital Logic Simulator · Open source · MIT</span>
-    <a href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  <footer class="site-footer">
+    <div class="footer-main"><a class="footer-brand" href="./"><img src="./assets/binlab-mark.svg" alt="" width="30" height="30"><strong>BINLAB</strong></a><p>Digital Logic Simulator · Open source · MIT</p><div class="footer-links"><a href="./docs.html">Documentação</a><a href="./download.html">Download</a><a href="./privacy.html">Privacidade</a><a href="https://github.com/mnl-nox/BinLab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença</a><a href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    <div class="footer-bottom"><span>© 2026 BinLab contributors</span><span>Feito para compreender sistemas digitais.</span></div>
   </footer>
 </body>
 </html>
