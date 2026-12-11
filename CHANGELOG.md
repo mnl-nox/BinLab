@@ -5,6 +5,7 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 ## Não lançado — transição para Digital Logic Simulator
 
 ### Produto e arquitetura
+- Adicionados templates reproduzíveis de half adder, full adder, MUX 2:1 e decoder 2:4, com testes exaustivos das combinações de entrada.
 - Adicionada API C17 para transição de D flip-flop por borda positiva, com reset assíncrono ativo em HIGH e propagação conservadora de UNKNOWN.
 - Integrado comando Tauri/Rust para chamar o DFF C17 e laboratório visual de estado/clock com prévia Web e histórico discreto de amostras.
 - Adicionados testes C e Rust para borda de subida, retenção, reset e integração ABI.

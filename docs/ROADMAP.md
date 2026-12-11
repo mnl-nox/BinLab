@@ -24,7 +24,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 3 | Editor de circuitos | Canvas, arraste de nós, snap de 10 px, undo/redo e import/export JSON v1 implementados; seleção múltipla e debugger pendentes |
 | 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
 | 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
-| 6 | Circuitos de referência | Somadores, mux/demux, decodificadores e ALU introdutória |
+| 6 | Circuitos de referência | Half adder, full adder, MUX 2:1 e decoder 2:4 implementados e testados; demux e ALU introdutória pendentes |
 | 7 | Projetos e tutoriais | JSON v1, salvamento local, import/export e parser defensivo implementados; migração de schema e exemplos de referência executáveis pendentes |
 | 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
 | 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |

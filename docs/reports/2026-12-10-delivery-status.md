@@ -9,6 +9,7 @@
 
 - Motor combinacional C17 com LOW/HIGH/UNKNOWN, validação estrutural, limites, avaliação topológica e rejeição de ciclos/múltiplos drivers.
 - API C17 isolada de D flip-flop por borda positiva, reset assíncrono ativo em HIGH, retenção de estado e propagação UNKNOWN; integrada ao host Tauri/Rust e laboratório visual.
+- Templates de half adder, full adder, MUX 2:1 e decoder 2:4, com testes para todas as combinações de entrada.
 - Testes C, warnings estritos, ASan/UBSan e smoke de fuzzing libFuzzer.
 - Host desktop Tauri 2/Rust com FFI C e DTOs tipados.
 - Editor visual React/TypeScript com componentes, pinos, fios, entradas alternáveis e simulação desktop via C17.
@@ -24,7 +25,7 @@
 
 - Latches, registradores e integração sequencial ao grafo; o laboratório DFF isolado não é ainda um sistema sequencial completo.
 - Clock, event scheduling, atrasos configuráveis, timing diagrams e debugger temporal.
-- Somadores, multiplexadores, demultiplexadores, decodificadores e ALU como circuitos de referência executáveis.
+- Demultiplexador e ALU introdutória como circuitos de referência executáveis.
 - Seleção múltipla e debugger visual.
 - Migrações entre versões de schema e fuzzing específico do parser JSON.
 

@@ -51,7 +51,8 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 - A versão dos artefatos foi alinhada a 0.1.0-alpha.1 para não produzir builds com aparência de release estável.
 - O editor agora possui reposicionamento por arraste com snap de 10 px, undo/redo, salvamento local e import/export JSON v1 com validação defensiva. Migrações de schema e fuzzing do parser ainda faltam.
 - Uma API isolada de D flip-flop por borda positiva, reset assíncrono ativo em HIGH e laboratório visual C17 já existem; não há ainda integração de estado sequencial ao grafo.
-- O primeiro entregável funcional ainda está incompleto: latches, registradores, clock integrado, temporização real, timing diagrams e circuitos de referência executáveis faltam.
+- Templates executáveis e testados de half adder, full adder, MUX 2:1 e decoder 2:4 estão disponíveis. Demux e ALU introdutória ainda faltam.
+- O primeiro entregável funcional ainda está incompleto: latches, registradores, integração sequencial ao grafo, clock, temporização real e timing diagrams.
 - Fuzzing prolongado, auditoria independente, SBOM/proveniência, assinatura e instalação em matriz de distribuições permanecem pendentes.
 
 **Status de publicação: NO-GO para release público 0.1.0-alpha.1 e 1.0.0.** Builds de CI são artefatos de validação, não pacotes suportados. O workflow de publicação deve ser habilitado apenas após todos os critérios do primeiro entregável e gates de segurança/distribuição serem aprovados. A versão legada 0.3.2 não deve ser reutilizada.

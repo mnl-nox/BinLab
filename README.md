@@ -25,7 +25,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
 - Simulação determinística de circuitos combinacionais.
 - Elementos sequenciais: latches, flip-flops e registradores.
-- Circuitos de referência: half adder, full adder, multiplexadores, decodificadores e ALU introdutória.
+- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
 - Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos.
@@ -101,7 +101,7 @@ cmake --build build/engine --parallel
 ctest --test-dir build/engine --output-on-failure
 ```
 
-O motor C17 implementa o grafo combinacional e uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH). O laboratório DFF já usa essa API no desktop. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
+O motor C17 implementa o grafo combinacional, uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH) e templates testados de half adder, full adder, MUX 2:1 e decoder 2:4 na interface. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
 ## Desktop Linux
 
