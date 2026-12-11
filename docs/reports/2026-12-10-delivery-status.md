@@ -3,7 +3,7 @@
 **Data da atualização:** 2026-12-10  
 **Branch:** project/digital-logic-simulator  
 **Pull request:** [#26 — foco no simulador de lógica digital](https://github.com/mnl-nox/BinLab/pull/26)  
-**Último commit de produto:** 7aae17d987382e069ed8fea53a17d2aa229c3b1d
+**Último commit de produto:** bbaf0df1701a04073b701751530f064bdc60e058
 
 ## Entregas implementadas
 
@@ -21,6 +21,7 @@
 - Licença MIT para código e CC BY 4.0 para ativos visuais identificados.
 - CI para C17, Rust/ABI, Web, site, Python legado e fuzz smoke; geração preliminar de SBOM CycloneDX e checksums adicionada ao pipeline.
 - Workflow de release manual e bloqueado por aprovação explícita, com GPG signing, version checks, fuzz smoke, validação de pacotes, SBOM e SHA-256.
+- Workflow Pages agora empacota site institucional e aplicação Web em /app/; o preview browser usa TypeScript e não é apresentado como motor C17 nativo.
 
 ## Limitações funcionais remanescentes
 
