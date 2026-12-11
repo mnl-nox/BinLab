@@ -145,7 +145,7 @@ jobs:
           retention-days: 14
 
   publish:
-    if: inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
+    if: github.ref == 'refs/heads/main' && inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
     needs: build-and-sign
     runs-on: ubuntu-latest
     permissions:
