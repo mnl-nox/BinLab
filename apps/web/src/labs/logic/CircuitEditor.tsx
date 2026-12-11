@@ -216,9 +216,9 @@ export default function CircuitEditor() {
   }
 
   function toggleInput(id: number) {
-    const nextComponents = components.map((component) =>
+    const nextComponents: CircuitComponent[] = components.map((component) =>
       component.id === id
-        ? { ...component, value: component.value === 0 ? 1 : component.value === 1 ? 2 : 0 }
+        ? { ...component, value: (component.value === 0 ? 1 : component.value === 1 ? 2 : 0) as LogicValue }
         : component,
     );
     commitCircuit(nextComponents, wires, "Entrada alterada · execute novamente");
