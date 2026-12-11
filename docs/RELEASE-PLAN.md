@@ -41,6 +41,13 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 - Checksums SHA-256, SBOM e metadados de proveniência.
 - Notas de release e instruções de atualização/desinstalação.
 
-## Estado atual
+## Estado atual — 2026-12-10
 
-Nenhuma versão do simulador está pronta para publicação. O pipeline de release da geração Python/Tkinter foi removido para impedir publicação incorreta. O primeiro release público só será criado quando todo o primeiro entregável funcional estiver concluído; até lá, os builds são de validação interna. O workflow de release será criado após aprovação dos critérios de 0.1.0-alpha.
+- A linha de versões do simulador está separada da versão legada 0.3.2.
+- O host desktop Tauri/Rust executa o motor C17 pela ABI e os testes de XOR/múltiplos drivers passam.
+- CI gerou DEB, RPM, AppImage e pacote-fonte Pacman em Ubuntu 22.04 x86_64. A primeira validação falhou por uma checagem incorreta do conteúdo Pacman; a checagem foi corrigida para validar `.PKGINFO` dentro do tarball e `PKGBUILD`/`.SRCINFO` como arquivos adjacentes. A execução posterior ainda precisa confirmar o ajuste.
+- Flatpak tem manifesto GNOME 51 e script de build, mas ainda não foi instalado/testado em ambiente limpo.
+- O primeiro entregável funcional ainda está incompleto: lógica sequencial, clock, temporização real, timing diagrams, persistência e import/export versionado faltam.
+- Fuzzing prolongado, auditoria independente, SBOM/proveniência, assinatura e instalação em matriz de distribuições permanecem pendentes.
+
+**Status de publicação: NO-GO para release público 0.1.0-alpha e 1.0.0.** Builds de CI são artefatos de validação, não pacotes suportados. O workflow de publicação deve ser habilitado apenas após todos os critérios do primeiro entregável e gates de segurança/distribuição serem aprovados. A versão legada 0.3.2 não deve ser reutilizada.
