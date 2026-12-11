@@ -327,3 +327,12 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
 }
 
 .node-input-value.is-unknown { border-color:#d19b42; color:#d19b42; }
+
+
+/* Project persistence and history controls */
+.circuit-actions .secondary-action:disabled { opacity:.38; cursor:not-allowed; transform:none; }
+.circuit-actions .secondary-action:disabled:hover { border-color:var(--line); color:var(--ink); }
+@media(max-width:760px) {
+  .circuit-actions { flex-wrap:wrap; }
+  .circuit-actions button { flex:1 1 calc(33.333% - 8px); }
+}

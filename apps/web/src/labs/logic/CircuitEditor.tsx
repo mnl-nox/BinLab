@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { Cable, Play, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Cable, Download, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
 import {
   evaluateCircuit,
   gateInputCount,
@@ -9,6 +9,7 @@ import {
   type GateKind,
   type LogicValue,
 } from "./circuit";
+import { parseProject, serializeProject } from "./project";
 
 type NativeSimulationResult = {
   engineAbiVersion: number;
@@ -52,7 +53,40 @@ export default function CircuitEditor() {
   const [activeWireIds, setActiveWireIds] = useState<string[]>([]);
   const [status, setStatus] = useState("Exemplo inicial · A AND B");
   const [error, setError] = useState<string | null>(null);
+  const [history, setHistory] = useState<Array<{ components: CircuitComponent[]; wires: CircuitWire[] }>>([]);
+  const [future, setFuture] = useState<Array<{ components: CircuitComponent[]; wires: CircuitWire[] }>>([]);
+  const fileInput = useRef<HTMLInputElement>(null);
   const desktop = isTauri();
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("binlab:circuit:v1");
+      if (!saved) return;
+      const project = parseProject(saved);
+      setComponents(project.components);
+      setWires(project.wires);
+      setStatus("Projeto local restaurado · " + project.name);
+    } catch {
+      setError("O projeto salvo localmente não pôde ser carregado. O circuito inicial foi preservado.");
+    }
+  }, []);
+
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      if (!(event.ctrlKey || event.metaKey)) return;
+      if (event.key.toLowerCase() === "z" && !event.shiftKey) {
+        event.preventDefault();
+        undo();
+      } else if (event.key.toLowerCase() === "y" || (event.key.toLowerCase() === "z" && event.shiftKey)) {
+        event.preventDefault();
+        redo();
+      }
+    }
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  });
 
   const stageHeight = useMemo(
     () => Math.max(470, ...components.map((component) => component.y + 150)),
@@ -73,6 +107,81 @@ export default function CircuitEditor() {
     setActiveWireIds([]);
     setError(null);
     setStatus(message);
+  }
+
+  function commitCircuit(nextComponents: CircuitComponent[], nextWires: CircuitWire[], message: string) {
+    setHistory((current) => [...current.slice(-49), { components, wires }]);
+    setFuture([]);
+    setComponents(nextComponents);
+    setWires(nextWires);
+    invalidateSimulation(message);
+  }
+
+  function undo() {
+    if (history.length === 0) return;
+    const previous = history[history.length - 1];
+    setHistory((current) => current.slice(0, -1));
+    setFuture((current) => [...current, { components, wires }]);
+    setComponents(previous.components);
+    setWires(previous.wires);
+    setSelectedSource(null);
+    invalidateSimulation("Alteração desfeita");
+  }
+
+  function redo() {
+    if (future.length === 0) return;
+    const next = future[future.length - 1];
+    setFuture((current) => current.slice(0, -1));
+    setHistory((current) => [...current, { components, wires }]);
+    setComponents(next.components);
+    setWires(next.wires);
+    setSelectedSource(null);
+    invalidateSimulation("Alteração refeita");
+  }
+
+  function saveProjectLocally() {
+    try {
+      const serialized = serializeProject("BinLab Circuit", components, wires);
+      window.localStorage.setItem("binlab:circuit:v1", serialized);
+      setError(null);
+      setStatus("Projeto salvo neste dispositivo");
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : String(saveError));
+    }
+  }
+
+  function exportProject() {
+    try {
+      const serialized = serializeProject("BinLab Circuit", components, wires);
+      const blob = new Blob([serialized], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "binlab-circuit.json";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Projeto exportado como JSON");
+      setError(null);
+    } catch (exportError) {
+      setError(exportError instanceof Error ? exportError.message : String(exportError));
+    }
+  }
+
+  async function importProject(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error("O arquivo excede o limite de 1 MiB.");
+      const project = parseProject(await file.text());
+      commitCircuit(project.components, project.wires, "Projeto importado · " + project.name);
+      setSelectedSource(null);
+    } catch (importError) {
+      setError(importError instanceof Error ? importError.message : String(importError));
+      setStatus("Falha ao importar projeto");
+    }
   }
 
   function addComponent(kind: GateKind) {
@@ -96,26 +205,23 @@ export default function CircuitEditor() {
       x,
       y,
     };
-    setComponents((current) => [...current, component]);
-    invalidateSimulation(kind + " adicionado · conecte os pinos para simular");
+    commitCircuit([...components, component], wires, kind + " adicionado · conecte os pinos para simular");
   }
 
   function removeComponent(id: number) {
-    setComponents((current) => current.filter((component) => component.id !== id));
-    setWires((current) => current.filter(
-      (wire) => wire.sourceId !== id && wire.destinationId !== id,
-    ));
+    const nextComponents = components.filter((component) => component.id !== id);
+    const nextWires = wires.filter((wire) => wire.sourceId !== id && wire.destinationId !== id);
     if (selectedSource === id) setSelectedSource(null);
-    invalidateSimulation("Componente removido · topologia alterada");
+    commitCircuit(nextComponents, nextWires, "Componente removido · topologia alterada");
   }
 
   function toggleInput(id: number) {
-    setComponents((current) => current.map((component) =>
+    const nextComponents = components.map((component) =>
       component.id === id
         ? { ...component, value: component.value === 0 ? 1 : component.value === 1 ? 2 : 0 }
         : component,
-    ));
-    invalidateSimulation("Entrada alterada · execute novamente");
+    );
+    commitCircuit(nextComponents, wires, "Entrada alterada · execute novamente");
   }
 
   function selectOutput(id: number) {
@@ -136,24 +242,17 @@ export default function CircuitEditor() {
       return;
     }
     const wire = { sourceId: selectedSource, destinationId, destinationPin };
-    setWires((current) => [...current, wire]);
     setSelectedSource(null);
-    invalidateSimulation("Conexão criada · execute para avaliar o circuito");
+    commitCircuit(components, [...wires, wire], "Conexão criada · execute para avaliar o circuito");
   }
 
   function removeWire(wireToRemove: CircuitWire) {
-    setWires((current) => current.filter((wire) => wireKey(wire) !== wireKey(wireToRemove)));
-    invalidateSimulation("Conexão removida · topologia alterada");
+    commitCircuit(components, wires.filter((wire) => wireKey(wire) !== wireKey(wireToRemove)), "Conexão removida · topologia alterada");
   }
 
   function resetCircuit() {
-    setComponents(initialComponents);
-    setWires(initialWires);
+    commitCircuit(initialComponents, initialWires, "Exemplo inicial · A AND B");
     setSelectedSource(null);
-    setResult(null);
-    setActiveWireIds([]);
-    setError(null);
-    setStatus("Exemplo inicial · A AND B");
   }
 
   async function runSimulation() {
@@ -210,6 +309,7 @@ export default function CircuitEditor() {
 
   return (
     <div className="circuit-editor">
+      <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={importProject} />
       <div className="circuit-toolbar">
         <div>
           <span className="eyebrow">BINLAB / CIRCUIT DESIGN</span>
@@ -217,7 +317,12 @@ export default function CircuitEditor() {
           <p>Selecione uma saída e depois um pino de entrada para criar um fio. O desktop executa o grafo no motor C17.</p>
         </div>
         <div className="circuit-actions">
-          <button className="primary-action" onClick={runSimulation}><Play size={15}/> Simular circuito</button>
+          <button className="secondary-action" onClick={undo} disabled={history.length === 0} title="Ctrl+Z"><Undo2 size={14}/> Desfazer</button>
+          <button className="secondary-action" onClick={redo} disabled={future.length === 0} title="Ctrl+Y"><Redo2 size={14}/> Refazer</button>
+          <button className="secondary-action" onClick={saveProjectLocally}><Save size={14}/> Salvar</button>
+          <button className="secondary-action" onClick={exportProject}><Download size={14}/> Exportar</button>
+          <button className="secondary-action" onClick={() => fileInput.current?.click()}><Upload size={14}/> Importar</button>
+          <button className="primary-action" onClick={runSimulation}><Play size={15}/> Simular</button>
           <button className="secondary-action" onClick={resetCircuit}><RotateCcw size={14}/> Restaurar</button>
         </div>
       </div>
