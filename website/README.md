@@ -28,4 +28,4 @@ node --check website/main.js
 
 O workflow `.github/workflows/pages.yml` valida e publica a pasta `website/` após push/merge em `main`. URL: https://mnl-nox.github.io/BinLab/.
 
-O site não hospeda API nem executa a aplicação desktop. A demonstração de portas é uma pequena calculadora didática no navegador; não é o motor C17.
+O site também publica a prévia Web em /app/. Ela executa a interface React e a prévia TypeScript no navegador, não o motor C17 nativo. O host Tauri/C17 permanece uma aplicação desktop.

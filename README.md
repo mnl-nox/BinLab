@@ -123,6 +123,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 ## Site institucional
 
 - [Página do produto](https://mnl-nox.github.io/BinLab/)
+- [Simulador Web — prévia TypeScript](https://mnl-nox.github.io/BinLab/app/)
 - [Documentação](https://mnl-nox.github.io/BinLab/docs.html)
 - [Downloads e instalação](https://mnl-nox.github.io/BinLab/download.html)
 - [Privacidade](https://mnl-nox.github.io/BinLab/privacy.html)
