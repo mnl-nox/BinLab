@@ -63,6 +63,10 @@ def validate_page(path: Path) -> list[str]:
             continue
         if not parsed.path:
             continue
+        if parsed.path.rstrip("/") == "./app":
+            if not (ROOT.parent / "apps/web/index.html").is_file():
+                errors.append(f"{path.name}: browser app mountpoint has no apps/web/index.html")
+            continue
         target = (path.parent / parsed.path).resolve()
         if not target.exists():
             errors.append(f"{path.name}: broken local {attribute}: {reference}")
