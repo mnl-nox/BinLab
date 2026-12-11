@@ -3,7 +3,7 @@
 **Data da atualização:** 2026-12-10  
 **Branch:** project/digital-logic-simulator  
 **Pull request:** [#26 — foco no simulador de lógica digital](https://github.com/mnl-nox/BinLab/pull/26)  
-**Último commit de produto:** bbaf0df1701a04073b701751530f064bdc60e058
+**Último commit de produto:** 06a7a9a67d32ace6123040838e5fad5aeacd7a7c
 
 ## Entregas implementadas
 
@@ -33,7 +33,7 @@
 
 ## Distribuição e supply chain
 
-O CI gera DEB, RPM, AppImage e tarball de payload Pacman com PKGBUILD/.SRCINFO. A validação de pacote foi corrigida para não exigir .PKGINFO antes de makepkg. A execução atual ainda precisa confirmar geração, metadados, SBOM e checksums. Instalação limpa, inicialização e remoção em distros-alvo não foram demonstradas. Flatpak tem manifesto e script, mas precisa de execução em runtime limpo.
+O CI gera DEB, RPM, AppImage e tarball de payload Pacman com PKGBUILD/.SRCINFO. A validação de pacote foi corrigida para não exigir .PKGINFO antes de makepkg e para aceitar variações de whitespace nos campos PKGBUILD/.SRCINFO; uma execução anterior ainda falhou na checagem estrita de pkgbase, e a nova execução está em andamento. A execução atual ainda precisa confirmar geração, metadados, SBOM e checksums. Instalação limpa, inicialização e remoção em distros-alvo não foram demonstradas. Flatpak tem manifesto e script, mas precisa de execução em runtime limpo.
 
 A versão dos artefatos está alinhada a 0.1.0-alpha.1. Isso identifica uma linha de pré-release; não representa publicação pública.
 
