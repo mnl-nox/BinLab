@@ -16,6 +16,9 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 - Adicionados testes TypeScript para tabelas XOR, propagação UNKNOWN, topologia, ciclos e múltiplos drivers.
 
 ### Interface, tutoriais e identidade
+- Criado site institucional multi-página: produto, documentação, downloads, privacidade e 404.
+- Adicionada demonstração interativa de portas lógicas no site, identificada como demo didática separada do motor C17.
+- Incluídos metadados SEO/Open Graph, sitemap, robots.txt, navegação acessível, tema persistente e layout responsivo.
 - Reduzida a navegação Web ao simulador e a dois modos: editor de circuitos e laboratório de portas.
 - Atualizada a marca para uma identidade vetorial monocromática minimalista/underground.
 - Reescrito o site institucional com layout minimalista e índice de dez tutoriais.
@@ -23,6 +26,8 @@ Este projeto segue [Semantic Versioning](https://semver.org/).
 - Atualizadas as políticas de privacidade/licenciamento para o modelo local-first.
 
 ### CI, segurança e supply chain
+- Corrigida validação Pacman: tarball do bundler validado como payload; PKGBUILD e .SRCINFO verificados como metadados adjacentes. .PKGINFO não é exigido antes de makepkg.
+- Padronizada instalação reproduzível de dependências Node com npm ci no CI.
 - Adicionado job C17 com CMake, warnings estritos, ASan e UBSan.
 - Adicionado harness libFuzzer e smoke test de 10 s para entradas inválidas e grafos aleatórios.
 - Adicionado job Tauri 2 em Ubuntu 22.04 com cargo test --locked e teste da ABI C.

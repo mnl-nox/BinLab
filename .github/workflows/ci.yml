@@ -56,7 +56,7 @@ jobs:
           node-version: "22"
       - name: Install Web dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci
       - name: Run Web domain tests
         working-directory: apps/web
         run: npm test
@@ -145,11 +145,13 @@ jobs:
           dpkg-deb --info "$deb"
           rpm -qp --requires "$rpm"
           tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-archive-files.txt"
+          test -s "$RUNNER_TEMP/pacman-archive-files.txt"
           test -f "$bundle_dir/pacman/PKGBUILD"
           test -f "$bundle_dir/pacman/.SRCINFO"
-          test -s "$RUNNER_TEMP/pacman-archive-files.txt"
-          grep -Eq "(^|/)usr/bin/(binlab|binlab-desktop)$" "$RUNNER_TEMP/pacman-archive-files.txt"
+          grep -Eq "^[[:space:]]*pkgname=" "$bundle_dir/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgver=" "$bundle_dir/pacman/PKGBUILD"
           grep -q "source=" "$bundle_dir/pacman/PKGBUILD"
+          grep -q "^pkgbase =" "$bundle_dir/pacman/.SRCINFO"
       - name: Upload Linux package artifacts for validation
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

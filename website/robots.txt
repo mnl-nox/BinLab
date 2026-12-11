@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mnl-nox.github.io/BinLab/sitemap.xml

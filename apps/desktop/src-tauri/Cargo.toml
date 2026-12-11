@@ -1,6 +1,6 @@
 [package]
 name = "binlab-desktop"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 description = "BinLab Digital Logic Simulator desktop host"
 authors = ["BinLab contributors"]
 edition = "2021"

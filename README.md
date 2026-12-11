@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas e o editor visual de grafos combinacionais já existem. O desktop compila e executa o motor C17 e envia grafos combinacionais completos por Tauri 2/Rust; o resultado nativo é comparado com a prévia TypeScript. A CI já gera pacotes DEB, RPM, AppImage e Pacman, mas a validação automatizada dos metadados de Pacman está sendo corrigida. Lógica sequencial, temporização real, timing diagrams, debugger, persistência e testes de instalação limpa ainda não estão concluídos. Não confunda o escopo planejado com recursos já disponíveis.
+> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: lógica sequencial, clock, temporização real, persistência/importação/exportação, validação de instalação e gates de supply chain continuam pendentes. Builds de CI não são releases suportadas.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -119,6 +119,15 @@ O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppIm
 
 Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
 
+## Site institucional
+
+- [Página do produto](https://mnl-nox.github.io/BinLab/)
+- [Documentação](https://mnl-nox.github.io/BinLab/docs.html)
+- [Downloads e instalação](https://mnl-nox.github.io/BinLab/download.html)
+- [Privacidade](https://mnl-nox.github.io/BinLab/privacy.html)
+
+O site inclui uma demonstração de portas executada no navegador; ela é didática e não substitui o motor C17 do desktop.
+
 ## Documentação
 
 - [Escopo e critérios de aceite](docs/PRODUCT-SCOPE.md)
@@ -127,6 +136,7 @@ Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026
 - [Build e instalação Linux](docs/packaging/linux.md)
 - [Modelo de ameaças](docs/security/threat-model.md)
 - [Plano de releases](docs/RELEASE-PLAN.md)
+- [Checklist de release](docs/RELEASE-CHECKLIST.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)

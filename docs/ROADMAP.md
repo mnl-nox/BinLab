@@ -37,6 +37,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [x] Branch de trabalho dedicada criada.
 - [x] Atualizar a navegação para expor somente o simulador.
 - [x] Atualizar site, marca e documentação pública.
+- [x] Criar site multi-página com produto, demo didática, documentação, downloads, privacidade, SEO, sitemap e validação de referências locais.
 - [x] Registrar ADR do motor C e fronteira de integração (protótipo C ABI).
 - [x] Registrar ADR Tauri 2 e estratégia de distribuição Linux.
 - [x] Criar scaffold Tauri 2, link estático C17, host Rust e comando de simulação combinacional de grafos.
@@ -50,6 +51,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 - [ ] Evoluir editor com drag-and-drop, seleção, snap-to-grid, undo/redo e debugger visual.
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
+- [ ] Implementar e validar todos os recursos funcionais do primeiro entregável.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release

@@ -12,7 +12,7 @@ O simulador começa uma linha de versões própria. A versão legada 0.3.2 não 
 
 | Versão | Marco | Critérios |
 |---|---|---|
-| 0.1.0-alpha | Primeiro entregável funcional completo | Portas, editor de grafos, combinacional e sequencial, somadores, mux/demux, decodificadores, ALU introdutória, clock, timing diagrams, animações, tutoriais e persistência/import/export |
+| 0.1.0-alpha.1 | Primeiro entregável funcional completo | Portas, editor de grafos, combinacional e sequencial, somadores, mux/demux, decodificadores, ALU introdutória, clock, timing diagrams, animações, tutoriais e persistência/import/export |
 | 0.2.0-beta | Feature freeze e validação de distribuição | Testes de referência, acessibilidade, benchmarks, fuzzing prolongado, Tauri host, Flatpak/DEB/RPM/AppImage/Pacman validados em ambientes limpos |
 | 1.0.0 | Release estável desktop Linux | Auditoria independente, SBOM/proveniência, assinatura, checksums, documentação de instalação/atualização/rollback e matriz de compatibilidade |
 
@@ -47,7 +47,9 @@ Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e
 - O host desktop Tauri/Rust executa o motor C17 pela ABI e os testes de XOR/múltiplos drivers passam.
 - CI gerou DEB, RPM, AppImage e pacote-fonte Pacman em Ubuntu 22.04 x86_64. A primeira validação falhou por uma checagem incorreta do conteúdo Pacman; a checagem foi corrigida para validar `.PKGINFO` dentro do tarball e `PKGBUILD`/`.SRCINFO` como arquivos adjacentes. A execução posterior ainda precisa confirmar o ajuste.
 - Flatpak tem manifesto GNOME 51 e script de build, mas ainda não foi instalado/testado em ambiente limpo.
+- O site institucional foi expandido para páginas de produto, documentação, downloads, privacidade e 404, com demo didática, SEO e sitemap.
+- A versão dos artefatos foi alinhada a 0.1.0-alpha.1 para não produzir builds com aparência de release estável.
 - O primeiro entregável funcional ainda está incompleto: lógica sequencial, clock, temporização real, timing diagrams, persistência e import/export versionado faltam.
 - Fuzzing prolongado, auditoria independente, SBOM/proveniência, assinatura e instalação em matriz de distribuições permanecem pendentes.
 
-**Status de publicação: NO-GO para release público 0.1.0-alpha e 1.0.0.** Builds de CI são artefatos de validação, não pacotes suportados. O workflow de publicação deve ser habilitado apenas após todos os critérios do primeiro entregável e gates de segurança/distribuição serem aprovados. A versão legada 0.3.2 não deve ser reutilizada.
+**Status de publicação: NO-GO para release público 0.1.0-alpha.1 e 1.0.0.** Builds de CI são artefatos de validação, não pacotes suportados. O workflow de publicação deve ser habilitado apenas após todos os critérios do primeiro entregável e gates de segurança/distribuição serem aprovados. A versão legada 0.3.2 não deve ser reutilizada.
