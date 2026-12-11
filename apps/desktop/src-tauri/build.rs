@@ -1,6 +1,7 @@
 fn main() {
     cc::Build::new()
         .file("../../../engine/src/logic.c")
+        .file("../../../engine/src/sequential.c")
         .include("../../../engine/include")
         .std("c17")
         .warnings(true)

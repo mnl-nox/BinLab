@@ -37,8 +37,18 @@ const _: [(); 48] = [(); std::mem::size_of::<CComponent>()];
 const _: [(); 12] = [(); std::mem::size_of::<CWire>()];
 const _: [(); 12] = [(); std::mem::size_of::<CDiagnostic>()];
 
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct CDffState {
+    q: i32,
+    previous_clock: i32,
+}
+
+const _: [(); 8] = [(); std::mem::size_of::<CDffState>()];
+
 extern "C" {
     fn bl_logic_abi_version() -> u32;
+    fn bl_dff_step(state: *mut CDffState, data: i32, clock: i32, reset: i32) -> i32;
     fn bl_circuit_evaluate(
         components: *mut CComponent,
         component_count: usize,
@@ -63,6 +73,13 @@ struct WireInput {
     source_id: u32,
     destination_id: u32,
     destination_pin: u8,
+}
+
+#[derive(Serialize, Debug)]
+#[serde(rename_all = "camelCase")]
+struct DffStepResult {
+    q: u8,
+    previous_clock: u8,
 }
 
 #[derive(Serialize, Debug)]
@@ -114,6 +131,33 @@ fn status_name(status: i32) -> &'static str {
 fn engine_abi_version() -> u32 {
     // The C function returns a constant and retains no pointers or state.
     unsafe { bl_logic_abi_version() }
+}
+
+fn logic_code(value: u8, label: &str) -> Result<i32, String> {
+    match value {
+        0..=2 => Ok(value as i32),
+        _ => Err(format!("Invalid logic value {value} for {label}.")),
+    }
+}
+
+#[tauri::command]
+fn step_d_flip_flop(q: u8, previous_clock: u8, data: u8, clock: u8, reset: u8) -> Result<DffStepResult, String> {
+    let mut state = CDffState {
+        q: logic_code(q, "Q")?,
+        previous_clock: logic_code(previous_clock, "previous clock")?,
+    };
+    let status = unsafe {
+        bl_dff_step(
+            &mut state,
+            logic_code(data, "D")?,
+            logic_code(clock, "clock")?,
+            logic_code(reset, "reset")?,
+        )
+    };
+    if status != 0 {
+        return Err(status_name(status).to_string());
+    }
+    Ok(DffStepResult { q: state.q as u8, previous_clock: state.previous_clock as u8 })
 }
 
 #[tauri::command]
@@ -210,7 +254,8 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             engine_abi_version,
-            simulate_combinational
+            simulate_combinational,
+            step_d_flip_flop
         ])
         .run(tauri::generate_context!())
         .expect("failed to start BinLab desktop host");
@@ -218,11 +263,22 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{engine_abi_version, simulate_combinational, ComponentInput, WireInput};
+    use super::{engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, WireInput};
 
     #[test]
     fn native_host_links_c17_engine() {
         assert_eq!(engine_abi_version(), 1);
+    }
+
+    #[test]
+    fn native_host_steps_d_flip_flop_on_rising_edge() {
+        let first = step_d_flip_flop(0, 0, 1, 1, 0).expect("valid DFF edge");
+        assert_eq!(first.q, 1);
+        assert_eq!(first.previous_clock, 1);
+        let held = step_d_flip_flop(first.q, first.previous_clock, 0, 1, 0).expect("held clock");
+        assert_eq!(held.q, 1);
+        let reset = step_d_flip_flop(held.q, held.previous_clock, 1, 1, 1).expect("async reset");
+        assert_eq!(reset.q, 0);
     }
 
     #[test]

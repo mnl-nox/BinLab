@@ -58,6 +58,11 @@ typedef struct bl_wire {
     uint8_t destination_pin;
 } bl_wire;
 
+typedef struct bl_dff_state {
+    bl_logic_value q;
+    bl_logic_value previous_clock;
+} bl_dff_state;
+
 typedef struct bl_diagnostic {
     bl_status status;
     uint32_t component_id;
@@ -65,6 +70,14 @@ typedef struct bl_diagnostic {
 } bl_diagnostic;
 
 uint32_t bl_logic_abi_version(void);
+
+/*
+ * Steps a positive-edge-triggered D flip-flop with active-high asynchronous
+ * reset. State is caller-owned and survives between calls. UNKNOWN clock or
+ * reset propagates conservatively to Q.
+ */
+bl_status bl_dff_step(bl_dff_state *state, bl_logic_value data,
+                      bl_logic_value clock, bl_logic_value reset);
 const char *bl_status_string(bl_status status);
 bl_logic_value bl_gate_evaluate(bl_gate_type type,
                                 const bl_logic_value *inputs,

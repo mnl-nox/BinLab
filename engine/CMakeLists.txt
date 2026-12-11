@@ -7,7 +7,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 option(BINLAB_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
-add_library(binlab_logic STATIC src/logic.c)
+add_library(binlab_logic STATIC src/logic.c src/sequential.c)
 target_include_directories(binlab_logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(binlab_logic PRIVATE
   -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wstrict-prototypes
