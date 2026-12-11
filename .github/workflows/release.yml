@@ -42,7 +42,7 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           test "$(python -c 'import json; print(json.load(open("apps/desktop/src-tauri/tauri.conf.json"))["version"])')" = "$RELEASE_VERSION"
           test "$(sed -n 's/^version = "\(.*\)"/\1/p' apps/desktop/src-tauri/Cargo.toml | head -n1)" = "$RELEASE_VERSION"
-          test "$(node -p 'require("./apps/web/package.json").version')" = "$RELEASE_VERSION"
+          test "$(python -c 'import json; print(json.load(open("apps/web/package.json"))["version"])')" = "$RELEASE_VERSION"
           tag="sim-v$RELEASE_VERSION"
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
             echo "Release tag already exists: $tag" >&2
