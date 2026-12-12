@@ -29,7 +29,7 @@ O parser não executa scripts, macros, expressões ou código importado. A valid
 ## Persistência
 
 - Salvar local usa localStorage do WebView, no dispositivo atual.
-- Exportar gera arquivo JSON.
+- Exportar projeto gera arquivo nativo `.binlab.json` (JSON UTF-8; compatibilidade com a extensão genérica `.json` é mantida).\n- Exportar SVG gera diagrama vetorial independente para inspeção e documentação.\n- Exportar PNG gera imagem raster em resolução otimizada, limitada para evitar alocação excessiva de memória em projetos grandes.\n- JSON é a fonte editável de verdade; SVG/PNG são representações visuais derivadas e não podem ser reimportadas como circuito.
 - Importar valida o conteúdo antes de substituir o circuito atual.
 - Histórico undo/redo é mantido em memória durante a sessão.
 - A versão 1 ainda não tem migração automática entre schemas.
