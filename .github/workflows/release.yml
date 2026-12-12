@@ -132,11 +132,17 @@ jobs:
           set -euo pipefail
           mkdir -p dist/release
           bundle="apps/desktop/src-tauri/target/release/bundle"
-          find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -exec cp {} dist/release/ \;
-          find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -exec cp {} dist/release/ \;
-          find "$bundle/appimage" -maxdepth 1 -type f \( -name "*.AppImage" -o -name "*.appimage" \) -exec cp {} dist/release/ \;
-          find "$bundle/pacman" -maxdepth 1 -type f \( -name "*.tar.gz" -o -name "PKGBUILD" -o -name ".SRCINFO" \) -exec cp {} dist/release/ \;
-          test -n "$(find dist/release -maxdepth 1 -type f | head -n1)"
+          deb="$(find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -print -quit)"
+          rpm="$(find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -print -quit)"
+          appimage="$(find "$bundle/appimage" -maxdepth 1 -type f \\( -name "*.AppImage" -o -name "*.appimage" \\) -print -quit)"
+          pacman="$(find "$bundle/pacman" -maxdepth 1 -type f -name "*.tar.gz" -print -quit)"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          cp "$deb" dist/release/BinLab-linux-amd64.deb
+          cp "$rpm" dist/release/BinLab-linux-x86_64.rpm
+          cp "$appimage" dist/release/BinLab-linux-x86_64.AppImage
+          cp "$pacman" dist/release/BinLab-linux-arch-pkgbuild.tar.gz
+          cp "$bundle/pacman/PKGBUILD" dist/release/PKGBUILD
+          cp "$bundle/pacman/.SRCINFO" dist/release/.SRCINFO
           python scripts/generate-sbom.py \
             --npm-root apps/web \
             --cargo-manifest apps/desktop/src-tauri/Cargo.toml \
