@@ -62,7 +62,8 @@ A execução observada em `main` confirma sucesso nos jobs C17, fuzz smoke, vali
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
 - [ ] Implementar latches, registradores, integração sequencial ao grafo, clock/event scheduler e timing diagrams.
-- [x] Adicionar demux 1:2 e ALU combinacional de 1 bit com seleção AND/OR/SUM/B e saída CARRY; testes exaustivos de entradas e seletores adicionados.\n- [ ] Concluir migração de schema e fuzzing do parser.
+- [x] Adicionar demux 1:2 e ALU combinacional de 1 bit com seleção AND/OR/SUM/B e saída CARRY; testes exaustivos de entradas e seletores adicionados.
+- [ ] Concluir migração de schema e fuzzing do parser.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
