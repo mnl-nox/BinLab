@@ -25,7 +25,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
 - Simulação determinística de circuitos combinacionais.
 - Laboratório isolado de D flip-flop já disponível; latches, registradores e integração sequencial ao grafo fazem parte do escopo pendente.
-- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux 1:2 e ALU didática de 1 bit estão em revisão no PR #39.
+- Circuitos de referência executáveis: half adder, full adder, MUX 2:1, decoder 2:4, demux 1:2 e ALU didática de 1 bit.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
 - Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos editáveis `.binlab.json`, com diagramas de análise em SVG e PNG.
