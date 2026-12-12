@@ -38,7 +38,7 @@
     "icon": [
       "icons/icon.png"
     ],
-    "license": "MIT",
+    "license": "Apache-2.0",
     "licenseFile": "../../../LICENSE",
     "shortDescription": "Digital logic and circuit simulator",
     "longDescription": "A local-first educational digital logic simulator with a C17 circuit engine and visual graph editor.",
