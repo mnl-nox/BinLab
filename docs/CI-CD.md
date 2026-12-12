@@ -30,6 +30,8 @@ Configure branch protection / repository rules for `main` to require the checks 
 5. `Tauri desktop build and Linux package validation`
 6. `Install smoke tests (Ubuntu and Fedora)`
 7. `Validate project license metadata`
+8. `npm dependency advisories`
+9. `Rust dependency advisories`
 
 Require review for changes to `.github/workflows/`, `LICENSE`, `NOTICE`, `docs/legal/`, package manifests and release scripts. Do not enable automatic merge for release, licensing or packaging changes.
 
