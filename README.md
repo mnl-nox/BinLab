@@ -140,6 +140,7 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Build e instalação Linux](docs/packaging/linux.md)
 - [Modelo de ameaças](docs/security/threat-model.md)
 - [Plano de releases](docs/RELEASE-PLAN.md)
+- [Versionamento, tags e canais de atualização](docs/VERSIONING-AND-TAGS.md)
 - [Checklist de release](docs/RELEASE-CHECKLIST.md)
 - [Template de notas de release](docs/RELEASE-TEMPLATE.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
