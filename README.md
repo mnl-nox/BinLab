@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado (12/12/2026):** desenvolvimento ativo; primeiro release público permanece **NO-GO**. O PR #26 foi integrado à `main` e consolidou o foco no simulador de lógica digital, preservando a geração anterior em `archive/` e no histórico Git. O motor combinacional C17, a API isolada de D flip-flop, os templates de half adder/full adder/MUX/decoder, o editor visual, JSON v1 e o site institucional estão implementados. Ainda faltam integração sequencial ao grafo, latches, registradores, clock/event scheduling, temporização real, demux/ALU, migrações de projetos e validação completa de distribuição/supply chain. O estado verificado do CI em `main` apresenta falha nas etapas de instalação de dependências Web (`npm ci`), bloqueando também o build Tauri; C17, fuzz smoke, validação do site e testes Python arquivado passaram nessa execução. Não declarar builds de CI como releases suportadas.
+> **Estado (12/12/2026):** desenvolvimento ativo; primeiro release público permanece **NO-GO**. O PR #40 prepara a migração de licença, exportação de projetos e build desktop; o PR #41 reorganiza CI/CD e adiciona validação de instalação limpa em Ubuntu/Fedora. No CI anterior, Web, testes Rust/ABI, motor C17, fuzzing e site passaram; o binário Tauri e os quatro formatos Linux foram gerados, mas o gate de validação de pacotes falhou e está sendo substituído. Os testes de instalação do novo pipeline ainda aguardam execução. A relicença Apache-2.0 está condicionada à confirmação de proveniência e revisão de ativos/dependências de terceiros. Latches, registradores, integração sequencial ao grafo, clock/event scheduling, temporização física, migração de schema e testes de distribuição em mais arquiteturas continuam pendentes. Não anunciar estabilidade ou suporte de distro antes de evidência de instalação e execução.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -25,7 +25,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
 - Simulação determinística de circuitos combinacionais.
 - Laboratório isolado de D flip-flop já disponível; latches, registradores e integração sequencial ao grafo fazem parte do escopo pendente.
-- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
+- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux 1:2 e ALU didática de 1 bit estão em revisão no PR #39.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
 - Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos editáveis `.binlab.json`, com diagramas de análise em SVG e PNG.
@@ -152,6 +152,8 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Plano de releases](docs/RELEASE-PLAN.md)
 - [Versionamento, tags e canais de atualização](docs/VERSIONING-AND-TAGS.md)
 - [Checklist de release](docs/RELEASE-CHECKLIST.md)
+- [Arquitetura CI/CD e gates de produção](docs/CI-CD.md)
+- [Auditoria de proveniência e relicenciamento](docs/legal/RELICENSING-AUDIT.md)
 - [Template de notas de release](docs/RELEASE-TEMPLATE.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
