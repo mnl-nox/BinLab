@@ -12,6 +12,25 @@
 
 The Tauri bundler supports DEB, RPM, AppImage and Pacman. Pacman output is an AUR-ready source package, not a prebuilt .pkg.tar.zst. Flatpak is not a native Tauri bundle target and is defined separately in `packaging/flatpak/` using the GNOME 51 runtime, which includes WebKitGTK.
 
+## Quick start — Debian/Ubuntu/Parrot
+
+No diretório raiz do repositório:
+
+```bash
+bash scripts/install-debian-build-deps.sh
+# Instale Node.js 22 e Rust stable antes de continuar.
+bash scripts/build-linux.sh check
+bash scripts/build-linux.sh deb
+```
+
+Para produzir todos os formatos configurados:
+
+```bash
+bash scripts/build-linux.sh all
+```
+
+Para gerar um formato individual, use `deb`, `rpm`, `appimage` ou `pacman` como argumento. O helper de dependências instala somente pacotes de sistema via apt; não instala Node.js nem Rust e não executa o build automaticamente.
+
 ## Build host
 
 The CI baseline is Ubuntu 22.04 x86_64. Tauri 2 requires WebKitGTK 4.1 development libraries. On Debian/Ubuntu:
