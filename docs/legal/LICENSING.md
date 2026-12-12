@@ -28,6 +28,6 @@ A relicença de contribuições preexistentes depende dos direitos concedidos po
 
 ## Estado
 
-Os metadados do código, pacote Web, Cargo e Tauri declaram Apache-2.0. A identidade visual mantém CC BY 4.0 separada. A SBOM gerada no CI é inventário automatizado preliminar, não parecer jurídico nem aprovação automática de compatibilidade. O simulador ainda não tem release estável. A geração Python/Tkinter anterior está preservada em `archive/legacy-python/` e deve ser avaliada separadamente se for redistribuída.
+Os metadados do código, pacote Web, Cargo e Tauri declaram Apache-2.0. A identidade visual mantém CC BY 4.0 separada; o pacote Python arquivado mantém MIT em escopo próprio. A SBOM gerada no CI é inventário automatizado preliminar, não parecer jurídico nem aprovação automática de compatibilidade. O simulador ainda não tem release estável. A geração Python/Tkinter anterior está preservada em `archive/legacy-python/` e deve ser avaliada separadamente se for redistribuída.
 
 Este documento é informativo e não constitui aconselhamento jurídico.
