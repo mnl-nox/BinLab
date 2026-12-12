@@ -108,7 +108,7 @@ jobs:
           pacman="$(find "$bundle/pacman" -maxdepth 1 -name "*.tar.gz" -print -quit)"
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
-          rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\\n' "$rpm")"
+          rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\n' "$rpm")"
           test -n "$rpm_identity"
           rpm -qpl "$rpm" > "$RUNNER_TEMP/rpm-files.txt"
           grep -Fxq "/usr/bin/binlab-desktop" "$RUNNER_TEMP/rpm-files.txt"
