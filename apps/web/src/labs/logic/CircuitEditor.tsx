@@ -11,6 +11,7 @@ import {
 } from "./circuit";
 import { parseProject, serializeProject } from "./project";
 import { circuitTemplates, loadCircuitTemplate } from "./templates";
+import { buildCircuitSvg } from "./svg";
 
 type NativeSimulationResult = {
   engineAbiVersion: number;
@@ -241,49 +242,9 @@ export default function CircuitEditor() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function buildCircuitSvg(): string {
-    const width = stageWidth;
-    const height = stageHeight;
-    const nodes = components.map((component) => {
-      const value = result?.[component.id] ?? component.value;
-      const label = component.kind === "INPUT" ? signalLabel(value) :
-        component.kind === "OUTPUT" ? signalLabel(result?.[component.id]) : component.kind;
-      return `
-        <g transform="translate(${component.x} ${component.y})">
-          <rect x="0" y="0" width="178" height="128" rx="10" fill="#111827" stroke="#64748b" stroke-width="1.5"/>
-          <path d="M0 34 H178" stroke="#475569"/>
-          <text x="12" y="23" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="700">${component.kind}</text>
-          <text x="166" y="23" text-anchor="end" fill="#cbd5e1" font-family="sans-serif" font-size="11">#${component.id}</text>
-          <text x="12" y="62" fill="#e2e8f0" font-family="sans-serif" font-size="12">${label}</text>
-          <text x="12" y="108" fill="#94a3b8" font-family="sans-serif" font-size="10">${component.inputCount} entrada(s)</text>
-        </g>`;
-    }).join("");
-    const wiresMarkup = wires.map((wire) => {
-      const source = componentById.get(wire.sourceId);
-      const destination = componentById.get(wire.destinationId);
-      if (!source || !destination) return "";
-      const sx = source.x + 178;
-      const sy = source.y + 103;
-      const dx = destination.x;
-      const dy = portY(destination, wire.destinationPin);
-      const curve = Math.max(44, (dx - sx) * 0.42);
-      const active = activeSet.has(wireKey(wire));
-      return `<path d="M ${sx} ${sy} C ${sx + curve} ${sy}, ${dx - curve} ${dy}, ${dx} ${dy}" fill="none" stroke="${active ? "#22c55e" : "#64748b"}" stroke-width="3" stroke-linecap="round"/>`;
-    }).join("");
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <title>BinLab circuit analysis</title>
-  <desc>Digital logic circuit exported from BinLab. Components: ${components.length}; connections: ${wires.length}.</desc>
-  <rect width="100%" height="100%" fill="#0b1220"/>
-  <g>${wiresMarkup}</g>
-  <g>${nodes}</g>
-  <text x="18" y="${height - 18}" fill="#94a3b8" font-family="sans-serif" font-size="11">BinLab · Digital Logic Simulator · ${components.length} components · ${wires.length} wires</text>
-</svg>`;
-  }
-
   function exportProjectSvg() {
     try {
-      downloadBlob(new Blob([buildCircuitSvg()], { type: "image/svg+xml;charset=utf-8" }), "binlab-circuit.svg");
+      downloadBlob(new Blob([buildCircuitSvg({ components, wires, values: result, activeWireIds, width: stageWidth, height: stageHeight })], { type: "image/svg+xml;charset=utf-8" }), "binlab-circuit.svg");
       setStatus("Diagrama exportado como SVG vetorial");
       setError(null);
     } catch (exportError) {
@@ -293,7 +254,7 @@ export default function CircuitEditor() {
 
   async function exportProjectPng() {
     try {
-      const svgData = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(buildCircuitSvg());
+      const svgData = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(buildCircuitSvg({ components, wires, values: result, activeWireIds, width: stageWidth, height: stageHeight }));
       const image = new Image();
       image.decoding = "async";
       image.src = svgData;
