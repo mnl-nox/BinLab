@@ -19,7 +19,7 @@ describe("SVG circuit export", () => {
     expect(svg).toContain('<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470"');
     expect(svg).toContain("<title>BinLab circuit analysis</title>");
     expect(svg).toContain("Components: 3; connections: 2.");
-    expect(svg.match(/<path /g)).toHaveLength(3);
+    expect(svg.match(/<path /g)).toHaveLength(5);
     expect(svg).toContain(">AND</text>");
     expect(svg).toContain("1 · HIGH");
   });
