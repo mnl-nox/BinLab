@@ -77,8 +77,8 @@ describe("reference circuit templates", () => {
             [0, 0, a & b], [0, 1, a | b], [1, 0, sum], [1, 1, b],
           ] as const) {
             const result = runTemplate("alu-1bit", { 1: a, 2: b, 3: carryIn, 4: s1, 5: s0 });
-            expect(result[23]).toBe(expected);
-            expect(result[24]).toBe(carry);
+            expect(result[25]).toBe(expected);
+            expect(result[26]).toBe(carry);
           }
         }
       }
