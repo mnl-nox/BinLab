@@ -1,71 +1,201 @@
-name: Build and publish Linux release
+name: Publish BinLab release
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version from Tauri/Cargo/npm metadata (for example 0.1.0-alpha.1)"
+        required: true
+        type: string
+      publish:
+        description: "Explicitly authorize publication after release gates are approved"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
+concurrency:
+  group: binlab-release
+  cancel-in-progress: false
+
 jobs:
-  release:
-    name: Validate, package and publish Linux release
+  build-and-sign:
+    if: github.ref == 'refs/heads/main' && inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
     runs-on: ubuntu-22.04
+    steps:
+      - name: Check out approved main branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Pin build to dispatched main commit
+        run: git checkout --detach "$GITHUB_SHA"
+
+      - name: Verify release approval, source and version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          test "$(python -c 'import json; print(json.load(open("apps/desktop/src-tauri/tauri.conf.json"))["version"])')" = "$RELEASE_VERSION"
+          test "$(sed -n 's/^version = "\(.*\)"/\1/p' apps/desktop/src-tauri/Cargo.toml | head -n1)" = "$RELEASE_VERSION"
+          test "$(python -c 'import json; print(json.load(open("apps/web/package.json"))["version"])')" = "$RELEASE_VERSION"
+          tag="sim-v$RELEASE_VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Release tag already exists: $tag" >&2
+            exit 1
+          fi
+          test -f "docs/releases/$tag.md"
+
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Test and build browser application
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Install Rust stable
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Rust and C engine
+        run: |
+          cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
+          cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+          cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+          cmake --build build/engine --parallel 2
+          ctest --test-dir build/engine --output-on-failure
+          clang-14 -std=c17 -g -O1 -fno-omit-frame-pointer \
+            -fsanitize=fuzzer,address,undefined -I engine/include \
+            engine/src/logic.c engine/fuzz/fuzz_logic.c -o /tmp/binlab-fuzz
+          mkdir -p /tmp/binlab-corpus
+          /tmp/binlab-fuzz -max_total_time=30 -max_len=256 /tmp/binlab-corpus
+
+      - name: Build desktop binary and Linux bundles
+        working-directory: apps/web
+        run: |
+          npm run tauri:build -- --no-bundle
+          npm run tauri:bundle:linux
+
+      - name: Validate Linux package payloads
+        run: |
+          set -euo pipefail
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+          deb="$(find "$bundle/deb" -maxdepth 1 -name "*.deb" -print -quit)"
+          rpm="$(find "$bundle/rpm" -maxdepth 1 -name "*.rpm" -print -quit)"
+          appimage="$(find "$bundle/appimage" -maxdepth 1 -type f \( -name "*.AppImage" -o -name "*.appimage" \) -print -quit)"
+          pacman="$(find "$bundle/pacman" -maxdepth 1 -name "*.tar.gz" -print -quit)"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          dpkg-deb --info "$deb"
+          rpm -qp --requires "$rpm"
+          tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-files.txt"
+          test -s "$RUNNER_TEMP/pacman-files.txt"
+          grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgver[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*source[[:space:]]*=" "$bundle/pacman/PKGBUILD"
+          grep -Eq "^[[:space:]]*pkgbase[[:space:]]*=" "$bundle/pacman/.SRCINFO"
+
+      - name: Assemble release payload and dependency inventory
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/release
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+          find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -exec cp {} dist/release/ \;
+          find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -exec cp {} dist/release/ \;
+          find "$bundle/appimage" -maxdepth 1 -type f \( -name "*.AppImage" -o -name "*.appimage" \) -exec cp {} dist/release/ \;
+          find "$bundle/pacman" -maxdepth 1 -type f \( -name "*.tar.gz" -o -name "PKGBUILD" -o -name ".SRCINFO" \) -exec cp {} dist/release/ \;
+          test -n "$(find dist/release -maxdepth 1 -type f | head -n1)"
+          python scripts/generate-sbom.py \
+            --npm-root apps/web \
+            --cargo-manifest apps/desktop/src-tauri/Cargo.toml \
+            --output dist/release/binlab-sbom.cdx.json
+          git archive --format=tar.gz --prefix="BinLab-$RELEASE_VERSION/" \
+            "$GITHUB_SHA" -o "dist/release/BinLab-source-$RELEASE_VERSION.tar.gz"
+          printf '%s\n' "$GITHUB_SHA" > dist/release/SOURCE-COMMIT.txt
+
+      - name: Sign release payload with configured project key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.BINLAB_GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.BINLAB_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GPG_PRIVATE_KEY" ] || [ -z "$GPG_PASSPHRASE" ]; then
+            echo "Configure BINLAB_GPG_PRIVATE_KEY and BINLAB_GPG_PASSPHRASE before publishing." >&2
+            exit 1
+          fi
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          key_id="$(gpg --batch --list-secret-keys --with-colons | awk -F: '$1 == "sec" {print $5; exit}')"
+          test -n "$key_id"
+          gpg --batch --armor --export "$key_id" > dist/release/BinLab-release-public-key.asc
+          (
+            cd dist/release
+            find . -type f ! -name 'SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          )
+          while IFS= read -r -d "" file; do
+            case "$file" in
+              *.asc) continue ;;
+            esac
+            gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "$GPG_PASSPHRASE" --local-user "$key_id" \
+              --armor --detach-sign "$file"
+          done < <(find dist/release -maxdepth 1 -type f -print0)
+
+      - name: Upload signed release payload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: binlab-release-payload
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.publish == true && vars.BINLAB_RELEASE_APPROVED == 'true'
+    needs: build-and-sign
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Check out tagged source
+      - name: Check out release notes
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.13"
-      - name: Install package, tests and packager
-        run: |
-          python -m pip install --upgrade pip build
-          python -m pip install ".[test]" "pyinstaller==6.16.0"
-          sudo apt-get update
-          sudo apt-get install -y ruby ruby-dev rpm desktop-file-utils xvfb xauth
-          sudo gem install --no-document fpm
-      - name: Compile sources and tests
-        run: python -m compileall -q src tests
-      - name: Verify package import
-        run: python -c "import binlab; print(binlab.__version__)"
-      - name: Run unit and property-based tests
-        run: python -m unittest discover -s tests -v
-      - name: Verify release tag
-        run: |
-          package_version="$(python -c 'import binlab; print(binlab.__version__)')"
-          if [ "v${package_version}" != "$GITHUB_REF_NAME" ]; then
-            echo "Release tag $GITHUB_REF_NAME does not match package version v${package_version}."
-            exit 1
-          fi
-      - name: Build source and wheel distributions
-        run: python -m build
-      - name: Build Linux packages
-        run: |
-          desktop-file-validate packaging/linux/binlab.desktop
-          bash packaging/build-linux.sh
-      - name: Install Debian package and smoke-test desktop launch
-        run: |
-          sudo apt-get install -y ./dist/*.deb
-          expected_version="v$(python -c 'import binlab; print(binlab.__version__)')"
-          printf '0\n' | /usr/bin/binlab | grep -F "$expected_version"
-          set +e
-          xvfb-run -a timeout 8s /usr/bin/binlab-gui
-          gui_status=$?
-          set -e
-          if [ "$gui_status" -ne 124 ]; then
-            echo "GUI smoke test failed or exited unexpectedly (status=$gui_status)." >&2
-            exit 1
-          fi
-      - name: Publish or update GitHub Release
+          ref: ${{ github.sha }}
+      - name: Download signed payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974449e92b4886f43607fa02 # v4
+        with:
+          name: binlab-release-payload
+          path: dist/release
+      - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
-          fi
+          set -euo pipefail
+          tag="sim-v$RELEASE_VERSION"
+          notes="docs/releases/$tag.md"
+          test -f "$notes"
+          args=()
+          if [[ "$RELEASE_VERSION" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$tag" dist/release/* --target "$GITHUB_SHA" \
+            --title "BinLab Digital Logic Simulator $RELEASE_VERSION" \
+            --notes-file "$notes" \
+            "${args[@]}"

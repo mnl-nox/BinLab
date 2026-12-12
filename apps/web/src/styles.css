@@ -164,3 +164,215 @@ button, input, select { -webkit-tap-highlight-color: transparent; }
   .panel { padding: 17px; }
   .result-row { align-items: flex-start; flex-direction: column; gap: 7px; }
 }
+
+
+/* Digital Logic Simulator workbench */
+.signal-switch { width:100%; min-width:112px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:8px; text-align:left; }
+.signal-switch span { font:700 12px ui-monospace,monospace; }
+.signal-switch strong { color:var(--muted); font-size:10px; }
+.signal-switch.signal-on { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,var(--surface)); }
+.signal-switch.signal-on strong { color:var(--accent); }
+.logic-stage { display:grid; grid-template-columns:minmax(120px,1fr) 42px 120px 42px 74px; align-items:center; gap:5px; margin:28px 0 20px; min-height:170px; }
+.signal-column { display:grid; gap:14px; }
+.logic-wire { display:grid; gap:34px; }
+.logic-wire i { display:block; height:2px; width:100%; background:var(--border); transition:background .2s,box-shadow .2s; }
+.logic-wire i.wire-active { background:var(--accent); box-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent); }
+.gate-symbol { display:grid; justify-items:center; gap:8px; color:var(--text); }
+.gate-symbol span { font-size:10px; font-weight:800; letter-spacing:.12em; }
+.gate-symbol svg { width:100%; max-width:112px; overflow:visible; }
+.gate-symbol svg path,.gate-symbol svg circle { fill:var(--surface-2); stroke:var(--text); stroke-width:2; }
+.output-wire { display:block; }
+.output-indicator { display:grid; justify-items:center; gap:4px; padding:12px 5px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); }
+.output-indicator span { color:var(--muted); font:700 11px ui-monospace,monospace; }
+.output-indicator strong { color:var(--text); font:700 25px ui-monospace,monospace; }
+.output-indicator small { color:var(--muted); font-size:9px; }
+.output-indicator.output-high strong { color:var(--accent); }
+.truth-table-wrap { overflow-x:auto; }
+.truth-table { width:100%; border-collapse:collapse; font:13px ui-monospace,monospace; }
+.truth-table th,.truth-table td { padding:12px 15px; text-align:center; border-bottom:1px solid var(--border); }
+.truth-table th { color:var(--muted); font-size:10px; letter-spacing:.12em; }
+.truth-table td strong { color:var(--accent); }
+.truth-table tr.truth-active { background:color-mix(in srgb,var(--accent) 10%,var(--surface)); }
+.reset-button { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:8px 0; color:var(--muted); background:transparent; border:0; font-size:11px; }
+.reset-button:hover { color:var(--text); }
+@media(max-width:600px) { .logic-stage { grid-template-columns:minmax(92px,1fr) 22px 90px 22px 60px; gap:2px; }.signal-switch { min-width:0; padding:9px 6px; flex-direction:column; align-items:flex-start; }.signal-switch strong { font-size:8px; }.gate-symbol svg { max-width:90px; }.output-indicator { padding:10px 3px; } }
+
+
+@keyframes binlab-signal-travel {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.logic-wire i.wire-active {
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 42%, var(--accent) 58%, transparent 100%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 10px color-mix(in srgb,var(--accent) 55%,transparent);
+  animation: binlab-signal-travel .85s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logic-wire i.wire-active { animation: none; background: var(--accent); }
+}
+
+
+.lab-view-tabs {
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid var(--line);
+  margin:0 0 28px;
+  padding-bottom:12px;
+}
+.lab-view-tabs button {
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  border-radius:999px;
+  padding:9px 15px;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+.lab-view-tabs button.active {
+  color:var(--ink);
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+}
+.circuit-editor { display:flex; flex-direction:column; gap:18px; }
+.circuit-toolbar { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+.circuit-toolbar h3 { margin:7px 0 6px; font-size:22px; letter-spacing:-.04em; }
+.circuit-toolbar p { margin:0; max-width:620px; color:var(--muted); font-size:12px; line-height:1.65; }
+.circuit-actions { display:flex; gap:8px; flex-shrink:0; }
+.primary-action,.secondary-action {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border-radius:8px; padding:10px 13px; font:inherit; font-size:11px; cursor:pointer;
+}
+.primary-action { background:var(--ink); color:var(--surface); border:1px solid var(--ink); }
+.secondary-action { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.circuit-palette { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.palette-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.palette-buttons button {
+  display:flex; align-items:center; gap:5px; border:1px solid var(--line);
+  border-radius:6px; background:var(--surface); color:var(--ink);
+  padding:6px 9px; font:inherit; font-size:10px; cursor:pointer;
+}
+.palette-buttons button:hover,.secondary-action:hover { border-color:var(--accent); }
+.circuit-status { display:flex; align-items:center; gap:9px; min-height:18px; color:var(--muted); font-size:10px; }
+.circuit-status strong { margin-left:auto; color:var(--ink); font-weight:500; }
+.native-dot,.preview-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+.preview-dot { background:var(--muted); }
+.circuit-error { border:1px solid #b85c4a55; background:#b85c4a0d; color:#b85c4a; border-radius:7px; padding:10px 12px; font-size:11px; }
+.circuit-viewport { overflow:auto; max-height:620px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.circuit-stage {
+  position:relative; width:940px; min-height:470px;
+  background-image:radial-gradient(var(--line) .7px,transparent .7px);
+  background-size:18px 18px;
+}
+.circuit-wires { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.circuit-wire { fill:none; stroke:var(--line-strong,var(--muted)); stroke-width:2; opacity:.75; }
+.circuit-wire-active {
+  stroke:var(--accent); stroke-width:2.5; stroke-dasharray:8 7; opacity:1;
+  animation:binlab-wire-flow 1s linear infinite;
+}
+@keyframes binlab-wire-flow { to { stroke-dashoffset:-30; } }
+.circuit-node {
+  position:absolute; z-index:1; width:178px; min-height:118px;
+  border:1px solid var(--line); border-radius:9px; background:var(--panel,var(--surface));
+  box-shadow:0 7px 24px #0000000a; padding:0 10px 9px;
+}
+.circuit-node-selected { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent); }
+.circuit-node header {
+  height:34px; display:flex; align-items:center; gap:8px;
+  border-bottom:1px solid var(--line); font-size:10px; font-weight:650; letter-spacing:.06em;
+}
+.circuit-node header small { color:var(--muted); font-size:9px; font-weight:400; }
+.node-remove { margin-left:auto; border:0; background:transparent; color:var(--muted); cursor:pointer; padding:4px; }
+.node-input-value {
+  margin:14px 0 0 7px; border:1px solid var(--line); background:transparent;
+  color:var(--muted); border-radius:6px; padding:7px 9px; font:inherit; font-size:10px; cursor:pointer;
+}
+.node-input-value.is-high { border-color:var(--accent); color:var(--ink); }
+.node-input-pins { display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-top:21px; }
+.node-pin {
+  display:flex; align-items:center; gap:7px; border:0; background:transparent;
+  color:var(--muted); padding:3px 0; font:inherit; font-size:9px; cursor:pointer;
+}
+.node-pin i { width:8px; height:8px; border:1.5px solid var(--muted); border-radius:50%; background:var(--surface); }
+.node-pin-connected i { background:var(--accent); border-color:var(--accent); }
+.node-footer { position:absolute; right:8px; bottom:7px; left:10px; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:9px; }
+.node-output-pin { display:flex; align-items:center; gap:6px; border:0; background:transparent; color:var(--muted); font:inherit; font-size:9px; cursor:pointer; }
+.node-output-pin i { width:8px; height:8px; border:1.5px solid var(--muted); border-radius:50%; background:var(--surface); }
+.node-output-pin.is-selected i { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent); }
+.circuit-lower-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.circuit-subpanel { border:1px solid var(--line); border-radius:9px; padding:13px 15px; min-width:0; }
+.subpanel-heading { display:flex; align-items:center; gap:8px; font-size:11px; }
+.subpanel-heading span:last-child { margin-left:auto; color:var(--muted); font-size:10px; }
+.activity-icon { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border:1px solid var(--line); border-radius:50%; color:var(--muted); font-size:9px; }
+.connection-list { list-style:none; margin:10px 0 0; padding:0; }
+.connection-list li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-top:1px solid var(--line); }
+.connection-list code { color:var(--muted); font-size:10px; }
+.connection-list button { border:0; background:transparent; color:var(--muted); cursor:pointer; }
+.empty-connections { color:var(--muted); font-size:10px; margin:12px 0 2px; }
+.output-row { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); margin-top:9px; font-size:10px; }
+.output-row strong { color:var(--accent); font-weight:600; }
+.circuit-footnote { color:var(--muted); font-size:10px; line-height:1.6; margin:0; }
+.engine-error { color:#b85c4a !important; }
+@media(max-width:760px) {
+  .circuit-toolbar { align-items:flex-start; flex-direction:column; }
+  .circuit-actions { width:100%; }
+  .circuit-actions button { flex:1; }
+  .circuit-lower-grid { grid-template-columns:1fr; }
+  .circuit-status { align-items:flex-start; flex-wrap:wrap; }
+  .circuit-status strong { margin-left:0; width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .circuit-wire-active { animation:none; stroke-dasharray:none; }
+}
+
+.node-input-value.is-unknown { border-color:#d19b42; color:#d19b42; }
+
+
+/* Project persistence and history controls */
+.circuit-actions .secondary-action:disabled { opacity:.38; cursor:not-allowed; transform:none; }
+.circuit-actions .secondary-action:disabled:hover { border-color:var(--line); color:var(--ink); }
+@media(max-width:760px) {
+  .circuit-actions { flex-wrap:wrap; }
+  .circuit-actions button { flex:1 1 calc(33.333% - 8px); }
+}
+
+
+/* Direct manipulation of circuit nodes */
+.circuit-node header { cursor:grab; touch-action:none; user-select:none; }
+.circuit-node header:active { cursor:grabbing; }
+.circuit-stage { touch-action:pan-x pan-y; }
+
+
+/* Sequential logic laboratory */
+.sequential-lab { display:flex; flex-direction:column; gap:18px; }
+.sequential-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.sequential-panel { min-width:0; }
+.seq-input-row { display:grid; grid-template-columns:115px 1fr; align-items:center; gap:12px; margin:12px 0; }
+.seq-input-row>span,.seq-state>div>span { color:var(--muted); font:9px "SFMono-Regular",Consolas,monospace; letter-spacing:.1em; }
+.seq-input-row button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:42px; }
+.seq-state { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:22px; padding:18px; border:1px solid var(--line); background:var(--surface); }
+.seq-state strong,.seq-state small { display:block; }
+.seq-state strong { margin-top:6px; color:var(--accent); font:42px "SFMono-Regular",Consolas,monospace; }
+.seq-state small { color:var(--muted); font-size:9px; }
+.seq-qbar { display:grid; place-items:center; width:56px; height:56px; border:1px solid var(--line); border-radius:50%; }
+.seq-qbar i { width:16px; height:16px; border-radius:50%; background:var(--muted); }
+.seq-qbar[data-value="1"] i { background:var(--accent); box-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent); }
+.seq-qbar[data-value="2"] i { background:#d19b42; }
+.seq-rules { display:grid; gap:9px; margin:6px 0 20px; }
+.seq-rules>div { display:flex; align-items:center; gap:11px; color:var(--muted); font-size:10px; }
+.seq-rules b { display:grid; place-items:center; width:25px; height:25px; border:1px solid var(--line); color:var(--accent); font:11px "SFMono-Regular",Consolas,monospace; }
+.seq-trace-wrap { overflow:auto; border:1px solid var(--line); }
+.seq-trace { width:100%; border-collapse:collapse; text-align:center; font:10px "SFMono-Regular",Consolas,monospace; }
+.seq-trace th,.seq-trace td { padding:10px 8px; border-bottom:1px solid var(--line); }
+.seq-trace th { color:var(--muted); font-size:8px; letter-spacing:.1em; }
+.seq-trace td strong { color:var(--accent); }
+@media(max-width:760px) { .sequential-grid { grid-template-columns:1fr; } .seq-input-row { grid-template-columns:1fr; gap:5px; } }
+
+
+/* Reproducible circuit templates */
+.circuit-template-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:12px; }
+.template-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.template-buttons button { display:inline-flex; align-items:center; min-height:29px; padding:0 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); font-size:9px; cursor:pointer; }
+.template-buttons button:hover { border-color:var(--accent); color:var(--accent); }
+.circuit-stage { width:1160px; }

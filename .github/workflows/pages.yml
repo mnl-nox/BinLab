@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "website/**"
+      - "apps/web/**"
       - ".github/workflows/pages.yml"
   push:
     branches:
       - main
     paths:
       - "website/**"
+      - "apps/web/**"
       - ".github/workflows/pages.yml"
 
 permissions:
@@ -34,13 +36,24 @@ jobs:
         run: python website/validate.py
       - name: Validate JavaScript syntax
         run: node --check website/main.js
+      - name: Build browser simulator preview
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Assemble Pages site and browser app
+        run: |
+          mkdir -p public/app
+          cp -a website/. public/
+          cp -a apps/web/dist/. public/app/
       - name: Configure GitHub Pages
         if: github.event_name == 'push'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload static website
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: website
+          path: public
 
   deploy:
     name: Publish GitHub Pages

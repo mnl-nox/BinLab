@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.binlab.simulator</id>
+  <name>BinLab</name>
+  <summary>Digital logic and circuit simulator</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>BinLab is a local-first educational simulator for digital logic and combinational circuits.</p>
+    <p>The desktop application uses a C17 simulation engine through a typed Tauri host.</p>
+  </description>
+  <launchable type="desktop-id">org.binlab.simulator.desktop</launchable>
+  <url type="homepage">https://mnl-nox.github.io/BinLab</url>
+  <url type="bugtracker">https://github.com/mnl-nox/BinLab/issues</url>
+  <developer id="org.binlab">
+    <name>BinLab contributors</name>
+  </developer>
+  <provides>
+    <binary>binlab</binary>
+  </provides>
+</component>

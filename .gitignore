@@ -20,6 +20,11 @@ apps/web/dist/
 apps/web/.vite/
 *.tsbuildinfo
 
+/target/
+**/target/
+.flatpak-builder/
+*.AppImage
+
 # Build and distribution output
 build/
 dist/

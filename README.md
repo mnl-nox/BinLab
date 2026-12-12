@@ -1,345 +1,159 @@
+# BinLab — Digital Logic Simulator
+
 <p align="center">
-  <img src="branding/logo.svg" alt="BinLab Engineering" width="560">
+  <img src="branding/logo.svg" alt="BinLab" width="220">
 </p>
 
 <p align="center">
-  <strong>Laboratório de Engenharia Computacional</strong><br>
-  Entenda os fundamentos. Inspecione sistemas. Construa experimentos reproduzíveis.
+  <strong>Um laboratório visual para projetar, simular e compreender circuitos digitais.</strong><br>
+  Open source · Local-first · Linux desktop
 </p>
 
 <p align="center">
   <a href="https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/mnl-nox/BinLab/actions/workflows/pages.yml"><img alt="GitHub Pages" src="https://github.com/mnl-nox/BinLab/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/Code-MIT-2563eb.svg"></a>
-  <a href="branding/LICENSE"><img alt="Visual assets: CC BY 4.0" src="https://img.shields.io/badge/Branding-CC%20BY%204.0-0891b2.svg"></a>
-  <a href="https://github.com/mnl-nox/BinLab#estado-do-projeto"><img alt="Versão do código" src="https://img.shields.io/badge/versão-0.3.2-blue.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/Code-MIT-black.svg"></a>
+  <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/mnl-nox/BinLab">Repositório</a> ·
-  <a href="https://github.com/mnl-nox/BinLab/tree/main/docs">Documentação</a> ·
-  <a href="https://github.com/mnl-nox/BinLab/issues">Issues</a> ·
-  <a href="https://github.com/mnl-nox/BinLab/blob/main/CONTRIBUTING.md">Contribuir</a> ·
-  <a href="https://github.com/mnl-nox/BinLab/blob/main/SECURITY.md">Segurança</a>
-</p>
+> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: integração sequencial ao grafo, latches, registradores, clock completo, temporização real, circuitos de referência, migração de projetos, validação de instalação e gates de supply chain continuam pendentes. O editor já oferece reposicionamento por arraste com snap, undo/redo, salvamento local e import/export JSON v1. Builds de CI não são releases suportadas.
 
-> **Versão atual: 0.3.2.** CLI, GUI Tkinter, leitor estático de artefatos e a primeira fundação Web estão disponíveis. Os instaladores Linux x86_64 estão em `dist/` nesta cópia e passaram pelas verificações descritas abaixo. A publicação no GitHub Releases depende da criação da tag `v0.3.2`.
+BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
-BinLab é um laboratório open source para aprender fundamentos de computação por meio de ferramentas locais. A versão atual oferece conversão e operações numéricas, uma interface de terminal e desktop e inspeção estática de artefatos; a aplicação Web está em desenvolvimento.
+## Escopo do produto
 
-O projeto prioriza execução local, limites explícitos e experimentos reproduzíveis. Arquivos importados são inspecionados estaticamente e não são executados automaticamente.
+- Portas lógicas: AND, OR, NOT, NAND, NOR, XOR e XNOR.
+- Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
+- Simulação determinística de circuitos combinacionais.
+- Laboratório isolado de D flip-flop já disponível; latches, registradores e integração sequencial ao grafo fazem parte do escopo pendente.
+- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
+- Clock, estados temporais e diagramas de timing.
+- Animações de propagação de sinais e inspeção de estados.
+- Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos.
 
-## Sumário
+O escopo detalhado e os critérios de aceite estão em [docs/PRODUCT-SCOPE.md](docs/PRODUCT-SCOPE.md).
 
-- [Estado do projeto](#estado-do-projeto)
-- [O que já funciona](#o-que-já-funciona)
-- [Distribuição Linux](#distribuição-linux)
-- [Instalação a partir do código-fonte](#instalação-a-partir-do-código-fonte)
-- [Aplicação Web](#aplicação-web)
-- [Arquitetura](#arquitetura)
-- [Segurança e limites conhecidos](#segurança-e-limites-conhecidos)
-- [Estrutura do repositório](#estrutura-do-repositório)
-- [Desenvolvimento e testes](#desenvolvimento-e-testes)
-- [Roadmap](#roadmap)
-- [Documentação e suporte](#documentação-e-suporte)
-- [Contribuição](#contribuição)
-- [Comunidade e suporte](#comunidade-e-suporte)
-- [Licenças e autoria](#licenças-e-autoria)
+## O que não faz parte desta entrega
 
-## Estado do projeto
+CLI de conversão numérica, GUI Tkinter, leitor de artefatos binários, análise de Assembly/C, laboratórios de arquitetura, sistemas operacionais, redes, segurança, IA e backend genérico deixam de ser funcionalidades ativas do produto. O código dessas experiências foi movido para `archive/` e permanece no histórico Git; não é importado pelo simulador.
 
-| Área | Estado em 0.3.2 | Implementação |
-|---|---|---|
-| Núcleo numérico | Disponível | Python |
-| CLI | Disponível | Python |
-| Desktop clássico | Disponível | Tkinter |
-| Leitor estático | Disponível | Python, Intel HEX, binários e fontes |
-| Aplicação Web | Fundação funcional | React, TypeScript, Vite |
-| Binary & Logic Lab Web | Disponível em escopo inicial | BigInt no navegador |
-| API local | Não integrada | FastAPI planejado, bloqueado por revisão de segurança |
-| Desktop integrado | Planejado | Tauri |
-| Projetos e persistência | Planejado | SQLite |
+## Arquitetura-alvo
 
-**Importante:** a aplicação Web e a aplicação Python ainda são experiências separadas. Não existe integração HTTP entre elas, backend FastAPI publicado ou persistência compartilhada nesta versão.
+A arquitetura separa interface, domínio de circuitos, motor de simulação e integração de plataforma:
 
-## O que já funciona
+```text
+React / TypeScript UI
+  ├── Circuit editor, inspector, timeline and tutorials
+  └── Typed Tauri commands
+        │ IPC
+        ▼
+Tauri 2 / Rust host
+  ├── lifecycle and platform integration
+  └── narrow C FFI adapter
+        │ stable C ABI
+        ▼
+C17 simulation core
+  ├── circuit graph and validation
+  ├── combinational evaluation
+  ├── sequential state and clock
+  └── deterministic event scheduling
+```
 
-### Núcleo Python 0.3.2
+O motor C17 é independente de React, filesystem, rede e toolkit gráfico. A interface não implementa regras lógicas críticas no desktop. A fronteira nativa é pequena, versionada, validada e coberta por testes. A decisão de desktop Tauri 2 está registrada em ADRs.
 
-- Conversão de inteiros entre bases 2, 8, 10 e 16.
-- Formatação, aritmética e operações lógicas bit a bit.
-- Análise de largura, sinal, bytes e caracteres ASCII.
-- Leitura e inspeção estática de fontes C/Assembly, dumps HEX, Intel HEX e arquivos binários.
-- Desassemblagem opcional com GNU objdump.
-- Interface de terminal (binlab) e interface Tkinter (binlab-gui).
+## Desenvolvimento
 
-### Aplicação Web
+### Aplicação Web atual
 
-- Interface React + TypeScript com navegação modular e temas claro/escuro.
-- Conversão de bases e operações AND, OR, XOR e shift-left usando BigInt.
-- Validação de entradas, limites de operandos e mensagens de erro explícitas.
-- Laboratórios ainda não implementados identificados como planejados.
-
-### Princípios técnicos
-
-- Execução local por padrão; sem conta, analytics ou backend remoto exigido pelo núcleo.
-- Domínio numérico separado das interfaces.
-- Entradas externas validadas e limites de recursos explícitos.
-- Arquivos importados são inspecionados estaticamente, nunca executados automaticamente.
-- Testes unitários e property-based no pipeline de qualidade.
-
-## Distribuição Linux
-
-<sub>BinLab 0.3.2 · Linux x86_64 · build em Ubuntu 22.04 · glibc mínima: 2.14</sub>
-
-| Plataforma e formato | Distribuições | Instalador local |
-|---|---|---|
-| Linux x86_64 · DEB | Debian, Ubuntu e derivados | `binlab_0.3.2_amd64.deb` |
-| Linux x86_64 · RPM | Fedora, RHEL e compatíveis | `binlab-0.3.2-1.x86_64.rpm` |
-| Linux x86_64 · tar.gz | Outras distribuições com glibc 2.14+ | `binlab-0.3.2-linux-x86_64.tar.gz` |
-
-Os instaladores foram gerados em `dist/` nesta cópia e não são armazenados no Git. Para baixar o artefato mais recente do CI, abra a [página de execuções](https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml), selecione a execução concluída mais recente e baixe `binlab-linux-x86_64`; o GitHub exige login e remove artefatos após 14 dias. A release estável estará na [página de releases](https://github.com/mnl-nox/BinLab/releases) após a publicação da tag `v0.3.2`.
-
-Com os arquivos locais em `dist/`, confira `dist/SHA256SUMS` e use o comando da sua distribuição:
-
-### Debian / Ubuntu
-
-~~~bash
-cd dist
-sha256sum -c SHA256SUMS
-sudo apt install ./binlab_0.3.2_amd64.deb
-binlab
-binlab-gui
-~~~
-
-O instalador `.deb` resolve as bibliotecas gráficas necessárias. O atalho **BinLab Engineering** aparece no menu do desktop. Execute `binlab-gui` dentro de uma sessão gráfica X11 ou XWayland; em um terminal sem display, a interface não pode abrir.
-
-### Fedora / RHEL
-
-~~~bash
-cd dist
-sha256sum -c SHA256SUMS
-sudo dnf install ./binlab-0.3.2-1.x86_64.rpm
-binlab
-binlab-gui
-~~~
-
-### Outras distribuições glibc
-
-~~~bash
-cd dist
-sha256sum -c SHA256SUMS
-tar -xzf binlab-0.3.2-linux-x86_64.tar.gz
-sudo install -Dm755 usr/bin/binlab /usr/local/bin/binlab
-sudo install -Dm755 usr/bin/binlab-gui /usr/local/bin/binlab-gui
-sudo install -Dm644 usr/share/applications/binlab.desktop /usr/local/share/applications/binlab.desktop
-sudo install -Dm644 usr/share/icons/hicolor/scalable/apps/binlab.svg /usr/local/share/icons/hicolor/scalable/apps/binlab.svg
-binlab
-binlab-gui
-~~~
-
-No tarball, instale as bibliotecas gráficas exigidas pela distribuição manualmente.
-
-**Executáveis por plataforma na versão 0.3.2:** Linux x86_64 inclui `binlab` (CLI) e `binlab-gui` (desktop Tkinter), distribuídos em DEB, RPM e tar.gz. Windows e macOS ainda não têm instaladores ou executáveis nativos publicados; nesses sistemas, use o núcleo Python a partir do código-fonte. A aplicação Web é executada no navegador e não é um executável desktop.
-
-**Validação e compatibilidade:** o DEB foi instalado no Ubuntu 22.04; `binlab` executou e `binlab-gui` permaneceu aberta no smoke test sob Xvfb. RPM e tarball foram construídos, inspecionados e tiveram seus hashes conferidos; o RPM ainda não foi instalado em uma VM Fedora/RHEL. A GUI requer bibliotecas gráficas do host e sessão X11 ou XWayland. Alpine/musl, ARM64, Windows, macOS, AppImage e Flatpak não fazem parte desta entrega. A compatibilidade glibc 2.14+ não significa compatibilidade universal com toda distribuição Linux.
-
-## Instalação a partir do código-fonte
-
-### Requisitos
-
-- Python 3.8 ou superior.
-- GNU objdump opcional para desassemblagem.
-- Para a interface Web: Node.js 22 e npm.
-
-### Python — ambiente virtual
-
-~~~bash
-git clone https://github.com/mnl-nox/BinLab.git
-cd BinLab
-
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python3 -m pip install .
-
-binlab
-# Interface gráfica:
-binlab-gui
-~~~
-
-Para executar sem instalar o pacote:
-
-~~~bash
-PYTHONPATH=src python -m binlab
-PYTHONPATH=src python -m binlab.gui
-~~~
-
-Em algumas distribuições Debian, a GUI requer o pacote de sistema python3-tk.
-
-### Web — ambiente de desenvolvimento
-
-~~~bash
+```bash
 cd apps/web
-npm install
+npm ci
 npm run dev
-~~~
+```
 
-Validação da aplicação:
+### Testes e build Web
 
-~~~bash
-npm test
-npm run build
-~~~
-
-Consulte [apps/web/README.md](apps/web/README.md) para detalhes e limitações da fundação Web.
-
-## Arquitetura
-
-A direção arquitetural é um **monólito modular**, não uma coleção prematura de microserviços.
-
-~~~text
-React / TypeScript ───────┐
-                          ├── HTTP /api/v1 ── FastAPI adapter (planejado)
-Tauri Desktop ────────────┘                         │
-                                            Application services
-                                                    │
-                                             Python domain
-                                                    │
-                                       Infrastructure adapters
-                                       SQLite · filesystem · tools
-~~~
-
-Regras de dependência:
-
-1. O domínio não depende de frameworks, interfaces, banco de dados ou sistema operacional.
-2. Casos de uso coordenam domínio e portas; adaptadores implementam portas.
-3. Contratos HTTP serão versionados e documentados por OpenAPI.
-4. A interface Web não acessará filesystem ou banco diretamente.
-5. O backend local deverá tratar origem, autenticação, CSRF, Host e DNS rebinding antes de expor operações.
-6. C/C++ serão introduzidos quando houver justificativa mensurável de desempenho ou acesso de baixo nível.
-
-## Segurança e limites conhecidos
-
-O leitor de artefatos realiza **inspeção estática**. Arquivos importados não são executados nem compilados automaticamente.
-
-| Superfície | Limite atual |
-|---|---:|
-| Código-fonte | 2 MiB |
-| Binário | 8 MiB |
-| Texto Intel HEX | 4 MiB |
-| Registros Intel HEX | 65.536 |
-| Span decodificado | 1 MiB |
-| Lacuna esparsa | 64 KiB |
-| Saída combinada do objdump | 64 KiB |
-| Timeout do objdump | 20 s |
-
-O parser Intel HEX valida checksum e estrutura, exige EOF único e terminal, rejeita sobreposições e limita endereços e alocações esparsas. O objdump é iniciado sem shell, com ambiente reduzido, timeout e saída limitada.
-
-Esses controles **não constituem uma sandbox**. Não use o BinLab para executar arquivos não confiáveis. A exposição do leitor por API permanece bloqueada até a conclusão da [Issue #2](https://github.com/mnl-nox/BinLab/issues/2), incluindo fuzzing mais amplo e revisão complementar. A [Issue #3](https://github.com/mnl-nox/BinLab/issues/3) acompanha validações adicionais do pipeline e das permissões do repositório.
-
-Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [o modelo de ameaças](docs/security/threat-model.md) para os limites da arquitetura.
-
-## Estrutura do repositório
-
-~~~text
-src/binlab/                 núcleo Python, CLI, GUI e leitor estático
-apps/web/                   aplicação React/TypeScript
-apps/desktop/               integração Tauri (planejada)
-website/                    site institucional estático
-branding/                   logotipos vetoriais e licença dos ativos
-packaging/                  entrypoints, pacotes Linux e manual instalado
-docs/                       arquitetura, contratos, auditoria e roadmap
-tests/                      testes Python
-.github/workflows/          CI, release e publicação do site
-~~~
-
-## Desenvolvimento e testes
-
-Instale dependências de teste:
-
-~~~bash
-python -m pip install -e ".[test]"
-python -m compileall -q src tests
-python -m unittest discover -s tests -v
-~~~
-
-Verifique a Web:
-
-~~~bash
+```bash
 cd apps/web
-npm install
 npm test
 npm run build
-~~~
+```
 
-Construa os pacotes Linux em ambiente Ubuntu 22.04 x86_64 com as dependências de empacotamento:
+### Desktop Tauri 2
 
-~~~bash
-python3 -m pip install . "pyinstaller==6.16.0"
-sudo apt install ruby ruby-dev rpm
-sudo gem install --no-document fpm
-bash packaging/build-linux.sh
-~~~
+```bash
+cd apps/web
+npm ci
+npm run tauri:dev
+# Binário desktop sem gerar instalador:
+npm run tauri:build -- --no-bundle
+npm run tauri:bundle:linux
+```
 
-Em um build de teste para outro host, `BINLAB_GLIBC_LIMIT=GLIBC_2.41` permite empacotar com a glibc desse alvo e registrar a dependência mínima observada nos executáveis. Use o limite portátil padrão `GLIBC_2.14` para os pacotes de release; builds locais com baseline mais novo não devem ser distribuídos como compatíveis com sistemas antigos.
+Build completo e dependências por distro: [docs/packaging/linux.md](docs/packaging/linux.md). Script único: `bash scripts/build-linux.sh all`.
 
-O CI cobre Python 3.8 e 3.13, testes Python, testes/build Web e smoke build dos pacotes Linux. O workflow de release é acionado por tags v*.
+O Tauri CLI 2.13.0 está fixado como dependência de desenvolvimento e o lockfile é versionado.
 
-## Roadmap
+### Motor C17 — protótipo combinacional implementado
 
-1. Concluir estabilização, auditoria e hardening dos parsers.
-2. Ampliar fuzzing/property tests e concluir a Issue #2.
-3. Definir contratos e backend local com fronteiras seguras.
-4. Expandir a aplicação Web e integrar o Desktop via Tauri.
-5. Evoluir Binary & Logic e implementar Architecture Lab.
-6. Implementar Compiler, Operating Systems, Network e Security Labs.
-7. Adicionar computação científica, dados e IA local opcional.
-8. Introduzir persistência de experimentos e projetos reproduzíveis.
-9. Fortalecer releases com builds reproduzíveis, SBOM e attestations.
+```bash
+cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+cmake --build build/engine --parallel
+ctest --test-dir build/engine --output-on-failure
+```
 
-O status detalhado está em [docs/ROADMAP.md](docs/ROADMAP.md). Itens planejados não devem ser interpretados como funcionalidades disponíveis.
+O motor C17 implementa o grafo combinacional, uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH) e templates testados de half adder, full adder, MUX 2:1 e decoder 2:4 na interface. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
-## Documentação e suporte
+## Desktop Linux
 
-- [Site institucional](website/README.md)
+O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppImage e pacote-fonte Pacman/AUR em Ubuntu 22.04 x86_64. Flatpak possui manifesto GNOME 51 e script de build separados. **Geração de pacote não equivale a suporte oficial**: ainda faltam instalações limpas, launch smoke tests e verificação de atualização/desinstalação nas distribuições-alvo. Consulte [guia de empacotamento](docs/packaging/linux.md).
+
+## Segurança e qualidade
+
+- Validação estrutural do grafo antes da simulação.
+- Limites explícitos para quantidade de componentes, conexões e pinos; limites de eventos serão definidos com o motor temporal.
+- Rejeição de referências inválidas, ciclos combinacionais não permitidos e estados inconsistentes.
+- Sem execução de scripts ou código arbitrário dentro de projetos de circuito.
+- Parser JSON v1 de projetos implementado com limites de tamanho, contagem, IDs, pinos e múltiplos drivers; migrações de schema e fuzzing específico continuam pendentes.
+- Testes unitários C/Rust, ASan/UBSan e smoke de fuzzing libFuzzer de 10 segundos no CI; fuzzing prolongado e testes de propriedades continuam pendentes.
+- Builds e dependências auditáveis; permissões mínimas em CI.
+- CI gera inventário CycloneDX 1.5 preliminar e SHA-256 dos artefatos de validação; revisão manual das licenças e proveniência final ainda são gates de release.
+
+Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
+
+## Site institucional
+
+- [Página do produto](https://mnl-nox.github.io/BinLab/)
+- [Simulador Web — prévia TypeScript](https://mnl-nox.github.io/BinLab/app/)
+- [Documentação](https://mnl-nox.github.io/BinLab/docs.html)
+- [Downloads e instalação](https://mnl-nox.github.io/BinLab/download.html)
+- [Privacidade](https://mnl-nox.github.io/BinLab/privacy.html)
+
+O site inclui uma demonstração de portas executada no navegador; ela é didática e não substitui o motor C17 do desktop.
+
+## Documentação
+
+- [Escopo e critérios de aceite](docs/PRODUCT-SCOPE.md)
+- [Arquitetura do simulador](docs/architecture/digital-logic-simulator.md)
+- [Formato de projetos JSON v1](docs/architecture/project-format-v1.md)
+- [ADR — estado de D flip-flop](docs/architecture/adr/0003-dff-state-transition.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Arquitetura geral](docs/architecture/overview.md)
-- [Arquitetura Web](docs/architecture/web-application.md)
-- [Contratos](docs/contracts/README.md)
+- [Build e instalação Linux](docs/packaging/linux.md)
 - [Modelo de ameaças](docs/security/threat-model.md)
-- [Auditoria técnica — 04/11/2026](docs/audit/2026-11-04-code-review.md)
-- [Política de segurança](SECURITY.md)
-- [Privacidade](docs/legal/PRIVACY.md)
-- [Contribuição](CONTRIBUTING.md)
-- [Histórico de alterações](CHANGELOG.md)
-- [Issues e solicitações](https://github.com/mnl-nox/BinLab/issues)
-
-Antes de abrir uma issue, verifique se já existe uma solicitação semelhante. Para vulnerabilidades, não publique detalhes exploráveis em issue pública; siga o processo de reporte privado descrito em [SECURITY.md](SECURITY.md).
-
-## Contribuição
-
-Contribuições são bem-vindas. Para manter o histórico auditável:
-
-1. Abra ou comente uma issue descrevendo o problema ou a proposta.
-2. Crie uma branch focada em uma única entrega.
-3. Inclua testes, documentação, limitações e riscos no pull request.
-4. Execute os testes e verificações aplicáveis antes de solicitar revisão.
-5. Não exponha credenciais, dados pessoais ou arquivos de terceiros nos commits e logs.
-
-Leia [CONTRIBUTING.md](CONTRIBUTING.md) antes de enviar alterações. O projeto usa Conventional Commits e Semantic Versioning.
-
-## Comunidade e suporte
-
-- [Código de conduta](CODE_OF_CONDUCT.md)
-- [Suporte](SUPPORT.md)
+- [Plano de releases](docs/RELEASE-PLAN.md)
+- [Checklist de release](docs/RELEASE-CHECKLIST.md)
+- [Template de notas de release](docs/RELEASE-TEMPLATE.md)
+- [Tutoriais e referências](docs/tutorials/README.md)
+- [Testes e validação](docs/testing/README.md)
+- [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
+- [Auditorias](docs/audit/)
+- [Relatório de entrega — 10/12/2026](docs/reports/2026-12-10-delivery-status.md)
 - [Como contribuir](CONTRIBUTING.md)
-- [Citação acadêmica e técnica](CITATION.cff)
+- [Histórico de alterações](CHANGELOG.md)
 
-## Licenças e autoria
+## Código legado preservado
 
-- **Código-fonte:** MIT — consulte [LICENSE](LICENSE).
-- **Identidade visual original:** CC BY 4.0 — consulte [branding/LICENSE](branding/LICENSE) e [branding/README.md](branding/README.md).
-- **Autoria:** Copyright © 2026 Manoel E. S. S. (mnl-nox).
+A primeira versão do BinLab continha ferramentas de conversão numérica, CLI/GUI Python, leitor estático de artefatos e uma fundação Web. Esses componentes não definem mais o produto ativo. Foram movidos para [archive/legacy-python](archive/legacy-python/) e os ativos visuais antigos para `archive/legacy-assets/`; não são dependências do simulador. O histórico Git original também permanece disponível.
 
-A licença MIT do software não se aplica automaticamente aos ativos visuais. CC BY 4.0 exige atribuição e não concede direitos de marca registrada.
+## Licença e autoria
+
+Código sob licença MIT — consulte [LICENSE](LICENSE). Ativos de marca têm licença própria descrita em [branding/README.md](branding/README.md).

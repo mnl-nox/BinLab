@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { Terminal } from "lucide-react";
+import { CircuitBoard } from "lucide-react";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import { labs, type LabId } from "./data/labs";
-import BinaryLab from "./labs/binary/BinaryLab";
-import PlaceholderLab from "./labs/PlaceholderLab";
+import LogicLab from "./labs/logic/LogicLab";
 
 export default function App() {
-  const [activeLab, setActiveLab] = useState<LabId>("binary");
+  const [activeLab, setActiveLab] = useState<LabId>("logic");
   const [dark, setDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const currentLab = labs.find((lab) => lab.id === activeLab) ?? labs[0];
@@ -30,10 +29,10 @@ export default function App() {
           onOpenMenu={() => setMobileOpen(true)}
         />
         <div className="page-wrap">
-          {activeLab === "binary" ? <BinaryLab /> : <PlaceholderLab lab={currentLab} />}
+          <LogicLab />
           <footer className="app-footer">
-            <span>BINLAB ENGINEERING <b>·</b> WEB FOUNDATION 0.1.0</span>
-            <span><Terminal size={13} /> Local-first computational workspace</span>
+            <span>BINLAB <b>·</b> DIGITAL LOGIC SIMULATOR</span>
+            <span><CircuitBoard size={13} /> C17 · combinacional + DFF isolado</span>
           </footer>
         </div>
       </main>

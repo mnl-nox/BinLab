@@ -1,40 +1,67 @@
-# Contribuindo
+# Contribuindo com o BinLab
 
-1. Crie uma branch de trabalho no padrão `feat/nome-curto`, `stage/nome-curto` ou `architecture/nome-curto`.
-2. Mantenha mudanças focadas em uma etapa/entrega.
-3. Atualize documentação, contratos e testes no mesmo pull request.
-4. Execute localmente:
+O escopo ativo é o BinLab Digital Logic Simulator. Novas contribuições devem estar relacionadas a lógica digital, circuitos, motor de simulação, editor, animações, tutoriais, acessibilidade, segurança ou distribuição do aplicativo.
 
-~~~bash
-python -m pip install -e ".[test]"
-python -m compileall -q src tests
-python -m unittest discover -s tests -v
-~~~
+## Fluxo
 
-5. Envie a branch e abra pull request para `main`. Não integre etapas incompletas sem explicitar bloqueios e riscos.
+1. Abra uma issue com problema, proposta e critério de aceite.
+2. Crie uma branch focada em uma única entrega.
+3. Atualize documentação, testes e changelog no mesmo pull request.
+4. Não misture refatorações do legado com mudanças do simulador.
+5. Não mova código legado para dependências ativas sem ADR e justificativa.
+6. Envie PR para `main`; etapas incompletas devem explicitar bloqueios e riscos.
 
-Branches `feat/*` recebem tags automáticas por commit. Tags de feature são referências de rastreabilidade, não releases.
+## Ambiente de desenvolvimento
 
-## Critérios de revisão
+### Motor C17
 
-- Responsabilidade única e dependências apontando para dentro.
-- Contratos explícitos e compatibilidade considerada.
-- Entradas externas validadas e limites de recursos definidos.
-- Nenhuma execução automática de arquivos importados.
-- Testes de regressão e documentação atualizados.
-- Dependências novas justificadas.
-
-## Mensagens de commit
-
-Use Conventional Commits:
-
-```text
-feat: adiciona conversão hexadecimal
-fix: valida checksum Intel HEX
-docs: explica leitura de assembly
-refactor: separa leitor estático da interface
+```bash
+cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
+cmake --build build/engine --parallel
+ctest --test-dir build/engine --output-on-failure
 ```
 
-## Versões
+### Interface Web
 
-O projeto usa Semantic Versioning. Atualize `src/binlab/__init__.py` e `CHANGELOG.md`, então crie uma tag `vX.Y.Z`. O workflow de release valida a correspondência e publica as distribuições.
+```bash
+cd apps/web
+npm ci
+npm test
+npm run build
+```
+
+### Site
+
+```bash
+python website/validate.py
+node --check website/main.js
+```
+
+Os testes do legado podem ser executados em `archive/legacy-python/` para verificar compatibilidade do código preservado; eles não são o pipeline de produto do simulador.
+
+## Regras de engenharia
+
+- O motor C não depende de React, toolkit gráfico, filesystem ou rede.
+- Toda API pública valida argumentos e retorna status explícito.
+- Evite alocações não limitadas e recursão em grafos.
+- Não use ponteiros como identificadores persistidos.
+- Mudanças de semântica exigem atualização dos documentos e tabelas verdade.
+- Animações não podem recalcular ou substituir o resultado do motor.
+- Arquivos de projeto são dados declarativos; não executar conteúdo importado.
+- Novas dependências precisam de justificativa, licença e análise de manutenção.
+
+## Commits
+
+Use Conventional Commits, por exemplo:
+
+```text
+feat(engine): add sequential state support
+fix(engine): reject duplicate input drivers
+feat(ui): add circuit wire editing
+test(engine): add mux property tests
+docs(tutorials): explain edge-triggered flip-flops
+```
+
+## Versionamento
+
+O projeto usa Semantic Versioning. A primeira versão do simulador será criada somente após todos os critérios de [docs/ROADMAP.md](docs/ROADMAP.md). O pipeline antigo de publicação Python/Tkinter foi bloqueado para impedir que o pacote legado seja publicado como release do novo produto.

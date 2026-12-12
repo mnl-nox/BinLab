@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "binlab"
-description = "Calculadora didática e leitor estático de dados binários, hexadecimais, C e assembly"
+name = "binlab-legacy"
+description = "Archived legacy Python CLI, Tkinter and artifact reader; not part of the active BinLab simulator"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [{ name = "Manoel E. S. S", email = "ghostnether28@gmail.com" }]
-keywords = ["binary", "hexadecimal", "assembly", "C", "education"]
+keywords = ["legacy", "archived", "education"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
@@ -32,8 +32,8 @@ Issues = "https://github.com/mnl-nox/BinLab/issues"
 Security = "https://github.com/mnl-nox/BinLab/security"
 
 [project.scripts]
-binlab = "binlab.cli:main"
-binlab-gui = "binlab.gui:main"
+binlab-legacy = "binlab.cli:main"
+binlab-legacy-gui = "binlab.gui:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

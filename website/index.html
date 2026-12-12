@@ -1,262 +1,183 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="BinLab é um laboratório open source para estudar computação: conversão numérica, operações lógicas e inspeção estática de artefatos, com ferramentas locais para Linux.">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="BinLab é um simulador open source de lógica digital. Construa circuitos combinacionais, teste portas lógicas e estude arquitetura digital em uma bancada local-first.">
   <link rel="canonical" href="https://mnl-nox.github.io/BinLab/">
-  <meta property="og:title" content="BinLab Engineering">
-  <meta property="og:description" content="Laboratório open source de computação com ferramentas locais para aprender, experimentar e inspecionar sistemas.">
-  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="BinLab — Digital Logic Simulator">
+  <meta property="og:description" content="Projete circuitos. Inspecione sinais. Entenda a lógica digital.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://mnl-nox.github.io/BinLab/">
   <meta property="og:image" content="https://mnl-nox.github.io/BinLab/assets/binlab-logo.svg">
-  <meta property="og:image:alt" content="BinLab Engineering">
+  <meta property="og:image:alt" content="BinLab Digital Logic Simulator">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BinLab Engineering — Laboratório de Computação">
-  <meta name="twitter:description" content="Ferramentas locais para aprender computação, experimentar operações binárias e inspecionar artefatos com segurança.">
-  <meta name="twitter:image" content="https://mnl-nox.github.io/BinLab/assets/binlab-logo.svg">
-  <title>BinLab Engineering — Laboratório de Computação</title>
+  <title>BinLab — Digital Logic Simulator</title>
   <link rel="icon" href="./assets/binlab-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BinLab Digital Logic Simulator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Linux",
+    "license": "https://opensource.org/license/mit/",
+    "codeRepository": "https://github.com/mnl-nox/BinLab",
+    "description": "Local-first open source digital logic simulator with a C17 combinational engine and visual circuit editor."
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="BinLab Engineering — início">
-      <img class="brand-logo" id="header-logo" src="./assets/binlab-logo.svg" alt="BinLab Engineering">
+    <a class="brand" href="./" aria-label="BinLab — início">
+      <img class="brand-logo" src="./assets/binlab-logo.svg" alt="BinLab">
     </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span>
-    </button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Navegação principal">
-      <a href="#platform">Plataforma</a>
-      <a href="#release">Downloads Linux</a>
-      <a href="#laboratories">Laboratórios</a>
-      <a href="#architecture">Arquitetura</a>
-      <a href="#security">Segurança</a>
-      <a href="#roadmap">Roadmap</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+      <a href="#produto">Produto</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#aprender">Aprender</a>
+      <a href="./app/">Simulador Web</a>
+      <a href="./docs.html">Documentação</a>
+      <a href="./download.html">Download</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+      <button class="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema">
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
       </button>
-      <a class="header-github" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="button button-small button-outline" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero section-wrap">
+    <section class="hero section-wrap" id="produto">
       <div class="hero-copy">
-        <div class="overline"><span class="pulse-dot"></span> COMPUTAÇÃO · SISTEMAS · SEGURANÇA</div>
-        <h1>Entenda a máquina.<br><span>Construa o laboratório.</span></h1>
-        <p class="hero-lede">Ferramentas open source para aprender representação numérica, operações lógicas e inspeção estática de arquivos. Use o núcleo Python local, a interface desktop ou a fundação Web em evolução.</p>
+        <p class="eyebrow"><span class="pulse"></span> OPEN SOURCE · DIGITAL SYSTEMS</p>
+        <h1>A lógica digital,<br><em>visível.</em></h1>
+        <p class="hero-lede">Projete circuitos, aplique sinais e acompanhe a avaliação lógica. Uma bancada local-first para aprender, experimentar e investigar sistemas digitais.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#release">Baixar pacotes Linux <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Explorar o repositório <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="./app/">Abrir simulador web <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Explorar o código <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="./download.html">Estado do primeiro release <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-meta"><span><i></i> Execução local</span><span>Código aberto</span><span>Licença MIT</span></div>
+        <div class="hero-meta"><span>C17 ENGINE</span><span>TAURI 2 · RUST</span><span>MIT LICENSE</span></div>
       </div>
-      <div class="hero-visual" aria-label="Diagrama abstrato de dados binários e camadas de computação" role="img">
-        <div class="visual-top"><span>BINLAB / SYSTEM VIEW</span><span>01 — 08</span></div>
-        <div class="bit-field" aria-hidden="true">
-          <span>01001010</span><span>11001001</span><span>00110110</span><span>10101100</span>
-          <span>01100001</span><span>11010100</span><span>00101101</span><span>10011010</span>
+      <div class="hero-visual" aria-label="Ilustração de um circuito lógico com duas entradas conectadas a uma porta AND e uma saída">
+        <div class="visual-chrome"><span>BINLAB / CIRCUIT VIEW</span><span>EXAMPLE 001</span></div>
+        <svg class="circuit-illustration" viewBox="0 0 620 340" role="img" aria-labelledby="circuit-title circuit-desc">
+          <title id="circuit-title">Circuito lógico AND</title>
+          <desc id="circuit-desc">Duas entradas digitais percorrem fios até uma porta AND. A saída segue para um indicador lógico.</desc>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+          <rect width="620" height="340" fill="url(#grid)"/>
+          <g class="wire"><path d="M58 112H210V150H276M58 250H210V190H276M430 170H545"/></g>
+          <g class="wire-node"><circle cx="58" cy="112" r="5"/><circle cx="58" cy="250" r="5"/><circle cx="545" cy="170" r="5"/></g>
+          <g class="logic-gate"><rect x="276" y="112" width="154" height="116" rx="7"/><path d="M312 135H346A35 35 0 0 1 346 205H312Z"/><text x="384" y="176">AND</text></g>
+          <g class="signal-label"><text x="35" y="88">A · HIGH</text><text x="35" y="280">B · LOW</text><text x="520" y="146">Y</text></g>
+          <circle class="signal-pulse pulse-a" cx="150" cy="112" r="5"/><circle class="signal-pulse pulse-b" cx="180" cy="250" r="5"/>
+        </svg>
+        <div class="visual-footer"><span>COMBINATIONAL LOGIC</span><span>LOW / HIGH / UNKNOWN</span></div>
+      </div>
+    </section>
+
+    <section class="status-band">
+      <div class="section-wrap status-band-inner">
+        <div><span class="status-indicator status-building"></span><strong>Desenvolvimento ativo</strong></div>
+        <p>O motor combinacional, o laboratório DFF nativo, o editor com arraste/snap e projetos JSON v1 estão implementados. O primeiro release público ainda depende de integração sequencial, temporização e validação de distribuição.</p>
+        <a href="./download.html">Ver critérios de release <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="recursos">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CAPACIDADES</p><h2>Uma bancada.<br><em>Fundamentos sólidos.</em></h2></div>
+        <p>O escopo ativo é exclusivamente lógica digital. A tabela separa o que já pode ser usado do que ainda precisa ser construído e testado.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="capability-card capability-live"><span class="card-index">01 — IMPLEMENTADO</span><div class="capability-icon">∧</div><h3>Portas lógicas</h3><p>AND, OR, NOT, NAND, NOR, XOR e XNOR, com LOW, HIGH e UNKNOWN.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card capability-live"><span class="card-index">02 — IMPLEMENTADO</span><div class="capability-icon">⌘</div><h3>Editor de circuitos</h3><p>Componentes, conexões por pinos, validação de grafo e inspeção de sinais combinacionais.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card capability-live"><span class="card-index">03 — IMPLEMENTADO</span><div class="capability-icon">C17</div><h3>Motor nativo</h3><p>Engine C17 com avaliação topológica, limites de recursos e integração desktop por ABI.</p><span class="tag tag-live">Disponível</span></article>
+        <article class="capability-card capability-live"><span class="card-index">04 — DFF / LABORATÓRIO</span><div class="capability-icon">D</div><h3>Flip-flop D</h3><p>Transição C17 por borda positiva, retenção de estado e reset assíncrono ativo em HIGH.</p><span class="tag tag-live">Disponível no laboratório</span></article>
+        <article class="capability-card"><span class="card-index">05 — PRÓXIMA ETAPA</span><div class="capability-icon">⌁</div><h3>Temporização</h3><p>Escalonamento de eventos, atrasos configuráveis, timeline e timing diagrams.</p><span class="tag tag-planned">Em desenvolvimento</span></article>
+        <article class="capability-card capability-live"><span class="card-index">06 — IMPLEMENTADO / V1</span><div class="capability-icon">▤</div><h3>Projetos portáveis</h3><p>Salvamento local, import/export JSON v1, validação defensiva e histórico undo/redo.</p><span class="tag tag-live">Disponível</span></article>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / EXPERIMENTE</p><h2>Teste uma porta<br><em>sem instalar nada.</em></h2></div>
+          <p>Esta demonstração executa uma tabela verdade simples no navegador. Ela ilustra a lógica booleana e não substitui o motor nativo do aplicativo.</p>
         </div>
-        <div class="architecture-stack" aria-hidden="true">
-          <div class="stack-row stack-top"><b>08</b><span>APPLICATION LAYER</span><i></i></div>
-          <div class="stack-row"><b>07</b><span>COMPUTATIONAL ENGINES</span><i></i></div>
-          <div class="stack-row"><b>06</b><span>DOMAIN & CORE</span><i></i></div>
-          <div class="stack-row stack-bottom"><b>05</b><span>HARDWARE / SYSTEM</span><i></i></div>
+        <div class="demo-panel">
+          <div class="demo-controls">
+            <label for="demo-gate">Porta lógica</label>
+            <select id="demo-gate"><option>AND</option><option>OR</option><option>XOR</option><option>NAND</option><option>NOR</option><option>XNOR</option><option>NOT</option></select>
+            <div class="demo-inputs">
+              <div><span>Entrada A</span><button class="signal-toggle" id="input-a" type="button" aria-pressed="true">1 · HIGH</button></div>
+              <div id="input-b-wrap"><span>Entrada B</span><button class="signal-toggle" id="input-b" type="button" aria-pressed="false">0 · LOW</button></div>
+            </div>
+            <div class="demo-output" aria-live="polite"><span>SAÍDA Y</span><strong id="demo-output">0</strong><small id="demo-output-label">LOW</small></div>
+          </div>
+          <div class="demo-truth">
+            <div class="demo-truth-heading"><strong>Tabela verdade</strong><span>Resultado calculado no cliente</span></div>
+            <table><thead><tr><th>A</th><th id="truth-b-head">B</th><th>Y</th></tr></thead><tbody id="truth-body"><tr><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+            <p id="demo-explanation">AND retorna HIGH somente quando todas as entradas estão em HIGH.</p>
+          </div>
         </div>
-        <div class="visual-foot"><span>INPUT → PROCESS → OUTPUT</span><span class="visual-state">● SYSTEM DESIGN</span></div>
       </div>
     </section>
 
-    <section class="signal-strip" aria-label="Princípios do projeto">
-      <div><strong>01</strong><span>Primeiros princípios</span></div>
-      <div><strong>02</strong><span>Arquitetura modular</span></div>
-      <div><strong>03</strong><span>Experimentação reproduzível</span></div>
-      <div><strong>04</strong><span>Segurança por padrão</span></div>
+    <section class="section section-wrap" id="arquitetura">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / ARQUITETURA</p><h2>Separação de responsabilidades.<br><em>Sem caixa-preta.</em></h2></div>
+        <p>A interface apresenta o circuito. O host desktop valida a fronteira IPC. O motor C executa a semântica lógica. Cada camada tem contrato e testes próprios.</p>
+      </div>
+      <div class="architecture">
+        <article><span>01 / INTERFACE</span><strong>React + TypeScript</strong><p>Editor, controles, inspeção e apresentação de resultados.</p></article>
+        <div class="architecture-arrow" aria-hidden="true">↓</div>
+        <article><span>02 / HOST DESKTOP</span><strong>Tauri 2 + Rust</strong><p>Lifecycle, IPC tipado, limites de entrada e adaptador FFI.</p></article>
+        <div class="architecture-arrow" aria-hidden="true">↓</div>
+        <article><span>03 / ENGINE</span><strong>C17</strong><p>Validação do grafo, avaliação topológica e diagnóstico determinístico.</p></article>
+      </div>
+      <div class="engineering-notes"><span>ENGINEERING NOTES</span><ul><li>ABI versionada e layout C/Rust verificado.</li><li>Limites explícitos para componentes, fios e pinos.</li><li>Testes C com ASan/UBSan e fuzz smoke no CI.</li><li>Sem execução de scripts ou macros em circuitos.</li></ul></div>
     </section>
 
-    <section id="platform" class="section-wrap content-section">
-      <div class="section-intro">
-        <span class="eyebrow">01 / PLATAFORMA</span>
-        <h2>Uma bancada de engenharia,<br><em>não uma caixa-preta.</em></h2>
-        <p>BinLab está evoluindo de uma ferramenta Python de terminal e desktop para uma plataforma local-first. Cada camada tem responsabilidade definida; cada recurso deve ser verificável, testável e documentado.</p>
-      </div>
-      <div class="platform-grid">
-        <article class="platform-card">
-          <span class="card-index">01 — CORE</span>
-          <div class="card-icon">⌘</div>
-          <h3>Núcleo computacional</h3>
-          <p>Domínio Python independente de interface, com regras numéricas, operações lógicas e leitura estática de artefatos.</p>
-          <span class="card-status status-available">Disponível · Python</span>
-        </article>
-        <article class="platform-card">
-          <span class="card-index">02 — WEB</span>
-          <div class="card-icon">▤</div>
-          <h3>Aplicação Web</h3>
-          <p>Interface React e TypeScript com navegação modular, tema independente e Binary & Logic Lab local.</p>
-          <span class="card-status status-progress">Fundação implementada</span>
-        </article>
-        <article class="platform-card">
-          <span class="card-index">03 — API</span>
-          <div class="card-icon">⌁</div>
-          <h3>Serviços locais</h3>
-          <p>API versionada e contratos explícitos para orquestrar casos de uso sem acoplar a interface ao domínio.</p>
-          <span class="card-status status-planned">Planejado · bloqueio de segurança</span>
-        </article>
-        <article class="platform-card">
-          <span class="card-index">04 — DESKTOP</span>
-          <div class="card-icon">▣</div>
-          <h3>Ambiente desktop</h3>
-          <p>Shell Tauri para integrar a experiência local com ciclo de vida supervisionado do backend.</p>
-          <span class="card-status status-planned">Planejado</span>
-        </article>
-      </div>
-
-      <div class="available-capabilities">
-        <div class="capabilities-heading"><span class="eyebrow">DISPONÍVEL AGORA / 0.3.2</span><h3>Ferramentas que já podem ser utilizadas</h3></div>
-        <div class="capability-grid">
-          <article class="capability-card"><span>01 / TERMINAL</span><h4>CLI Python</h4><p>Conversão de bases, aritmética inteira, operações bitwise e análise de representações numéricas.</p><code>binlab</code></article>
-          <article class="capability-card"><span>02 / DESKTOP</span><h4>GUI Tkinter</h4><p>Interface gráfica para conversão, cálculos, análise de bits e inspeção de arquivos locais.</p><code>binlab-gui</code></article>
-          <article class="capability-card"><span>03 / INSPEÇÃO</span><h4>Leitor estático</h4><p>Inspeciona fontes C/Assembly, HEX, Intel HEX e binários; GNU objdump é opcional para desassemblagem.</p><code>sem execução automática</code></article>
-          <article class="capability-card"><span>04 / BROWSER</span><h4>Binary & Logic Web</h4><p>Conversão de bases e operações AND, OR, XOR e shift-left com BigInt diretamente no navegador.</p><code>React · TypeScript</code></article>
+    <section class="section section-alt" id="aprender">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / BIBLIOTECA DE ESTUDO</p><h2>Aprenda a lógica<br><em>por trás do circuito.</em></h2></div>
+          <p>Trilha técnica baseada em livros reconhecidos, materiais abertos e tutoriais reproduzíveis. Conteúdo externo permanece sob os direitos dos autores e provedores.</p>
         </div>
-        <p class="capabilities-note">A aplicação Web ainda não consome o núcleo Python por API. Os demais laboratórios, backend e persistência estão no roadmap.</p>
+        <div class="learning-grid">
+          <a href="https://www.allaboutcircuits.com/textbook/digital/" target="_blank" rel="noopener noreferrer"><span>OPEN TEXTBOOK</span><strong>All About Circuits</strong><small>Portas, álgebra booleana, somadores e circuitos sequenciais ↗</small></a>
+          <a href="https://www.nand2tetris.org/" target="_blank" rel="noopener noreferrer"><span>PROJECT-BASED COURSE</span><strong>Nand2Tetris</strong><small>Construa hardware lógico a partir de portas fundamentais ↗</small></a>
+          <a href="https://www.pearson.com/en-gb/subject-catalog/p/Mano-Digital-Design-e-Book-Global-Edition-6th-Edition/P200000004916" target="_blank" rel="noopener noreferrer"><span>REFERENCE BOOK</span><strong>Mano & Ciletti</strong><small>Digital Design — fundamentos e projeto digital ↗</small></a>
+          <a href="https://www.wakerly.org/DDPP/" target="_blank" rel="noopener noreferrer"><span>REFERENCE BOOK</span><strong>John F. Wakerly</strong><small>Digital Design: Principles and Practices ↗</small></a>
+        </div>
+        <div class="tutorial-strip">
+          <a href="https://github.com/mnl-nox/BinLab/tree/main/docs/tutorials" target="_blank" rel="noopener noreferrer">Abrir os 10 tutoriais do BinLab <span aria-hidden="true">↗</span></a>
+          <span>Portas · Álgebra · Somadores · MUX · Flip-flops · Clock · ALU · Debug</span>
+        </div>
       </div>
     </section>
 
-    <section id="laboratories" class="section-wrap content-section laboratories-section">
-      <div class="section-intro">
-        <span class="eyebrow">02 / LABORATÓRIOS</span>
-        <h2>Do bit ao sistema.<br><em>Do sistema ao experimento.</em></h2>
-        <p>Os laboratórios serão ambientes especializados com três modos de trabalho: aprender conceitos, experimentar parâmetros e investigar artefatos ou comportamentos.</p>
+    <section class="section section-wrap" id="release">
+      <div class="release-card">
+        <div><p class="eyebrow">05 / RELEASE ENGINEERING</p><h2>Sem promessas vazias.<br><em>Release com evidência.</em></h2><p>O BinLab ainda não tem uma versão pública suportada do simulador. O primeiro release será publicado após concluir os recursos funcionais, validar os instaladores, auditar dependências e anexar checksums e SBOM.</p><a class="button button-primary" href="./download.html">Acompanhar o primeiro release <span aria-hidden="true">→</span></a></div>
+        <div class="release-checks"><div><span class="check-pending">01</span><span><strong>Funcionalidade</strong><small>Sequencial, clock, timing e projetos</small></span></div><div><span class="check-pending">02</span><span><strong>Qualidade</strong><small>Testes, fuzzing, acessibilidade e auditoria</small></span></div><div><span class="check-pending">03</span><span><strong>Distribuição</strong><small>Instalação limpa, SBOM, hashes e assinatura</small></span></div></div>
       </div>
-      <div class="lab-list">
-        <article class="lab-item lab-active"><span class="lab-number">01</span><div class="lab-symbol">01·0</div><div class="lab-copy"><h3>Binary & Logic</h3><p>Representação numérica, complemento de dois, portas lógicas, somadores e análise de bits.</p></div><span class="lab-label">Fundação disponível</span></article>
-        <article class="lab-item"><span class="lab-number">02</span><div class="lab-symbol">CPU</div><div class="lab-copy"><h3>Computer Architecture</h3><p>ISA, datapath, ciclo de instrução, registradores, cache, pipeline e memória.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">03</span><div class="lab-symbol">C/ASM</div><div class="lab-copy"><h3>Compiler & Code</h3><p>Compilação, linking, ELF, ABI, assembly, análise de código e toolchains.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">04</span><div class="lab-symbol">KRN</div><div class="lab-copy"><h3>Operating Systems</h3><p>Processos, threads, escalonamento, memória virtual, syscalls e sistemas de arquivos.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">05</span><div class="lab-symbol">NET</div><div class="lab-copy"><h3>Network & Web</h3><p>TCP/IP, DNS, HTTP, roteamento, diagnóstico, observabilidade e protocolos.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">06</span><div class="lab-symbol">SEC</div><div class="lab-copy"><h3>Security & Forensics</h3><p>Análise estática, hardening, investigação, evidências e experimentos controlados.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">07</span><div class="lab-symbol">Σx</div><div class="lab-copy"><h3>Scientific Computing</h3><p>Métodos numéricos, simulação, visualização e experimentação científica.</p></div><span class="lab-label">Planejado</span></article>
-        <article class="lab-item"><span class="lab-number">08</span><div class="lab-symbol">AI</div><div class="lab-copy"><h3>AI & Data</h3><p>Dados, modelos, avaliação e inferência local opcional.</p></div><span class="lab-label">Planejado</span></article>
-      </div>
-    </section>
-
-    <section id="architecture" class="section-wrap content-section architecture-section">
-      <div class="section-intro">
-        <span class="eyebrow">03 / ARQUITETURA</span>
-        <h2>Separação clara.<br><em>Dependências controladas.</em></h2>
-        <p>Esta é a arquitetura alvo, ainda não implementada: um backend local, módulos coesos e contratos versionados. O código disponível hoje é o núcleo Python independente e a fundação Web local.</p>
-      </div>
-      <p class="architecture-caption"><span class="status-indicator" aria-hidden="true"></span> Diagrama de direção futura — API, persistência e integração desktop ainda estão planejadas.</p>
-      <div class="architecture-diagram">
-        <div class="arch-client-row"><div class="arch-node"><small>INTERFACE 01</small><strong>Web · React / TS</strong></div><div class="arch-node"><small>INTERFACE 02</small><strong>Desktop · Tauri</strong></div></div>
-        <div class="arch-connector"><span>HTTP /api/v1 · contrato tipado</span></div>
-        <div class="arch-node arch-api"><small>ADAPTER</small><strong>API local · FastAPI</strong><p>Rotas, autenticação, validação e erros HTTP</p></div>
-        <div class="arch-connector"><span>casos de uso · DTOs</span></div>
-        <div class="arch-node arch-app"><small>APPLICATION</small><strong>Serviços de aplicação</strong><p>Orquestração, políticas e portas</p></div>
-        <div class="arch-connector"><span>regras e invariantes</span></div>
-        <div class="arch-node arch-domain"><small>CORE</small><strong>Domínio Python</strong><p>Regras puras, sem dependência de framework ou interface</p></div>
-        <div class="arch-connector"><span>interfaces / adapters</span></div>
-        <div class="arch-client-row arch-infra"><div class="arch-node"><small>PERSISTÊNCIA</small><strong>SQLite · arquivos</strong></div><div class="arch-node"><small>PROCESSOS</small><strong>Ferramentas locais</strong></div></div>
-      </div>
-      <div class="architecture-rules">
-        <div><b>01</b><span>O domínio não importa UI, API ou banco.</span></div>
-        <div><b>02</b><span>Componentes Web não acessam filesystem diretamente.</span></div>
-        <div><b>03</b><span>Contratos HTTP são versionados e testados.</span></div>
-        <div><b>04</b><span>Dados locais permanecem locais por padrão.</span></div>
-      </div>
-    </section>
-
-    <section id="security" class="section-wrap content-section security-section">
-      <div class="security-copy">
-        <span class="eyebrow">04 / SEGURANÇA</span>
-        <h2>Seguro por desenho.<br><em>Verificável na prática.</em></h2>
-        <p>Segurança não é um módulo isolado. É uma propriedade da arquitetura, das fronteiras de entrada e dos processos que executam ferramentas locais.</p>
-        <a class="text-link" href="https://github.com/mnl-nox/BinLab/blob/main/docs/security/threat-model.md" target="_blank" rel="noopener noreferrer">Ler o modelo de ameaças <span>↗</span></a>
-      </div>
-      <div class="security-points">
-        <div><span class="security-check">01</span><div><strong>Inspeção estática</strong><p>Artefatos importados não são executados nem compilados automaticamente.</p></div></div>
-        <div><span class="security-check">02</span><div><strong>Limites de recursos</strong><p>Leitura, parsing, memória e subprocessos possuem limites documentados.</p></div></div>
-        <div><span class="security-check">03</span><div><strong>Serviço local protegido</strong><p>Loopback, origem explícita, autenticação, CSRF e DNS rebinding serão tratados antes da API.</p></div></div>
-        <div><span class="security-check">04</span><div><strong>Auditoria contínua</strong><p>Testes de abuso, fuzzing e revisão complementar fazem parte dos critérios de liberação.</p></div></div>
-      </div>
-      <div class="security-notice"><span>!</span><p><strong>Estado atual:</strong> a inspeção de artefatos via API permanece bloqueada pela Issue #2 até a conclusão de fuzz/property tests, testes de fronteira e revisão de segurança.</p></div>
-    </section>
-
-    <section class="section-wrap quickstart-section">
-      <div class="quickstart-copy">
-        <span class="eyebrow">05 / PRIMEIROS PASSOS</span>
-        <h2>Comece pelo<br><em>que já existe.</em></h2>
-        <p>Clone o repositório e execute a versão Python atual. Para explorar a fundação Web, inicie o Vite dentro de <code>apps/web</code>.</p>
-        <div class="quick-links"><a href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">Repositório <span>↗</span></a><a href="https://github.com/mnl-nox/BinLab/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentação principal <span>↗</span></a></div>
-      </div>
-      <div class="code-panels">
-        <div class="code-panel"><div class="code-title"><span>PYTHON / CLI</span><span>01</span></div><pre><code>git clone https://github.com/mnl-nox/BinLab.git
-cd BinLab
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-binlab</code></pre></div>
-        <div class="code-panel"><div class="code-title"><span>WEB / DEVELOPMENT</span><span>02</span></div><pre><code>cd apps/web
-npm install
-npm run dev
-
-# validation
-npm test
-npm run build</code></pre></div>
-      </div>
-    </section>
-
-
-    <section id="release" class="section-wrap content-section release-section">
-      <div class="release-heading">
-        <div><span class="eyebrow">PACOTES LINUX</span><h2>BinLab <em>0.3.2</em></h2><p>Primeira distribuição binária para Linux x86_64, construída em Ubuntu 22.04 e com requisito mínimo glibc 2.14.</p></div>
-        <div class="release-version"><strong>0.3.2</strong><span>VERSÃO DO PACOTE</span><small>BUILD 06 NOV 2026</small></div>
-      </div>
-      <div class="release-status"><span class="status-indicator"></span><div><strong>Pacotes disponíveis como artefato temporário</strong><p>Os instaladores foram gerados e validados. Baixe-os no workflow do CI; o download exige login e expira após 14 dias. A release estável v0.3.2 ainda aguarda publicação.</p></div></div>
-      <div class="release-packages">
-        <article class="release-package"><span class="package-format">DEBIAN / UBUNTU</span><h3>.deb</h3><p>Pacote amd64 com CLI e GUI Tkinter. Instalado e smoke-tested no runner Ubuntu 22.04.</p><code>binlab_0.3.2_amd64.deb</code></article>
-        <article class="release-package"><span class="package-format">FEDORA / RHEL</span><h3>.rpm</h3><p>Pacote x86_64 construído e manifesto inspecionado. Instalação em Fedora/RHEL ainda não validada.</p><code>binlab-0.3.2-1.x86_64.rpm</code></article>
-        <article class="release-package"><span class="package-format">GLIBC LINUX</span><h3>.tar.gz</h3><p>Arquivo portátil com executáveis e recursos na árvore usr/.</p><code>binlab-0.3.2-linux-x86_64.tar.gz</code></article>
-      </div>
-      <div class="release-actions"><a class="button button-primary" href="https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">Ver artefatos no CI <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/mnl-nox/BinLab/releases" target="_blank" rel="noopener noreferrer">Releases estáveis <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/mnl-nox/BinLab/blob/main/README.md#distribuição-linux" target="_blank" rel="noopener noreferrer">Instruções e checksums <span aria-hidden="true">↗</span></a></div>
-      <p class="release-footnote">Não há build ARM64, AppImage, Flatpak ou suporte a Alpine/musl nesta entrega. A GUI requer sessão gráfica e bibliotecas do host.</p>
-    </section>
-
-    <section id="roadmap" class="section-wrap content-section roadmap-section">
-      <div class="section-intro">
-        <span class="eyebrow">06 / ROADMAP</span>
-        <h2>Evolução incremental.<br><em>Critérios antes de promessas.</em></h2>
-        <p>O roadmap é público. Cada etapa só será considerada concluída quando código, testes, documentação e critérios de aceite estiverem alinhados.</p>
-      </div>
-      <div class="roadmap-track">
-        <div class="roadmap-step complete"><span>01</span><div><strong>Fundação Python</strong><small>CLI, GUI e domínio atual</small></div><i>Base existente</i></div>
-        <div class="roadmap-step active"><span>02</span><div><strong>Aplicação Web</strong><small>Interface modular e Binary & Logic</small></div><i>Em desenvolvimento</i></div>
-        <div class="roadmap-step"><span>03</span><div><strong>Backend seguro</strong><small>FastAPI, contratos e autenticação local</small></div><i>Bloqueado por Issue #2</i></div>
-        <div class="roadmap-step"><span>04</span><div><strong>Desktop Tauri</strong><small>Lifecycle e integração local</small></div><i>Planejado</i></div>
-        <div class="roadmap-step"><span>05</span><div><strong>Laboratórios avançados</strong><small>Arquitetura, OS, redes, segurança e ciência</small></div><i>Planejado</i></div>
-        <div class="roadmap-step"><span>06</span><div><strong>Projetos e experimentos</strong><small>SQLite, evidências e exportação</small></div><i>Planejado</i></div>
-      </div>
-      <a class="text-link" href="https://github.com/mnl-nox/BinLab/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Acompanhar roadmap completo <span>↗</span></a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-main">
-      <a class="brand" href="#top" aria-label="BinLab Engineering — início"><img class="brand-logo footer-logo" id="footer-logo" src="./assets/binlab-logo.svg" alt="BinLab Engineering"></a>
-      <p>Laboratório local de engenharia computacional.<br>Fundamentos claros. Experimentos reproduzíveis.</p>
-      <a class="footer-github" href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </div>
-    <div class="footer-bottom"><span>© 2026 Manoel E. S. S — mnl-nox</span><span><a href="https://github.com/mnl-nox/BinLab/blob/main/docs/legal/PRIVACY.md">Privacidade</a> · <a href="https://github.com/mnl-nox/BinLab/blob/main/SECURITY.md">Segurança</a></span><span>Licença MIT · Execução local por padrão</span></div>
+    <div class="footer-main"><a class="footer-brand" href="./"><img src="./assets/binlab-mark.svg" alt="" width="30" height="30"><strong>BINLAB</strong></a><p>Digital Logic Simulator · Open source · MIT</p><div class="footer-links"><a href="./docs.html">Documentação</a><a href="./download.html">Download</a><a href="./privacy.html">Privacidade</a><a href="https://github.com/mnl-nox/BinLab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença</a><a href="https://github.com/mnl-nox/BinLab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    <div class="footer-bottom"><span>© 2026 BinLab contributors</span><span>Feito para compreender sistemas digitais.</span></div>
   </footer>
 </body>
 </html>
