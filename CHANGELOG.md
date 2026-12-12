@@ -2,6 +2,14 @@
 
 Este projeto segue [Semantic Versioning](https://semver.org/).
 
+## Não lançado — integração e manutenção (2026-12-12)
+
+- Integrado o PR #26 (`feat: focus BinLab on digital logic simulator`) à branch `main`; o escopo ativo passa a ser exclusivamente o simulador de lógica digital, com a geração anterior preservada em `archive/` e no histórico Git.
+- Integrados os PRs #27 e #28 para atualização das GitHub Actions `actions/download-artifact` e `actions/setup-node`.
+- Integrado o PR #31 para atualização conjunta de `react-dom` e `@types/react-dom`.
+- Atualizado o estado operacional da documentação: CI de `main` mantém sucesso nos jobs C17, fuzz smoke, site e testes Python arquivados, mas falha nas etapas de instalação das dependências Web; o job Tauri é interrompido antes dos testes Rust/build desktop.
+- Oito PRs de dependências permanecem abertos e não foram integrados porque as verificações de CI não estão verdes. A causa raiz das falhas de instalação ainda requer inspeção dos logs/ambiente de execução.
+
 ## Não lançado — transição para Digital Logic Simulator
 
 ### Produto e arquitetura
