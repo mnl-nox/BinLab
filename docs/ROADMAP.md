@@ -24,7 +24,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 3 | Editor de circuitos | Canvas, arraste de nós, snap de 10 px, undo/redo e import/export JSON v1 implementados; seleção múltipla e debugger pendentes |
 | 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
 | 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
-| 6 | Circuitos de referência | Half adder, full adder, MUX 2:1 e decoder 2:4 implementados e testados; demux e ALU introdutória pendentes |
+| 6 | Circuitos de referência | Half adder, full adder, MUX 2:1 e decoder 2:4 implementados e testados; DEMUX 1:2 e ALU de 1 bit em revisão no PR #39 |
 | 7 | Projetos e tutoriais | JSON v1, salvamento local, import/export, parser defensivo e quatro templates de referência testados; migração de schema e tutoriais executáveis completos pendentes |
 | 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
 | 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |
@@ -32,12 +32,19 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 
 ## Estado da transição — atualização 2026-12-12
 
-- [x] PR #26 integrado à `main` (`0b1b03d`), consolidando o foco do produto no simulador de lógica digital.
-- [x] PRs #27, #28 e #31 integrados para manutenção de dependências GitHub Actions e React.
-- [ ] Oito PRs Dependabot restantes aguardam CI verde; não integrar atualizações com verificações de qualidade falhando.
-- [ ] Corrigir e revalidar a instalação de dependências Web no CI (`npm ci`); o job Tauri depende do build Web e não chega às etapas Rust enquanto essa etapa falha.
+- [x] PR #26 integrado à `main`, consolidando o produto no simulador de lógica digital.
+- [x] PR #40 prepara Apache-2.0, exportação editável/visual e simplificação do build Linux; permanece sem merge.
+- [x] PR #41 reorganiza CI/CD, remove o job de lockfile obsoleto, isola os testes do legado e adiciona smoke tests de instalação Ubuntu/Fedora; permanece sem merge e aguarda CI.
+- [ ] PR #39 adiciona templates DEMUX 1:2 e ALU de 1 bit com testes exaustivos; permanece em revisão e deve ser integrado somente após validação.
+- [ ] Confirmar a falha do gate antigo de validação RPM/empacotamento corrigida pelo novo pipeline e aprovar instalação limpa em Ubuntu/Fedora.
+- [ ] Concluir inventário de licenças transitivas e confirmação de proveniência para a migração Apache-2.0.
+- [ ] Concluir exportação SVG/PNG em navegador e WebView Tauri; ainda não há evidência manual reproduzível registrada.
 
-A execução observada em `main` confirma sucesso nos jobs C17, fuzz smoke, validação do site e testes do código legado arquivado (Python 3.8/3.13). Os jobs Web e Tauri falham na instalação/build inicial de dependências; por isso, testes Rust, builds desktop e validação de pacotes não podem ser considerados aprovados nesta execução.
+### Evidência CI conhecida
+
+No CI anterior do PR #40, o build Web, testes Rust/ABI, C17, fuzzing, validação do site e testes Python arquivado passaram. O binário Tauri e os pacotes DEB/RPM/AppImage/Pacman foram gerados. O job falhou depois, durante a validação dos pacotes; não houve aprovação de instalação limpa. O PR #41 substitui essa validação e acrescenta instalação em containers limpos, mas o resultado ainda não foi confirmado.
+
+O workflow do produto deixa de executar testes do Python arquivado em cada PR. A validação do legado foi movida para workflow próprio, acionado por mudanças em `archive/legacy-python/` ou execução manual. Nenhuma release estável ou tag de versão foi criada.
 
 
 - [x] Decisão de concentrar o produto no simulador lógico.
@@ -62,7 +69,7 @@ A execução observada em `main` confirma sucesso nos jobs C17, fuzz smoke, vali
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
 - [ ] Implementar latches, registradores, integração sequencial ao grafo, clock/event scheduler e timing diagrams.
-- [ ] Adicionar demux e ALU introdutória; concluir migração de schema e fuzzing do parser.
+- [ ] Integrar e validar DEMUX 1:2 e ALU de 1 bit do PR #39; concluir migração de schema e fuzzing do parser.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
