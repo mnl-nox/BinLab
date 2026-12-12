@@ -146,7 +146,7 @@ export const circuitTemplates: CircuitTemplate[] = [
       wire(6, 10, 0), wire(3, 10, 1), wire(7, 11, 0), wire(10, 11, 1),
       wire(4, 12, 0), wire(5, 13, 0),
       wire(7, 14, 0), wire(12, 14, 1), wire(14, 15, 0), wire(13, 15, 1),
-      wire(8, 16, 0), wire(12, 16, 1), wire(16, 17, 0), wire(4, 17, 1),
+      wire(8, 16, 0), wire(12, 16, 1), wire(16, 17, 0), wire(5, 17, 1),
       wire(9, 18, 0), wire(4, 18, 1), wire(18, 19, 0), wire(13, 19, 1),
       wire(2, 20, 0), wire(4, 20, 1), wire(20, 21, 0), wire(5, 21, 1),
       wire(15, 22, 0), wire(17, 22, 1), wire(19, 23, 0), wire(21, 23, 1),
