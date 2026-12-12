@@ -78,18 +78,28 @@ npm test
 npm run build
 ```
 
-### Desktop Tauri 2
+### Desktop Linux — caminho simplificado
+
+Em Debian, Ubuntu, Parrot e derivados, instale as dependências de sistema uma vez:
 
 ```bash
-cd apps/web
-npm ci
-npm run tauri:dev
-# Binário desktop sem gerar instalador:
-npm run tauri:build -- --no-bundle
-npm run tauri:bundle:linux
+bash scripts/install-debian-build-deps.sh
 ```
 
-Build completo e dependências por distro: [docs/packaging/linux.md](docs/packaging/linux.md). Script único: `bash scripts/build-linux.sh all`.
+Instale Node.js 22 e Rust stable conforme a documentação oficial e valide o ambiente:
+
+```bash
+bash scripts/build-linux.sh check
+```
+
+Gere somente o instalador desejado ou todos os formatos:
+
+```bash
+bash scripts/build-linux.sh deb
+bash scripts/build-linux.sh all
+```
+
+O comando `all` produz DEB, RPM, AppImage e pacote-fonte Pacman/AUR. O build gera os arquivos em `apps/desktop/src-tauri/target/release/bundle/`. Veja [docs/packaging/linux.md](docs/packaging/linux.md) para dependências, limitações e instalação por distribuição.
 
 O Tauri CLI 2.13.0 está fixado como dependência de desenvolvimento e o lockfile é versionado.
 
