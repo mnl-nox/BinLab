@@ -24,7 +24,7 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 3 | Editor de circuitos | Canvas, arraste de nós, snap de 10 px, undo/redo e import/export JSON v1 implementados; seleção múltipla e debugger pendentes |
 | 4 | Integração motor/UI | Adaptador Tauri/Rust tipado, simulação de grafos C17 e verificação cruzada com prévia TS; estados sequenciais pendentes |
 | 5 | Animações e timing | Pulso visual topológico implementado; timeline, atrasos e diagramas temporais pendentes |
-| 6 | Circuitos de referência | Half adder, full adder, MUX 2:1 e decoder 2:4 implementados e testados; demux e ALU introdutória pendentes |
+| 6 | Circuitos de referência | Half adder, full adder, MUX 2:1, decoder 2:4, demux 1:2 e ALU combinacional de 1 bit implementados e cobertos por testes de tabela verdade |
 | 7 | Projetos e tutoriais | JSON v1, salvamento local, import/export, parser defensivo e quatro templates de referência testados; migração de schema e tutoriais executáveis completos pendentes |
 | 8 | Hardening e auditoria | Fuzzing, sanitizers, limites, acessibilidade, revisão e threat model atualizado |
 | 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |
@@ -62,7 +62,7 @@ A execução observada em `main` confirma sucesso nos jobs C17, fuzz smoke, vali
 - [x] Configurar Tauri CLI 2.13.0, build sem bundle, alvos DEB/RPM/AppImage/Pacman e manifest/script Flatpak.
 - [ ] Validar geração e instalação limpa dos pacotes em distribuições-alvo; builds e artefatos de CI ainda precisam passar.
 - [ ] Implementar latches, registradores, integração sequencial ao grafo, clock/event scheduler e timing diagrams.
-- [ ] Adicionar demux e ALU introdutória; concluir migração de schema e fuzzing do parser.
+- [x] Adicionar demux 1:2 e ALU combinacional de 1 bit com seleção AND/OR/SUM/B e saída CARRY; testes exaustivos de entradas e seletores adicionados.\n- [ ] Concluir migração de schema e fuzzing do parser.
 - [ ] Publicar release estável após aprovação de todos os critérios.
 
 ## Critérios de release
