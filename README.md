@@ -28,7 +28,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
-- Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos.
+- Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos editáveis `.binlab.json`, com diagramas de análise em SVG e PNG.
 
 O escopo detalhado e os critérios de aceite estão em [docs/PRODUCT-SCOPE.md](docs/PRODUCT-SCOPE.md).
 
@@ -157,7 +157,7 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
 - [Auditorias](docs/audit/)
-- [Relatório de entrega — 12/12/2026](docs/reports/2026-12-12-delivery-status.md)
+- [Relatório de entrega — 12/12/2026](docs/reports/2026-12-12-delivery-status.md)\n- [Relatório de licenciamento, exportação e build desktop](docs/reports/2026-12-12-license-export-desktop-report.md)
 - [Relatório anterior — 10/12/2026](docs/reports/2026-12-10-delivery-status.md)
 - [Como contribuir](CONTRIBUTING.md)
 - [Histórico de alterações](CHANGELOG.md)
