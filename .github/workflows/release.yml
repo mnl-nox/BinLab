@@ -60,7 +60,7 @@ jobs:
           sudo apt-get install --no-install-recommends -y \
             libwebkit2gtk-4.1-dev build-essential curl wget file \
             libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2
+            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2 cpio squashfs-tools
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -108,7 +108,17 @@ jobs:
           pacman="$(find "$bundle/pacman" -maxdepth 1 -name "*.tar.gz" -print -quit)"
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
-          rpm -qp --requires "$rpm"
+          rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\\n' "$rpm")"
+          test -n "$rpm_identity"
+          rpm -qp --info "$rpm"
+          rpm -qp --requires "$rpm" > "$RUNNER_TEMP/rpm-requires.txt"
+          test -s "$RUNNER_TEMP/rpm-requires.txt"
+          file "$appimage"
+          test -s "$appimage"
+          chmod +x "$appimage"
+          "$appimage" --appimage-extract >/dev/null
+          test -x squashfs-root/usr/bin/binlab-desktop -o -x squashfs-root/AppRun
+          rm -rf squashfs-root
           tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-files.txt"
           test -s "$RUNNER_TEMP/pacman-files.txt"
           grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle/pacman/PKGBUILD"
