@@ -78,30 +78,11 @@ npm test
 npm run build
 ```
 
-### Desktop Linux — caminho simplificado
+### Build desktop Linux
 
-Em Debian, Ubuntu, Parrot e derivados, instale as dependências de sistema uma vez:
+Para compilar localmente, instale as dependências nativas com `bash scripts/install-debian-build-deps.sh` em Debian/Ubuntu/Parrot, instale Node.js 22 e Rust stable e execute `bash scripts/build-linux.sh check`. Depois use `bash scripts/build-linux.sh deb` ou `bash scripts/build-linux.sh all`.
 
-```bash
-bash scripts/install-debian-build-deps.sh
-```
-
-Instale Node.js 22 e Rust stable conforme a documentação oficial e valide o ambiente:
-
-```bash
-bash scripts/build-linux.sh check
-```
-
-Gere somente o instalador desejado ou todos os formatos:
-
-```bash
-bash scripts/build-linux.sh deb
-bash scripts/build-linux.sh all
-```
-
-O comando `all` produz DEB, RPM, AppImage e pacote-fonte Pacman/AUR. O build gera os arquivos em `apps/desktop/src-tauri/target/release/bundle/`. Veja [docs/packaging/linux.md](docs/packaging/linux.md) para dependências, limitações e instalação por distribuição.
-
-O Tauri CLI 2.13.0 está fixado como dependência de desenvolvimento e o lockfile é versionado.
+O resultado fica em `apps/desktop/src-tauri/target/release/bundle/`. Instruções de instalação por distribuição, formatos, dependências e limitações estão em [docs/packaging/linux.md](docs/packaging/linux.md).
 
 ### Motor C17 — protótipo combinacional implementado
 
@@ -113,9 +94,38 @@ ctest --test-dir build/engine --output-on-failure
 
 O motor C17 implementa o grafo combinacional, uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH) e templates testados de half adder, full adder, MUX 2:1 e decoder 2:4 na interface. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
-## Desktop Linux
+## Instalação e downloads Linux
 
-O host Tauri 2/Rust já executa o motor C17 via ABI C. O CI gera DEB, RPM, AppImage e pacote-fonte Pacman/AUR em Ubuntu 22.04 x86_64. Flatpak possui manifesto GNOME 51 e script de build separados. **Geração de pacote não equivale a suporte oficial**: ainda faltam instalações limpas, launch smoke tests e verificação de atualização/desinstalação nas distribuições-alvo. Consulte [guia de empacotamento](docs/packaging/linux.md).
+<text>**A versão pública ainda não foi publicada.** O link abaixo abre a página oficial de releases; os links de download direto passam a funcionar quando os assets da primeira release forem publicados.</text>
+
+- [Downloads oficiais — GitHub Releases](https://github.com/mnl-nox/BinLab/releases)
+- [AppImage x86_64](https://github.com/mnl-nox/BinLab/releases/latest/download/BinLab-linux-x86_64.AppImage)
+- [Pacote Debian/Ubuntu/Parrot (.deb)](https://github.com/mnl-nox/BinLab/releases/latest/download/BinLab-linux-amd64.deb)
+- [Pacote Fedora/RHEL (.rpm)](https://github.com/mnl-nox/BinLab/releases/latest/download/BinLab-linux-x86_64.rpm)
+
+| Distribuição / família | Formato | Instalação local |
+|---|---|---|
+| Debian, Ubuntu, Linux Mint, Pop!_OS, Parrot | DEB | `sudo apt install ./BinLab-linux-amd64.deb` |
+| Fedora | RPM | `sudo dnf install ./BinLab-linux-x86_64.rpm` |
+| RHEL, Rocky, AlmaLinux, openSUSE | RPM | Formato gerado; compatibilidade ainda não certificada |
+| Arch Linux / derivados | PKGBUILD AUR | Extrair o pacote-fonte e executar `makepkg -si` |
+| Outras distros x86_64 | AppImage | `chmod +x BinLab-linux-x86_64.AppImage && ./BinLab-linux-x86_64.AppImage` |
+
+**Instalação por URL (Debian/Ubuntu/Parrot):**
+
+```bash
+wget -O BinLab-linux-amd64.deb \
+  https://github.com/mnl-nox/BinLab/releases/latest/download/BinLab-linux-amd64.deb
+sudo apt-get install ./BinLab-linux-amd64.deb
+```
+
+O pacote DEB pode ser instalado por arquivo local com `apt` ou `apt-get`; ainda não existe repositório APT próprio, portanto `sudo apt install binlab` sem baixar o arquivo não é suportado.
+
+**Flatpak:** o manifesto e o script de build local estão no repositório. Não há publicação no Flathub ainda. Consulte o guia Linux para compilar e instalar o bundle local.
+
+**Snap:** não há pacote Snap nem publicação na Snap Store. Não execute comandos `snap install` para BinLab até existir um pacote oficial.
+
+**Limites atuais de compatibilidade:** os artefatos são construídos para Linux x86_64. AppImage não elimina a dependência de WebKitGTK 4.1 do host. A geração de um DEB/RPM não certifica automaticamente cada derivada. Até concluir os testes de instalação e inicialização em VMs limpas, os formatos são alvos de distribuição em validação, não uma matriz de suporte estável.
 
 ## Segurança e qualidade
 
