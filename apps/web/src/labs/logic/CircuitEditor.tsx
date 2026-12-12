@@ -475,7 +475,9 @@ export default function CircuitEditor() {
           <button className="secondary-action" onClick={undo} disabled={history.length === 0} title="Ctrl+Z"><Undo2 size={14}/> Desfazer</button>
           <button className="secondary-action" onClick={redo} disabled={future.length === 0} title="Ctrl+Y"><Redo2 size={14}/> Refazer</button>
           <button className="secondary-action" onClick={saveProjectLocally}><Save size={14}/> Salvar</button>
-          <button className="secondary-action" onClick={exportProject}><Download size={14}/> Projeto</button>\n          <button className="secondary-action" onClick={exportProjectSvg}><FileCode size={14}/> SVG</button>\n          <button className="secondary-action" onClick={() => void exportProjectPng()}><FileImage size={14}/> PNG</button>
+          <button className="secondary-action" onClick={exportProject}><Download size={14}/> Projeto</button>
+          <button className="secondary-action" onClick={exportProjectSvg}><FileCode size={14}/> SVG</button>
+          <button className="secondary-action" onClick={() => void exportProjectPng()}><FileImage size={14}/> PNG</button>
           <button className="secondary-action" onClick={() => fileInput.current?.click()}><Upload size={14}/> Importar</button>
           <button className="primary-action" onClick={runSimulation}><Play size={15}/> Simular</button>
           <button className="secondary-action" onClick={resetCircuit}><RotateCcw size={14}/> Restaurar</button>
