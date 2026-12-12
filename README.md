@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado:** desenvolvimento ativo. O motor combinacional C17, a bancada de portas, o editor visual e a integração desktop Tauri/Rust já estão implementados. O site institucional agora possui páginas de produto, documentação, downloads e privacidade, além de uma demonstração didática interativa. O primeiro release público ainda não está liberado: integração sequencial ao grafo, latches, registradores, clock completo, temporização real, circuitos de referência, migração de projetos, validação de instalação e gates de supply chain continuam pendentes. O editor já oferece reposicionamento por arraste com snap, undo/redo, salvamento local e import/export JSON v1. Builds de CI não são releases suportadas.
+> **Estado (12/12/2026):** desenvolvimento ativo; primeiro release público permanece **NO-GO**. O PR #26 foi integrado à `main` e consolidou o foco no simulador de lógica digital, preservando a geração anterior em `archive/` e no histórico Git. O motor combinacional C17, a API isolada de D flip-flop, os templates de half adder/full adder/MUX/decoder, o editor visual, JSON v1 e o site institucional estão implementados. Ainda faltam integração sequencial ao grafo, latches, registradores, clock/event scheduling, temporização real, demux/ALU, migrações de projetos e validação completa de distribuição/supply chain. O estado verificado do CI em `main` apresenta falha nas etapas de instalação de dependências Web (`npm ci`), bloqueando também o build Tauri; C17, fuzz smoke, validação do site e testes Python arquivado passaram nessa execução. Não declarar builds de CI como releases suportadas.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -146,7 +146,8 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Testes e validação](docs/testing/README.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
 - [Auditorias](docs/audit/)
-- [Relatório de entrega — 10/12/2026](docs/reports/2026-12-10-delivery-status.md)
+- [Relatório de entrega — 12/12/2026](docs/reports/2026-12-12-delivery-status.md)
+- [Relatório anterior — 10/12/2026](docs/reports/2026-12-10-delivery-status.md)
 - [Como contribuir](CONTRIBUTING.md)
 - [Histórico de alterações](CHANGELOG.md)
 
