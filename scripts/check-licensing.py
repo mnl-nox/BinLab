@@ -36,6 +36,12 @@ require(tauri.get("bundle", {}).get("license") == EXPECTED,
 brand = ROOT / "branding/LICENSE"
 require(brand.is_file() and "Creative Commons Attribution 4.0" in brand.read_text(encoding="utf-8"),
         "Branding must retain its separate CC BY 4.0 license.")
+legacy_license = ROOT / "archive/legacy-python/LICENSE"
+require(legacy_license.is_file() and "MIT License" in legacy_license.read_text(encoding="utf-8"),
+        "Archived Python package must retain its separate MIT license.")
+legacy_manifest = (ROOT / "archive/legacy-python/pyproject.toml").read_text(encoding="utf-8")
+require('license = { text = "MIT" }' in legacy_manifest,
+        "Archived Python package metadata must remain MIT.")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 require("License: Apache-2.0" in readme, "README badge must identify Apache-2.0.")
 notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
@@ -45,5 +51,5 @@ if errors:
     for error in errors:
         print(f"- {error}", file=sys.stderr)
     sys.exit(1)
-print("Licensing metadata is consistent: Apache-2.0 (software), CC BY 4.0 (branding).")
+print("Licensing metadata is consistent: Apache-2.0 (software), CC BY 4.0 (branding), MIT (archived Python).")
 print("This check does not audit dependency licenses or contributor ownership.")
