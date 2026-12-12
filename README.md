@@ -167,6 +167,7 @@ O site inclui uma demonstração de portas executada no navegador; ela é didát
 - [Template de notas de release](docs/RELEASE-TEMPLATE.md)
 - [Tutoriais e referências](docs/tutorials/README.md)
 - [Testes e validação](docs/testing/README.md)
+- [Checklist de exportação Web/Tauri](docs/testing/export-smoke.md)
 - [Auditoria do motor C17 — 10/12/2026](docs/audit/2026-12-10-simulator-core-review.md)
 - [Auditorias](docs/audit/)
 - [Relatório de entrega — 12/12/2026](docs/reports/2026-12-12-delivery-status.md)
