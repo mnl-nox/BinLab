@@ -81,7 +81,14 @@ A aplicação Web recebeu exportação de projetos editáveis em `.binlab.json` 
 
 ## Validação e bloqueadores
 
-### Evidência CI observada nesta branch\n\n- Workflow License compliance #26: **sucesso**; verificador de metadados concluído.\n- CI #734: Web quality/tests **sucesso** (npm ci, testes Vitest e build Vite); C17 **sucesso** (build e testes com sanitizers); libFuzzer smoke **sucesso**; site validation **sucesso**; testes do pacote Python arquivado em Python 3.8 e 3.13 **sucesso**.\n- Job Tauri desktop host: dependências, build Web e formatação Rust concluídos; testes Rust/ABI ainda estavam em execução na última consulta. Build Tauri e geração/validação dos pacotes ainda não tinham começado.\n- Deploy institucional #249: **sucesso**.\n\nA execução CI #734 ainda não estava concluída no momento desta atualização. Portanto, não declarar build desktop ou instaladores como aprovados.
+### Evidência CI observada nesta branch
+
+- Workflow License compliance #26: **sucesso**; verificador de metadados concluído.
+- CI #734: Web quality/tests **sucesso** (npm ci, testes Vitest e build Vite); C17 **sucesso** (build e testes com sanitizers); libFuzzer smoke **sucesso**; site validation **sucesso**; testes do pacote Python arquivado em Python 3.8 e 3.13 **sucesso**.
+- Job Tauri desktop host: dependências, build Web e formatação Rust concluídos; testes Rust/ABI ainda estavam em execução na última consulta. Build Tauri e geração/validação dos pacotes ainda não tinham começado.
+- Deploy institucional #249: **sucesso**.
+
+A execução CI #734 ainda não estava concluída no momento desta atualização. Portanto, não declarar build desktop ou instaladores como aprovados.
 
 **Bloqueador jurídico importante:** a migração para Apache-2.0 pressupõe que o titular do projeto detenha direitos suficientes para relicenciar todas as contribuições cobertas. A documentação do repositório indica colaboradores, mas esta alteração não prova titularidade nem obtém consentimento de contribuidores anteriores. Antes de mesclar, revisar autores/histórico de contribuições e confirmar os direitos de relicenciamento. Se alguma contribuição não puder ser relicenciada, preservar sua licença original e os avisos aplicáveis ou obter autorização.
 
