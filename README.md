@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mnl-nox/BinLab/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/Code-MIT-black.svg"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/Code-Apache--2.0-blue.svg"></a>
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
@@ -158,4 +158,4 @@ A primeira versão do BinLab continha ferramentas de conversão numérica, CLI/G
 
 ## Licença e autoria
 
-Código sob licença MIT — consulte [LICENSE](LICENSE). Ativos de marca têm licença própria descrita em [branding/README.md](branding/README.md).
+Código sob licença Apache-2.0 — consulte [LICENSE](LICENSE) e [docs/legal/LICENSING.md](docs/legal/LICENSING.md). Ativos de marca têm licença própria descrita em [branding/README.md](branding/README.md).
