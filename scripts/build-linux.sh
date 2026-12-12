@@ -8,14 +8,14 @@ case "$TARGET" in
   all) BUNDLES="deb,rpm,appimage,pacman" ;;
   check) BUNDLES="" ;;
   help|-h|--help)
-    printf "Usage: bash scripts/build-linux.sh [check|check|all|deb|rpm|appimage|pacman]\n"
+    printf "Usage: bash scripts/build-linux.sh [check|all|deb|rpm|appimage|pacman]\n"
     printf "  check  Validate Node.js, npm, Rust and CMake availability\n"
     printf "  all    Build DEB, RPM, AppImage and Pacman source bundle\n"
     exit 0
     ;;
   deb|rpm|appimage|pacman) BUNDLES="$TARGET" ;;
   *)
-    printf 'Usage: bash scripts/build-linux.sh [all|deb|rpm|appimage|pacman]\n' >&2
+    printf 'Usage: bash scripts/build-linux.sh [check|all|deb|rpm|appimage|pacman]\n' >&2
     exit 2
     ;;
 esac
