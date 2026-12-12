@@ -2,7 +2,7 @@
 name = "binlab-desktop"
 version = "0.1.0-alpha.1"
 description = "BinLab Digital Logic Simulator desktop host"
-license = "MIT"
+license = "Apache-2.0"
 authors = ["BinLab contributors"]
 edition = "2021"
 rust-version = "1.77"
