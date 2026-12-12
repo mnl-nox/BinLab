@@ -104,6 +104,55 @@ export const circuitTemplates: CircuitTemplate[] = [
       wire(7, 11, 0), wire(8, 12, 0),
     ],
   },
+
+  {
+    id: "demux-1to2",
+    name: "Demux 1:2",
+    description: "Direciona D para Y0 ou Y1 conforme SEL.",
+    components: [
+      component(1, "INPUT", 35, 80, 0), component(2, "INPUT", 35, 250, 0),
+      component(3, "NOT", 280, 250), component(4, "AND", 535, 80),
+      component(5, "AND", 535, 250), component(6, "OUTPUT", 790, 80),
+      component(7, "OUTPUT", 790, 250),
+    ],
+    wires: [
+      wire(2, 3, 0), wire(1, 4, 0), wire(3, 4, 1),
+      wire(1, 5, 0), wire(2, 5, 1), wire(4, 6, 0), wire(5, 7, 0),
+    ],
+  },
+  {
+    id: "alu-1bit",
+    name: "ALU 1-bit",
+    description: "Slice didático: seleciona AND (00), OR (01), SUM (10) ou B (11); CARRY é observado em paralelo.",
+    components: [
+      component(1, "INPUT", 30, 20, 0), component(2, "INPUT", 30, 170, 0),
+      component(3, "INPUT", 30, 320, 0), component(4, "INPUT", 30, 470, 0),
+      component(5, "INPUT", 30, 620, 0),
+      component(6, "XOR", 260, 20), component(7, "AND", 260, 170),
+      component(8, "OR", 260, 320), component(9, "XOR", 500, 20),
+      component(10, "AND", 500, 170), component(11, "OR", 740, 170),
+      component(12, "NOT", 260, 470), component(13, "NOT", 260, 620),
+      component(14, "AND", 500, 320), component(15, "AND", 740, 320),
+      component(16, "AND", 500, 470), component(17, "AND", 740, 470),
+      component(18, "AND", 500, 620), component(19, "AND", 740, 620),
+      component(20, "AND", 980, 320), component(21, "AND", 980, 470),
+      component(22, "OR", 1190, 320), component(23, "OR", 1190, 470),
+      component(24, "OR", 1400, 395), component(25, "OUTPUT", 1640, 395),
+      component(26, "OUTPUT", 1400, 170),
+    ],
+    wires: [
+      wire(1, 6, 0), wire(2, 6, 1), wire(1, 7, 0), wire(2, 7, 1),
+      wire(1, 8, 0), wire(2, 8, 1), wire(6, 9, 0), wire(3, 9, 1),
+      wire(6, 10, 0), wire(3, 10, 1), wire(7, 11, 0), wire(10, 11, 1),
+      wire(4, 12, 0), wire(5, 13, 0),
+      wire(7, 14, 0), wire(12, 14, 1), wire(14, 15, 0), wire(13, 15, 1),
+      wire(8, 16, 0), wire(12, 16, 1), wire(16, 17, 0), wire(5, 17, 1),
+      wire(9, 18, 0), wire(4, 18, 1), wire(18, 19, 0), wire(13, 19, 1),
+      wire(2, 20, 0), wire(4, 20, 1), wire(20, 21, 0), wire(5, 21, 1),
+      wire(15, 22, 0), wire(17, 22, 1), wire(19, 23, 0), wire(21, 23, 1),
+      wire(22, 24, 0), wire(23, 24, 1), wire(24, 25, 0), wire(11, 26, 0),
+    ],
+  },
 ];
 
 export function loadCircuitTemplate(id: string): CircuitTemplate | null {
