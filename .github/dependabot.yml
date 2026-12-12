@@ -9,15 +9,7 @@ updates:
     labels:
       - dependencies
     groups:
-      cargo-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    groups:
-      npm-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    groups:
-      github-actions-minor-patch:
+      actions-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
   - package-ecosystem: npm
@@ -28,6 +20,10 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - dependencies
+    groups:
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: cargo
     directory: /apps/desktop/src-tauri
     schedule:
@@ -36,3 +32,7 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - dependencies
+    groups:
+      cargo-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
