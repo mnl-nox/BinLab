@@ -96,7 +96,7 @@ O motor C17 implementa o grafo combinacional, uma API isolada de transição par
 
 ## Instalação e downloads Linux
 
-<text>**A versão pública ainda não foi publicada.** O link abaixo abre a página oficial de releases; os links de download direto passam a funcionar quando os assets da primeira release forem publicados.</text>
+**A versão pública ainda não foi publicada.** O link abaixo abre a página oficial de releases; os links de download direto passam a funcionar quando os assets da primeira release forem publicados.
 
 - [Downloads oficiais — GitHub Releases](https://github.com/mnl-nox/BinLab/releases)
 - [AppImage x86_64](https://github.com/mnl-nox/BinLab/releases/latest/download/BinLab-linux-x86_64.AppImage)
