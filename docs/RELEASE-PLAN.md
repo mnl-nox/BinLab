@@ -18,6 +18,10 @@ O simulador começa uma linha de versões própria. A versão legada 0.3.2 não 
 
 Esses marcos não são tags nem releases publicadas. Escopo pode mudar por ADR e evidência de testes.
 
+## Tags e canais de atualização
+
+A convenção completa está em [VERSIONING-AND-TAGS.md](VERSIONING-AND-TAGS.md). Cada release cria uma tag de versão imutável `sim-vVERSION`. Ao concluir a publicação, o workflow move somente um alias de canal: `sim-alpha`, `sim-beta`, `sim-rc` ou `sim-latest` (este último apenas para versões estáveis). Os aliases são ponteiros móveis; nunca devem ser usados como evidência histórica de uma versão específica. Tags antigas da geração anterior permanecem preservadas e não são reapontadas.
+
 ## Pipeline de publicação
 
 O workflow `.github/workflows/release.yml` foi preparado, mas permanece bloqueado por padrão. Ele só executa se o operador disparar manualmente em `main`, marcar `publish=true` e a variável de repositório `BINLAB_RELEASE_APPROVED` estiver definida como `true`. A etapa de assinatura exige os secrets `BINLAB_GPG_PRIVATE_KEY` (chave privada ASCII-armored) e `BINLAB_GPG_PASSPHRASE`. O workflow valida versão consistente, CI funcional, engine, fuzz smoke, bundles e metadados, gera SBOM/checksums, assina os artefatos e publica tags `sim-vVERSION`. Também exige notas revisadas em `docs/releases/sim-vVERSION.md`. Não configure a variável de aprovação até que o checklist esteja concluído.
