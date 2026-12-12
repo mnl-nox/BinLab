@@ -20,7 +20,7 @@ fi
   build-essential pkg-config curl wget file cmake clang \
   libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
   libayatana-appindicator3-dev librsvg2-dev \
-  rpm fakeroot patchelf libfuse2
+  rpm fakeroot patchelf libfuse2 cpio squashfs-tools
 
 cat <<'EOF'
 
