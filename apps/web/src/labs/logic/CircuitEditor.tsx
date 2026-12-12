@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type PointerEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { Activity, Cable, Download, FileImage, FileCode, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
+import { Cable, Download, FileImage, FileCode, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
 import {
   evaluateCircuit,
   gateInputCount,
@@ -300,7 +300,7 @@ export default function CircuitEditor() {
       image.decoding = "async";
       image.src = objectUrl;
       await image.decode();
-      const scale = 2;
+      const scale = Math.min(2, 4096 / stageWidth, 4096 / stageHeight);
       const canvas = document.createElement("canvas");
       canvas.width = stageWidth * scale;
       canvas.height = stageHeight * scale;
@@ -312,7 +312,7 @@ export default function CircuitEditor() {
         canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Falha ao codificar a imagem PNG.")), "image/png");
       });
       downloadBlob(png, "binlab-circuit.png");
-      setStatus("Diagrama exportado como PNG · resolução 2×");
+      setStatus("Diagrama exportado como PNG · resolução otimizada");
       setError(null);
     } catch (exportError) {
       setError(exportError instanceof Error ? exportError.message : String(exportError));
@@ -468,7 +468,7 @@ export default function CircuitEditor() {
 
   return (
     <div className="circuit-editor">
-      <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={importProject} />
+      <input ref={fileInput} type="file" accept=".binlab.json,.json,application/json" hidden onChange={importProject} />
       <div className="circuit-toolbar">
         <div>
           <span className="eyebrow">BINLAB / CIRCUIT DESIGN</span>
