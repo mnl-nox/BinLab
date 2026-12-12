@@ -3,12 +3,16 @@ name: License compliance
 on:
   pull_request:
   push:
-    branches: [main, "chore/**", "feat/**", "feature/**"]
+    branches: [main]
     tags: ["sim-v*"]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: binlab-license-check-\u0024{{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   metadata:
