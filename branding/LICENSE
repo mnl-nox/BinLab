@@ -9,4 +9,4 @@ License text: https://creativecommons.org/licenses/by/4.0/
 Suggested attribution:
 “BinLab Engineering logo — Manoel E. S. S. (mnl-nox), CC BY 4.0.”
 
-The repository's software source code remains under the MIT License. This notice applies only to visual assets in this directory. No trademark rights are granted by CC BY 4.0.
+The active BinLab Digital Logic Simulator software source code is distributed under Apache License 2.0. The archived Python generation retains its separately documented MIT license. This notice applies only to visual assets in this directory. No trademark rights are granted by CC BY 4.0.
