@@ -15,7 +15,7 @@
   <a href="https://github.com/mnl-nox/BinLab/issues"><img alt="Issues" src="https://img.shields.io/github/issues/mnl-nox/BinLab"></a>
 </p>
 
-> **Estado (12/12/2026):** desenvolvimento ativo; primeiro release público permanece **NO-GO**. O PR #26 foi integrado à `main` e consolidou o foco no simulador de lógica digital, preservando a geração anterior em `archive/` e no histórico Git. O motor combinacional C17, a API isolada de D flip-flop, os templates de half adder/full adder/MUX/decoder, o editor visual, JSON v1 e o site institucional estão implementados. Ainda faltam integração sequencial ao grafo, latches, registradores, clock/event scheduling, temporização real, demux/ALU, migrações de projetos e validação completa de distribuição/supply chain. O estado verificado do CI em `main` apresenta falha nas etapas de instalação de dependências Web (`npm ci`), bloqueando também o build Tauri; C17, fuzz smoke, validação do site e testes Python arquivado passaram nessa execução. Não declarar builds de CI como releases suportadas.
+> **Estado (12/12/2026):** desenvolvimento ativo; primeiro release público permanece **NO-GO**. O PR #26 foi integrado à `main` e consolidou o foco no simulador de lógica digital, preservando a geração anterior em `archive/` e no histórico Git. O motor combinacional C17, a API isolada de D flip-flop, os templates de half adder/full adder/MUX/decoder, o editor visual, JSON v1 e o site institucional estão implementados. Na branch de trabalho do primeiro pacote foram acrescentados demux 1:2 e uma ALU didática de 1 bit, ainda aguardando CI verde e integração. Ainda faltam integração sequencial ao grafo, latches, registradores, clock/event scheduling, temporização real, migrações de projetos e validação completa de distribuição/supply chain. A correção de dependências React já fez os jobs Web passarem em `main`; a validação do Tauri/empacotamento ainda está em execução. Não declarar builds de CI como releases suportadas.
 
 BinLab está sendo concentrado em um único produto: um simulador visual de lógica digital. O objetivo é permitir que estudantes, pesquisadores e engenheiros construam circuitos, apliquem sinais, observem a propagação lógica e investiguem o comportamento temporal de sistemas combinacionais e sequenciais.
 
@@ -25,7 +25,7 @@ BinLab está sendo concentrado em um único produto: um simulador visual de lóg
 - Editor visual de circuitos com componentes, pinos, fios e conexões verificáveis.
 - Simulação determinística de circuitos combinacionais.
 - Laboratório isolado de D flip-flop já disponível; latches, registradores e integração sequencial ao grafo fazem parte do escopo pendente.
-- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux e ALU introdutória permanecem planejados.
+- Circuitos de referência executáveis: half adder, full adder, MUX 2:1 e decoder 2:4; demux 1:2 e ALU de 1 bit estão em revisão na branch do primeiro pacote.
 - Clock, estados temporais e diagramas de timing.
 - Animações de propagação de sinais e inspeção de estados.
 - Tutoriais integrados, exemplos reproduzíveis e exportação/importação de projetos.
@@ -101,7 +101,7 @@ cmake --build build/engine --parallel
 ctest --test-dir build/engine --output-on-failure
 ```
 
-O motor C17 implementa o grafo combinacional, uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH) e templates testados de half adder, full adder, MUX 2:1 e decoder 2:4 na interface. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
+O motor C17 implementa o grafo combinacional e uma API isolada de transição para D flip-flop (borda positiva, reset assíncrono ativo em HIGH). A interface contém templates testados de half adder, full adder, MUX 2:1 e decoder 2:4; demux 1:2 e ALU de 1 bit estão em revisão. Latches, registradores, integração sequencial ao grafo, clock contínuo, atrasos e event scheduling ainda não fazem parte do código entregue. Consulte [a API do motor](docs/architecture/engine-api.md), [a ADR C17](docs/architecture/adr/0001-c17-simulation-core.md) e [o relatório de auditoria](docs/audit/2026-12-10-simulator-core-review.md).
 
 ## Desktop Linux
 
