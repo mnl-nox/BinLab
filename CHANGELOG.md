@@ -4,14 +4,14 @@
 
 - Migrada a licença do código do BinLab de MIT para Apache License 2.0.
 - Atualizados os metadados de licença em npm, Cargo e Tauri.
-- Mantida a licença CC BY 4.0 dos ativos de marca, em escopo separado.
+- Mantida a licença CC BY 4.0 dos ativos de marca e a MIT do pacote Python arquivado, em escopos separados.
 - Adicionados inventário de licenciamento e verificação automatizada no CI.
-- A migração não altera tags/releases históricas nem autoriza publicação de release.
+- Adicionado workflow de validação de metadados de licença e execução do CI para tags `sim-v*`.\n- A migração não altera tags/releases históricas nem autoriza publicação de release.
 
 
 Este projeto segue [Semantic Versioning](https://semver.org/).
 
-## Não lançado — tags e canais de atualização (2026-12-12)
+## Não lançado — projetos e distribuição desktop (2026-12-12)\n\n- Exportação de projeto editável com extensão nativa `.binlab.json`, mantendo compatibilidade de importação `.json`.\n- Adicionada exportação de diagramas em SVG vetorial e PNG raster, com limite de resolução para evitar alocações excessivas.\n- Adicionado helper de dependências Debian/Ubuntu/Parrot e validação de toolchain para simplificar o build desktop.\n- Atualizado o helper de build Linux para oferecer `check`, `deb`, `rpm`, `appimage`, `pacman` e `all`.\n\n## Não lançado — tags e canais de atualização (2026-12-12)
 
 - Padronizada a tag imutável de versão do simulador como `sim-vX.Y.Z`.
 - Adicionados aliases móveis de canal `sim-alpha`, `sim-beta`, `sim-rc` e `sim-latest`, atualizados somente após uma publicação autorizada e bem-sucedida.
