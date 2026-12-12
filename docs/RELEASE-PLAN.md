@@ -44,9 +44,11 @@ O workflow `.github/workflows/release.yml` foi preparado, mas permanece bloquead
 - Checksums SHA-256, SBOM e metadados de proveniência.
 - Notas de release e instruções de atualização/desinstalação.
 
-## Estado atual — 2026-12-10
+## Estado atual — 2026-12-12
 
 - A linha de versões do simulador está separada da versão legada 0.3.2.
+- O PR #26 foi integrado à `main`; PRs #27, #28 e #31 também foram integrados para manutenção de dependências.
+- A execução mais recente do CI em `main` passou nos jobs C17, fuzz smoke, validação do site e testes Python arquivados, mas falhou na instalação de dependências Web (`npm ci`). O job Tauri falhou na etapa de build Web e não executou testes Rust nem geração de pacotes. Oito PRs Dependabot permanecem abertos com falhas/cancelamentos de CI; não mesclar até a causa ser corrigida e as verificações relevantes passarem.
 - O host desktop Tauri/Rust executa o motor C17 pela ABI e os testes de XOR/múltiplos drivers passam.
 - CI gerou DEB, RPM, AppImage e pacote-fonte Pacman em Ubuntu 22.04 x86_64. A primeira validação falhou por uma checagem incorreta do conteúdo Pacman. A checagem atual valida a integridade/listagem do tarball de payload e os campos essenciais de PKGBUILD/.SRCINFO como arquivos adjacentes; `.PKGINFO` só é produzido após makepkg. A execução CI mais recente ainda precisa confirmar o ajuste.
 - Flatpak tem manifesto GNOME 51 e script de build, mas ainda não foi instalado/testado em ambiente limpo.
