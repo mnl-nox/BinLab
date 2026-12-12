@@ -2,6 +2,12 @@
 
 Este projeto segue [Semantic Versioning](https://semver.org/).
 
+## Não lançado — tags e canais de atualização (2026-12-12)
+
+- Padronizada a tag imutável de versão do simulador como `sim-vX.Y.Z`.
+- Adicionados aliases móveis de canal `sim-alpha`, `sim-beta`, `sim-rc` e `sim-latest`, atualizados somente após uma publicação autorizada e bem-sucedida.
+- Mantidas tags da geração legada sem reescrita ou reapontamento.
+
 ## Não lançado — integração e manutenção (2026-12-12)
 
 - Integrado o PR #26 (`feat: focus BinLab on digital logic simulator`) à branch `main`; o escopo ativo passa a ser exclusivamente o simulador de lógica digital, com a geração anterior preservada em `archive/` e no histórico Git.
