@@ -30,7 +30,15 @@ Entregar um aplicativo desktop open source para construção, simulação e estu
 | 9 | Desktop Linux | Pacotes e instalação testados em distribuições-alvo |
 | 10 | Release estável | CI verde, notas, checksums, SBOM/proveniência e documentação final |
 
-## Estado da transição
+## Estado da transição — atualização 2026-12-12
+
+- [x] PR #26 integrado à `main` (`0b1b03d`), consolidando o foco do produto no simulador de lógica digital.
+- [x] PRs #27, #28 e #31 integrados para manutenção de dependências GitHub Actions e React.
+- [ ] Oito PRs Dependabot restantes aguardam CI verde; não integrar atualizações com verificações de qualidade falhando.
+- [ ] Corrigir e revalidar a instalação de dependências Web no CI (`npm ci`); o job Tauri depende do build Web e não chega às etapas Rust enquanto essa etapa falha.
+
+A execução observada em `main` confirma sucesso nos jobs C17, fuzz smoke, validação do site e testes do código legado arquivado (Python 3.8/3.13). Os jobs Web e Tauri falham na instalação/build inicial de dependências; por isso, testes Rust, builds desktop e validação de pacotes não podem ser considerados aprovados nesta execução.
+
 
 - [x] Decisão de concentrar o produto no simulador lógico.
 - [x] Decisão de preservar o código legado e seu histórico.
