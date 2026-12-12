@@ -147,12 +147,8 @@ jobs:
 
           rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\n' "$rpm_file")"
           test -n "$rpm_identity"
-          rpm -qp --info "$rpm_file"
-          rpm -qp --requires "$rpm_file" > "$RUNNER_TEMP/rpm-requires.txt" || {
-            echo "RPM dependency metadata could not be read." >&2
-            exit 1
-          }
-          test -s "$RUNNER_TEMP/rpm-requires.txt"
+          rpm -qpl "$rpm_file" > "$RUNNER_TEMP/rpm-files.txt"
+          grep -Fxq "/usr/bin/binlab-desktop" "$RUNNER_TEMP/rpm-files.txt"
 
           file "$appimage"
           test -s "$appimage"
