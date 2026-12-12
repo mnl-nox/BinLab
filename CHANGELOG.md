@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## Não lançado — licenciamento e supply chain (2026-12-12)
+
+- Migrada a licença do código do BinLab de MIT para Apache License 2.0.
+- Atualizados os metadados de licença em npm, Cargo e Tauri.
+- Mantida a licença CC BY 4.0 dos ativos de marca, em escopo separado.
+- Adicionados inventário de licenciamento e verificação automatizada no CI.
+- A migração não altera tags/releases históricas nem autoriza publicação de release.
+
+
 Este projeto segue [Semantic Versioning](https://semver.org/).
 
 ## Não lançado — tags e canais de atualização (2026-12-12)
