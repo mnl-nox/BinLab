@@ -292,13 +292,11 @@ export default function CircuitEditor() {
   }
 
   async function exportProjectPng() {
-    let objectUrl: string | null = null;
     try {
-      const svgBlob = new Blob([buildCircuitSvg()], { type: "image/svg+xml;charset=utf-8" });
-      objectUrl = URL.createObjectURL(svgBlob);
+      const svgData = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(buildCircuitSvg());
       const image = new Image();
       image.decoding = "async";
-      image.src = objectUrl;
+      image.src = svgData;
       await image.decode();
       const scale = Math.min(2, 4096 / stageWidth, 4096 / stageHeight);
       const canvas = document.createElement("canvas");
@@ -316,8 +314,6 @@ export default function CircuitEditor() {
       setError(null);
     } catch (exportError) {
       setError(exportError instanceof Error ? exportError.message : String(exportError));
-    } finally {
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     }
   }
 
