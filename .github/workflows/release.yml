@@ -199,3 +199,16 @@ jobs:
             --title "BinLab Digital Logic Simulator $RELEASE_VERSION" \
             --notes-file "$notes" \
             "${args[@]}"
+
+          # Version tags are immutable. Only channel aliases below are intentionally moved.
+          case "$RELEASE_VERSION" in
+            *-alpha*) channel_tag="sim-alpha" ;;
+            *-beta*)  channel_tag="sim-beta" ;;
+            *-rc*)    channel_tag="sim-rc" ;;
+            *-*)      echo "Unsupported prerelease channel: $RELEASE_VERSION" >&2; exit 1 ;;
+            *)        channel_tag="sim-latest" ;;
+          esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag --force "$channel_tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$channel_tag" --force
