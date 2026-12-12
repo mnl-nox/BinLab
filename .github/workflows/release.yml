@@ -51,6 +51,9 @@ jobs:
           fi
           test -f "docs/releases/$tag.md"
 
+      - name: Verify software and branding license metadata
+        run: python3 scripts/check-licensing.py
+
       - name: Install Linux desktop dependencies
         run: |
           sudo apt-get update
