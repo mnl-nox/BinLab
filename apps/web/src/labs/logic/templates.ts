@@ -135,9 +135,9 @@ export const circuitTemplates: CircuitTemplate[] = [
       component(14, "AND", 500, 320), component(15, "AND", 740, 320),
       component(16, "AND", 500, 470), component(17, "AND", 740, 470),
       component(18, "AND", 500, 620), component(19, "AND", 740, 620),
-      component(20, "OR", 980, 320), component(21, "OR", 980, 470),
-      component(22, "OR", 1190, 395), component(23, "OUTPUT", 1430, 395),
-      component(24, "OUTPUT", 980, 170),
+      component(22, "OR", 980, 320), component(23, "OR", 980, 470),
+      component(24, "OR", 1190, 395), component(25, "OUTPUT", 1430, 395),
+      component(26, "OUTPUT", 980, 170),
     ],
     wires: [
       wire(1, 6, 0), wire(2, 6, 1), wire(1, 7, 0), wire(2, 7, 1),
@@ -148,7 +148,8 @@ export const circuitTemplates: CircuitTemplate[] = [
       wire(8, 16, 0), wire(12, 16, 1), wire(16, 17, 0), wire(4, 17, 1),
       wire(9, 18, 0), wire(4, 18, 1), wire(18, 19, 0), wire(13, 19, 1),
       wire(2, 20, 0), wire(4, 20, 1), wire(20, 21, 0), wire(5, 21, 1),
-      wire(15, 22, 0), wire(17, 22, 1), wire(19, 23, 0), wire(21, 24, 0),
+      wire(15, 22, 0), wire(17, 22, 1), wire(19, 23, 0), wire(21, 23, 1),
+      wire(22, 24, 0), wire(23, 24, 1), wire(24, 25, 0), wire(11, 26, 0),
     ],
   },
 ];
