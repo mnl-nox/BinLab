@@ -11,13 +11,21 @@ Uma ALU básica recebe operandos A e B e um código de operação. Um multiplexa
 
 Carry e overflow não são sinônimos: carry descreve transporte para fora da largura em operações sem sinal; overflow descreve resultado fora da faixa representável em complemento de dois.
 
-## Laboratório
+## Laboratório disponível no BinLab
 
-1. Construa blocos AND, OR, XOR e full adder.
-2. Encaminhe os resultados para um MUX.
-3. Use linhas de seleção para escolher a operação.
-4. Acrescente flag zero e carry.
-5. Teste casos de borda para largura fixa de 4 bits.
+O template **ALU 1-bit** é uma slice didática, não uma ALU vetorial de CPU. Carregue o circuito de referência e configure as entradas:
+
+| Entrada | Sinal |
+|---|---|
+| 1 | A |
+| 2 | B |
+| 3 | Carry-in |
+| 4 | S1 |
+| 5 | S0 |
+
+A saída Y (componente 25) seleciona a operação: `00` AND, `01` OR, `10` SUM e `11` passa B. A saída CARRY (componente 26) é calculada em paralelo. Teste as 32 combinações de A, B, Carry-in, S1 e S0.
+
+Para uma ALU de largura maior, conecte slices em cascata e defina explicitamente a propagação do carry.
 
 ## Verificação
 
@@ -30,4 +38,4 @@ Explique por que `1111 + 0001` em 4 bits produz carry, e por que a interpretaç�
 - Livro: Harris & Harris, *Digital Design and Computer Architecture*.
 - Livro: Mano & Ciletti, *Digital Design*.
 
-**Limitação atual do BinLab:** ALU é circuito de referência planejado, não componente já disponível no motor.
+**Limitação:** esta é uma rede de portas de referência para ensino. Ainda não existe componente ALU nativo, barramentos vetoriais, flags zero/sinal/overflow nem suporte a operações de largura arbitrária.
