@@ -6,7 +6,6 @@
     "main"
   ],
   "permissions": [
-    "core:default",
     "allow-engine_abi_version",
     "allow-simulate_combinational",
     "allow-step_d_flip_flop"
