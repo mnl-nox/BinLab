@@ -6,8 +6,8 @@ use serde::{
 };
 use std::{fmt, marker::PhantomData};
 
-const MAX_COMPONENTS: usize = 4096;
-const MAX_WIRES: usize = 16384;
+const MAX_COMPONENTS: usize = 128;
+const MAX_WIRES: usize = 1024;
 const MAX_GATE_INPUTS: u8 = 8;
 
 #[repr(C)]
