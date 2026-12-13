@@ -55,6 +55,7 @@ O objetivo é limitar o impacto de uma falha na interface ou de um projeto malfo
 
 - Rust IPC usa enumeração fechada para tipos de componente.
 - Sequências de componentes e fios usam desserialização limitada: até 128 componentes e 1.024 fios; o excesso é rejeitado no próprio processo de desserialização.
+- DTOs IPC rejeitam campos desconhecidos, impedindo que propriedades inesperadas sejam aceitas silenciosamente.
 - Testes de regressão cobrem payload com sequência acima do limite e tipo de componente desconhecido.
 - O manifesto Tauri gera permissões para os três handlers necessários; `build.removeUnusedCommands` remove handlers sem permissão ACL concedida pela capability.
 - Capability explícita para a janela principal concede somente `core:default`; não concede permissões de plugins de sistema.
