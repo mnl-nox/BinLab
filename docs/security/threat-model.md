@@ -27,7 +27,7 @@ O objetivo é limitar o impacto de uma falha na interface ou de um projeto malfo
 
 - Comandos Tauri publicados: `engine_abi_version`, `simulate_combinational` e `step_d_flip_flop`.
 - O build declara uma allowlist explícita desses comandos via `tauri_build::AppManifest`; novos comandos não devem ser adicionados sem revisão.
-- A capability da janela principal concede somente `core:default`.
+- A capability da janela principal concede somente permissões individuais para os três comandos próprios necessários; não concede permissões `core:default` nem permissões de plugins de sistema.
 - Não são incluídos plugins Tauri de filesystem, shell, diálogo, processo, updater ou acesso arbitrário à rede.
 - O protocolo de assets está desabilitado.
 - CSP de produção bloqueia scripts remotos, objetos incorporados e conexões fora dos endpoints IPC locais. A CSP de desenvolvimento acrescenta somente o endpoint HTTP/WebSocket local do Vite em 127.0.0.1:1420 para HMR. `unsafe-inline` permanece somente em `style-src` por compatibilidade de estilos; não é permitido em `script-src`.
