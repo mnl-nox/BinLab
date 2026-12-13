@@ -355,7 +355,7 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::{
-        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, WireInput,
+        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, ComponentKind, WireInput,
     };
 
     #[test]
@@ -400,7 +400,7 @@ mod tests {
             },
             ComponentInput {
                 id: 2,
-                kind: "INPUT".into(),
+                kind: ComponentKind::Input,
                 input_count: 0,
                 value: Some(0),
             },
@@ -412,7 +412,7 @@ mod tests {
             },
             ComponentInput {
                 id: 4,
-                kind: "OUTPUT".into(),
+                kind: ComponentKind::Output,
                 input_count: 1,
                 value: None,
             },
@@ -434,8 +434,8 @@ mod tests {
                 destination_pin: 0,
             },
         ];
-        let result =
-            simulate_combinational(BoundedVec(components), BoundedVec(wires)).expect("C engine should evaluate XOR");
+        let result = simulate_combinational(BoundedVec(components), BoundedVec(wires))
+            .expect("C engine should evaluate XOR");
         assert_eq!(result.engine_abi_version, 1);
         assert_eq!(result.values.iter().find(|v| v.id == 4).unwrap().value, 1);
     }
@@ -445,13 +445,13 @@ mod tests {
         let components = vec![
             ComponentInput {
                 id: 1,
-                kind: "INPUT".into(),
+                kind: ComponentKind::Input,
                 input_count: 0,
                 value: Some(1),
             },
             ComponentInput {
                 id: 2,
-                kind: "INPUT".into(),
+                kind: ComponentKind::Input,
                 input_count: 0,
                 value: Some(0),
             },
