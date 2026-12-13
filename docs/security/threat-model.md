@@ -30,7 +30,7 @@ O objetivo é limitar o impacto de uma falha na interface ou de um projeto malfo
 - A capability da janela principal concede somente `core:default`.
 - Não são incluídos plugins Tauri de filesystem, shell, diálogo, processo, updater ou acesso arbitrário à rede.
 - O protocolo de assets está desabilitado.
-- CSP bloqueia scripts remotos, objetos incorporados e conexões fora dos endpoints IPC locais. `unsafe-inline` permanece somente em `style-src` por compatibilidade de estilos; não é permitido em `script-src`.
+- CSP de produção bloqueia scripts remotos, objetos incorporados e conexões fora dos endpoints IPC locais. A CSP de desenvolvimento acrescenta somente o endpoint HTTP/WebSocket local do Vite em 127.0.0.1:1420 para HMR. `unsafe-inline` permanece somente em `style-src` por compatibilidade de estilos; não é permitido em `script-src`.
 - Não há execução de scripts, macros, expressões ou módulos fornecidos em projetos.
 
 **Importante:** capability e CSP reduzem a superfície de ataque, mas não substituem validação em Rust/C. Comandos próprios registrados no handler precisam continuar sendo tratados como APIs expostas ao frontend.
