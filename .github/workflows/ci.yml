@@ -209,11 +209,13 @@ jobs:
           set -euo pipefail
           deb="$(find dist/linux -type f -name '*.deb' -print -quit)"
           test -n "$deb"
-          docker run --rm -v "$PWD/$deb:/tmp/binlab.deb:ro" ubuntu:22.04 bash -lc '
+          package_name="$(dpkg-deb -f "$deb" Package)"
+          test -n "$package_name"
+          docker run --rm -e PACKAGE_NAME="$package_name" -v "$PWD/$deb:/tmp/binlab.deb:ro" ubuntu:22.04 bash -lc '
             set -euo pipefail
             apt-get update
             DEBIAN_FRONTEND=noninteractive apt-get install -y /tmp/binlab.deb
-            dpkg-query -W bin-lab
+            dpkg-query -W "$PACKAGE_NAME"
             test -x /usr/bin/binlab-desktop
             if ldd /usr/bin/binlab-desktop | grep -q "not found"; then
               echo "Unresolved shared library in installed DEB." >&2
@@ -226,10 +228,12 @@ jobs:
           set -euo pipefail
           rpm_file="$(find dist/linux -type f -name '*.rpm' -print -quit)"
           test -n "$rpm_file"
-          docker run --rm -v "$PWD/$rpm_file:/tmp/binlab.rpm:ro" fedora:44 bash -lc '
+          package_name="$(rpm -qp --queryformat '%{NAME}' "$rpm_file")"
+          test -n "$package_name"
+          docker run --rm -e PACKAGE_NAME="$package_name" -v "$PWD/$rpm_file:/tmp/binlab.rpm:ro" fedora:44 bash -lc '
             set -euo pipefail
             dnf install -y /tmp/binlab.rpm
-            rpm -q BinLab
+            rpm -q "$PACKAGE_NAME"
             test -x /usr/bin/binlab-desktop
             if ldd /usr/bin/binlab-desktop | grep -q "not found"; then
               echo "Unresolved shared library in installed RPM." >&2
