@@ -483,8 +483,7 @@ mod tests {
                 destination_pin: 0,
             },
         ];
-        let error = simulate_combinational(BoundedVec(components), BoundedVec(wires))
-            .unwrap_err();
+        let error = simulate_combinational(BoundedVec(components), BoundedVec(wires)).unwrap_err();
         assert!(error.contains("multiple drivers"));
     }
 }
