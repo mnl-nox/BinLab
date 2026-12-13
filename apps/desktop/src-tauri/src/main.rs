@@ -355,7 +355,8 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::{
-        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput, ComponentKind, WireInput,
+        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput,
+        ComponentKind, WireInput,
     };
 
     #[test]
@@ -474,7 +475,8 @@ mod tests {
                 destination_pin: 0,
             },
         ];
-        let error = simulate_combinational(BoundedVec(components), BoundedVec(wires)).unwrap_err();
+        let error = simulate_combinational(BoundedVec(components), BoundedVec(wires))
+            .unwrap_err();
         assert!(error.contains("multiple drivers"));
     }
 }
