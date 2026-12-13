@@ -135,10 +135,12 @@ O pacote DEB pode ser instalado por arquivo local com `apt` ou `apt-get`; ainda 
 - Sem execução de scripts ou código arbitrário dentro de projetos de circuito.
 - Parser JSON v1 de projetos implementado com limites de tamanho, contagem, IDs, pinos e múltiplos drivers; migrações de schema e fuzzing específico continuam pendentes.
 - Testes unitários C/Rust, ASan/UBSan e smoke de fuzzing libFuzzer de 10 segundos no CI; fuzzing prolongado e testes de propriedades continuam pendentes.
+- Host desktop Tauri com capability mínima, allowlist de comandos IPC, CSP restritiva e sem plugins de filesystem/shell/dialog.
+- Desserialização IPC limitada antes da alocação de sequências e enum fechado para tipos de componente.
 - Builds e dependências auditáveis; permissões mínimas em CI.
 - CI gera inventário CycloneDX 1.5 preliminar e SHA-256 dos artefatos de validação; revisão manual das licenças e proveniência final ainda são gates de release.
 
-Consulte [SECURITY.md](SECURITY.md) para reporte responsável e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
+Consulte [SECURITY.md](SECURITY.md) para reporte responsável, [o modelo de ameaças](docs/security/threat-model.md) para controles e riscos residuais e [docs/audit/2026-12-10-simulator-core-review.md](docs/audit/2026-12-10-simulator-core-review.md) para a revisão técnica inicial e seus riscos remanescentes.
 
 ## Site institucional
 
