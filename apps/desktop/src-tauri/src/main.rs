@@ -1,6 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    de::{SeqAccess, Visitor},
+    Deserialize, Deserializer, Serialize,
+};
+use std::{fmt, marker::PhantomData};
 
 const MAX_COMPONENTS: usize = 4096;
 const MAX_WIRES: usize = 16384;
@@ -58,11 +62,87 @@ extern "C" {
     ) -> i32;
 }
 
+/// A sequence that rejects excess elements while deserializing, before allocating
+/// or retaining an unbounded Vec from an IPC payload.
+struct BoundedVec<T, const MAX: usize>(Vec<T>);
+
+impl<'de, T, const MAX: usize> Deserialize<'de> for BoundedVec<T, MAX>
+where
+    T: Deserialize<'de>,
+{
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct BoundedVisitor<T, const MAX: usize>(PhantomData<T>);
+
+        impl<'de, T, const MAX: usize> Visitor<'de> for BoundedVisitor<T, MAX>
+        where
+            T: Deserialize<'de>,
+        {
+            type Value = BoundedVec<T, MAX>;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                write!(formatter, "a sequence containing at most {MAX} elements")
+            }
+
+            fn visit_seq<A>(self, mut sequence: A) -> Result<Self::Value, A::Error>
+            where
+                A: SeqAccess<'de>,
+            {
+                let capacity = sequence.size_hint().unwrap_or(0).min(MAX);
+                let mut values = Vec::with_capacity(capacity);
+
+                while let Some(value) = sequence.next_element()? {
+                    if values.len() == MAX {
+                        return Err(<A::Error as serde::de::Error>::custom(format!(
+                            "sequence exceeds the maximum of {MAX} elements"
+                        )));
+                    }
+                    values.push(value);
+                }
+
+                Ok(BoundedVec(values))
+            }
+        }
+
+        deserializer.deserialize_seq(BoundedVisitor::<T, MAX>(PhantomData))
+    }
+}
+
+impl<T, const MAX: usize> BoundedVec<T, MAX> {
+    fn into_inner(self) -> Vec<T> {
+        self.0
+    }
+}
+
+#[derive(Deserialize, Clone, Copy)]
+enum ComponentKind {
+    #[serde(rename = "INPUT")]
+    Input,
+    #[serde(rename = "OUTPUT")]
+    Output,
+    #[serde(rename = "AND")]
+    And,
+    #[serde(rename = "OR")]
+    Or,
+    #[serde(rename = "NOT")]
+    Not,
+    #[serde(rename = "NAND")]
+    Nand,
+    #[serde(rename = "NOR")]
+    Nor,
+    #[serde(rename = "XOR")]
+    Xor,
+    #[serde(rename = "XNOR")]
+    Xnor,
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct ComponentInput {
     id: u32,
-    kind: String,
+    kind: ComponentKind,
     input_count: u8,
     value: Option<u8>,
 }
@@ -96,18 +176,17 @@ struct SimulationResult {
     values: Vec<SignalValue>,
 }
 
-fn gate_code(kind: &str) -> Result<i32, String> {
+fn gate_code(kind: ComponentKind) -> i32 {
     match kind {
-        "INPUT" => Ok(0),
-        "OUTPUT" => Ok(1),
-        "AND" => Ok(2),
-        "OR" => Ok(3),
-        "NOT" => Ok(4),
-        "NAND" => Ok(5),
-        "NOR" => Ok(6),
-        "XOR" => Ok(7),
-        "XNOR" => Ok(8),
-        _ => Err(format!("Unsupported component type: {kind}")),
+        ComponentKind::Input => 0,
+        ComponentKind::Output => 1,
+        ComponentKind::And => 2,
+        ComponentKind::Or => 3,
+        ComponentKind::Not => 4,
+        ComponentKind::Nand => 5,
+        ComponentKind::Nor => 6,
+        ComponentKind::Xor => 7,
+        ComponentKind::Xnor => 8,
     }
 }
 
@@ -171,9 +250,12 @@ fn step_d_flip_flop(
 
 #[tauri::command]
 fn simulate_combinational(
-    components: Vec<ComponentInput>,
-    wires: Vec<WireInput>,
+    components: BoundedVec<ComponentInput, MAX_COMPONENTS>,
+    wires: BoundedVec<WireInput, MAX_WIRES>,
 ) -> Result<SimulationResult, String> {
+    let components = components.into_inner();
+    let wires = wires.into_inner();
+
     if components.is_empty() || components.len() > MAX_COMPONENTS {
         return Err(format!(
             "Component count must be between 1 and {MAX_COMPONENTS}."
@@ -204,7 +286,7 @@ fn simulate_combinational(
         };
         native_components.push(CComponent {
             id: component.id,
-            gate_type: gate_code(&component.kind)?,
+            gate_type: gate_code(component.kind),
             input_count: component.input_count,
             padding: [0; 3],
             inputs: [2; 8],
@@ -277,6 +359,21 @@ mod tests {
     };
 
     #[test]
+    fn ipc_sequences_reject_excess_elements_during_deserialization() {
+        let oversized = format!("[{}, {}, {}]", 1, 2, 3);
+        let parsed = serde_json::from_str::<super::BoundedVec<u8, 2>>(&oversized);
+        assert!(parsed.is_err());
+    }
+
+    #[test]
+    fn ipc_rejects_unknown_component_kinds_during_deserialization() {
+        let parsed = serde_json::from_str::<super::ComponentInput>(
+            r#"{"id":1,"kind":"RUN_SHELL","inputCount":0,"value":null}"#,
+        );
+        assert!(parsed.is_err());
+    }
+
+    #[test]
     fn native_host_links_c17_engine() {
         assert_eq!(engine_abi_version(), 1);
     }
@@ -297,7 +394,7 @@ mod tests {
         let components = vec![
             ComponentInput {
                 id: 1,
-                kind: "INPUT".into(),
+                kind: ComponentKind::Input,
                 input_count: 0,
                 value: Some(1),
             },
@@ -309,7 +406,7 @@ mod tests {
             },
             ComponentInput {
                 id: 3,
-                kind: "XOR".into(),
+                kind: ComponentKind::Xor,
                 input_count: 2,
                 value: None,
             },
@@ -338,7 +435,7 @@ mod tests {
             },
         ];
         let result =
-            simulate_combinational(components, wires).expect("C engine should evaluate XOR");
+            simulate_combinational(BoundedVec(components), BoundedVec(wires)).expect("C engine should evaluate XOR");
         assert_eq!(result.engine_abi_version, 1);
         assert_eq!(result.values.iter().find(|v| v.id == 4).unwrap().value, 1);
     }
@@ -360,7 +457,7 @@ mod tests {
             },
             ComponentInput {
                 id: 3,
-                kind: "NOT".into(),
+                kind: ComponentKind::Not,
                 input_count: 1,
                 value: None,
             },
@@ -377,7 +474,7 @@ mod tests {
                 destination_pin: 0,
             },
         ];
-        let error = simulate_combinational(components, wires).unwrap_err();
+        let error = simulate_combinational(BoundedVec(components), BoundedVec(wires)).unwrap_err();
         assert!(error.contains("multiple drivers"));
     }
 }
