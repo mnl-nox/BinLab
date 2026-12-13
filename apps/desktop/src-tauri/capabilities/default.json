@@ -6,8 +6,8 @@
     "main"
   ],
   "permissions": [
-    "allow-engine_abi_version",
-    "allow-simulate_combinational",
-    "allow-step_d_flip_flop"
+    "allow-engine-abi-version",
+    "allow-simulate-combinational",
+    "allow-step-d-flip-flop"
   ]
 }
