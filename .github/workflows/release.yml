@@ -51,13 +51,16 @@ jobs:
           fi
           test -f "docs/releases/$tag.md"
 
+      - name: Verify software and branding license metadata
+        run: python3 scripts/check-licensing.py
+
       - name: Install Linux desktop dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
             libwebkit2gtk-4.1-dev build-essential curl wget file \
             libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
-            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2
+            cmake clang clang-14 libfuzzer-14-dev rpm fakeroot patchelf libfuse2 cpio squashfs-tools
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -105,7 +108,16 @@ jobs:
           pacman="$(find "$bundle/pacman" -maxdepth 1 -name "*.tar.gz" -print -quit)"
           test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
           dpkg-deb --info "$deb"
-          rpm -qp --requires "$rpm"
+          rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\n' "$rpm")"
+          test -n "$rpm_identity"
+          rpm -qpl "$rpm" > "$RUNNER_TEMP/rpm-files.txt"
+          grep -Fxq "/usr/bin/binlab-desktop" "$RUNNER_TEMP/rpm-files.txt"
+          file "$appimage"
+          test -s "$appimage"
+          chmod +x "$appimage"
+          "$appimage" --appimage-extract >/dev/null
+          test -x squashfs-root/usr/bin/binlab-desktop -o -x squashfs-root/AppRun
+          rm -rf squashfs-root
           tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-files.txt"
           test -s "$RUNNER_TEMP/pacman-files.txt"
           grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle/pacman/PKGBUILD"
@@ -120,11 +132,17 @@ jobs:
           set -euo pipefail
           mkdir -p dist/release
           bundle="apps/desktop/src-tauri/target/release/bundle"
-          find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -exec cp {} dist/release/ \;
-          find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -exec cp {} dist/release/ \;
-          find "$bundle/appimage" -maxdepth 1 -type f \( -name "*.AppImage" -o -name "*.appimage" \) -exec cp {} dist/release/ \;
-          find "$bundle/pacman" -maxdepth 1 -type f \( -name "*.tar.gz" -o -name "PKGBUILD" -o -name ".SRCINFO" \) -exec cp {} dist/release/ \;
-          test -n "$(find dist/release -maxdepth 1 -type f | head -n1)"
+          deb="$(find "$bundle/deb" -maxdepth 1 -type f -name "*.deb" -print -quit)"
+          rpm="$(find "$bundle/rpm" -maxdepth 1 -type f -name "*.rpm" -print -quit)"
+          appimage="$(find "$bundle/appimage" -maxdepth 1 -type f \\( -name "*.AppImage" -o -name "*.appimage" \\) -print -quit)"
+          pacman="$(find "$bundle/pacman" -maxdepth 1 -type f -name "*.tar.gz" -print -quit)"
+          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          cp "$deb" dist/release/BinLab-linux-amd64.deb
+          cp "$rpm" dist/release/BinLab-linux-x86_64.rpm
+          cp "$appimage" dist/release/BinLab-linux-x86_64.AppImage
+          cp "$pacman" dist/release/BinLab-linux-arch-pkgbuild.tar.gz
+          cp "$bundle/pacman/PKGBUILD" dist/release/PKGBUILD
+          cp "$bundle/pacman/.SRCINFO" dist/release/.SRCINFO
           python scripts/generate-sbom.py \
             --npm-root apps/web \
             --cargo-manifest apps/desktop/src-tauri/Cargo.toml \

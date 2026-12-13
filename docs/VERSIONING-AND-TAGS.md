@@ -50,7 +50,7 @@ A versão legada `0.3.2` não deve ser reutilizada para o simulador. A linha nov
 
 ## Situação operacional em 2026-12-12
 
-A política e a automação dos aliases foram adicionadas ao workflow. Nenhuma tag nova de release ou alias foi criada/movida nesta atualização: a versão `0.1.0-alpha.1` continua NO-GO e os gates de CI, funcionalidade e distribuição ainda não foram aprovados. Os aliases só serão materializados/atualizados na primeira publicação autorizada.
+A política e a automação dos aliases foram adicionadas ao workflow. O CI e o verificador de licenças também são acionados para tags imutáveis `sim-v*`; isso valida o commit marcado, mas não publica automaticamente uma release. A publicação continua sujeita à execução manual e aos gates de aprovação. Nenhuma tag nova de release ou alias foi criada/movida nesta atualização: a versão `0.1.0-alpha.1` continua NO-GO e os gates de CI, funcionalidade e distribuição ainda não foram aprovados. Os aliases só serão materializados/atualizados na primeira publicação autorizada.
 
 ## Verificação local
 
@@ -75,3 +75,8 @@ git rev-parse sim-v0.1.0-alpha.1
 ```
 
 Não usar `git push --force` manualmente para tags de versão. A movimentação de aliases deve ocorrer somente pelo workflow de release auditado.
+
+
+## Licenciamento
+
+A linha Digital Logic Simulator é distribuída sob Apache License 2.0. A licença aplicada à versão é a que consta no commit identificado pela tag imutável. A migração de licença não altera nem reaponta tags históricas da geração anterior. Consulte [docs/legal/LICENSING.md](legal/LICENSING.md) para o escopo, os avisos e a política de dependências.

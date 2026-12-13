@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type PointerEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { Cable, Download, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
+import { Cable, Download, FileImage, FileCode, Play, Plus, Redo2, RotateCcw, Save, Trash2, Undo2, Upload } from "lucide-react";
 import {
   evaluateCircuit,
   gateInputCount,
@@ -11,6 +11,7 @@ import {
 } from "./circuit";
 import { parseProject, serializeProject } from "./project";
 import { circuitTemplates, loadCircuitTemplate } from "./templates";
+import { buildCircuitSvg } from "./svg";
 
 type NativeSimulationResult = {
   engineAbiVersion: number;
@@ -218,12 +219,59 @@ export default function CircuitEditor() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "binlab-circuit.json";
+      anchor.download = "binlab-circuit.binlab.json";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus("Projeto exportado como JSON");
+      setError(null);
+    } catch (exportError) {
+      setError(exportError instanceof Error ? exportError.message : String(exportError));
+    }
+  }
+
+  function downloadBlob(blob: Blob, filename: string) {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportProjectSvg() {
+    try {
+      downloadBlob(new Blob([buildCircuitSvg({ components, wires, values: result, activeWireIds, width: stageWidth, height: stageHeight })], { type: "image/svg+xml;charset=utf-8" }), "binlab-circuit.svg");
+      setStatus("Diagrama exportado como SVG vetorial");
+      setError(null);
+    } catch (exportError) {
+      setError(exportError instanceof Error ? exportError.message : String(exportError));
+    }
+  }
+
+  async function exportProjectPng() {
+    try {
+      const svgData = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(buildCircuitSvg({ components, wires, values: result, activeWireIds, width: stageWidth, height: stageHeight }));
+      const image = new Image();
+      image.decoding = "async";
+      image.src = svgData;
+      await image.decode();
+      const scale = Math.min(2, 4096 / stageWidth, 4096 / stageHeight);
+      const canvas = document.createElement("canvas");
+      canvas.width = stageWidth * scale;
+      canvas.height = stageHeight * scale;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Não foi possível inicializar o canvas para exportação PNG.");
+      context.scale(scale, scale);
+      context.drawImage(image, 0, 0);
+      const png = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Falha ao codificar a imagem PNG.")), "image/png");
+      });
+      downloadBlob(png, "binlab-circuit.png");
+      setStatus("Diagrama exportado como PNG · resolução otimizada");
       setError(null);
     } catch (exportError) {
       setError(exportError instanceof Error ? exportError.message : String(exportError));
@@ -377,7 +425,7 @@ export default function CircuitEditor() {
 
   return (
     <div className="circuit-editor">
-      <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={importProject} />
+      <input ref={fileInput} type="file" accept=".binlab.json,.json,application/json" hidden onChange={importProject} />
       <div className="circuit-toolbar">
         <div>
           <span className="eyebrow">BINLAB / CIRCUIT DESIGN</span>
@@ -388,7 +436,9 @@ export default function CircuitEditor() {
           <button className="secondary-action" onClick={undo} disabled={history.length === 0} title="Ctrl+Z"><Undo2 size={14}/> Desfazer</button>
           <button className="secondary-action" onClick={redo} disabled={future.length === 0} title="Ctrl+Y"><Redo2 size={14}/> Refazer</button>
           <button className="secondary-action" onClick={saveProjectLocally}><Save size={14}/> Salvar</button>
-          <button className="secondary-action" onClick={exportProject}><Download size={14}/> Exportar</button>
+          <button className="secondary-action" onClick={exportProject}><Download size={14}/> Projeto</button>
+          <button className="secondary-action" onClick={exportProjectSvg}><FileCode size={14}/> SVG</button>
+          <button className="secondary-action" onClick={() => void exportProjectPng()}><FileImage size={14}/> PNG</button>
           <button className="secondary-action" onClick={() => fileInput.current?.click()}><Upload size={14}/> Importar</button>
           <button className="primary-action" onClick={runSimulation}><Play size={15}/> Simular</button>
           <button className="secondary-action" onClick={resetCircuit}><RotateCcw size={14}/> Restaurar</button>

@@ -1,6 +1,36 @@
 # Histórico de alterações
 
+## Não lançado — CI/CD e validação de distribuição (2026-12-12)
+
+- Separado o CI do simulador dos testes do pacote Python arquivado.
+- Removido o job obsoleto que gravava lockfiles em uma branch de manutenção antiga.
+- Padronizada instalação Web por lockfile com `npm ci` e concorrência por PR/ref.
+- Corrigido o gate de validação RPM para inspecionar identidade e conteúdo do pacote sem depender da consulta de requisitos que falhou na execução anterior.
+- Adicionados testes de instalação em containers limpos Ubuntu 22.04 e Fedora 44.
+- Pages passa a publicar somente a partir de `main`, sem repetir testes de PR.
+- Adicionados workflow isolado de compatibilidade Python legado e auditoria semanal npm/Cargo.
+- Dependabot agrupa atualizações minor/patch por ecossistema.
+- Documentados gates de CI/CD e revisão de proveniência/relicenciamento.
+
+
+## Não lançado — licenciamento e supply chain (2026-12-12)
+
+- Migrada a licença do código do BinLab de MIT para Apache License 2.0.
+- Atualizados os metadados de licença em npm, Cargo e Tauri.
+- Mantida a licença CC BY 4.0 dos ativos de marca e a MIT do pacote Python arquivado, em escopos separados.
+- Adicionados inventário de licenciamento e verificação automatizada no CI.
+- Adicionado workflow de validação de metadados de licença e execução do CI para tags `sim-v*`.
+- A migração não altera tags/releases históricas nem autoriza publicação de release.
+
+
 Este projeto segue [Semantic Versioning](https://semver.org/).
+
+## Não lançado — projetos e distribuição desktop (2026-12-12)
+
+- Exportação de projeto editável com extensão nativa `.binlab.json`, mantendo compatibilidade de importação `.json`.
+- Adicionada exportação de diagramas em SVG vetorial e PNG raster, com limite de resolução para evitar alocações excessivas.
+- Adicionado helper de dependências Debian/Ubuntu/Parrot e validação de toolchain para simplificar o build desktop.
+- Atualizado o helper de build Linux para oferecer `check`, `deb`, `rpm`, `appimage`, `pacman` e `all`.
 
 ## Não lançado — tags e canais de atualização (2026-12-12)
 

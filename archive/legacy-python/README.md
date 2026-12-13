@@ -2,7 +2,7 @@
 
 Esta pasta contém a geração anterior do BinLab: CLI Python, GUI Tkinter, operações numéricas, leitor estático de artefatos e testes associados.
 
-**Status:** arquivado. Não faz parte do produto ativo Digital Logic Simulator. Não é incluído no app desktop e não é publicado como release atual.
+**Licença:** MIT, conforme [LICENSE](LICENSE).\n\n**Status:** arquivado. Não faz parte do produto ativo Digital Logic Simulator. Não é incluído no app desktop e não é publicado como release atual.
 
 ## Reprodução opcional do legado
 

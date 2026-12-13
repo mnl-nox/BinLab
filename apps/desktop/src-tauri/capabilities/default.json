@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Minimal permissions for the BinLab main window. No filesystem, dialog, shell, updater, or remote-origin access.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-engine-abi-version",
+    "allow-simulate-combinational",
+    "allow-step-d-flip-flop"
+  ]
+}

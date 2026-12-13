@@ -40,7 +40,8 @@ Este checklist é um bloqueio operacional. Um item só pode ser marcado após ev
 
 ## 4. Open source e supply chain
 
-- [ ] MIT acompanha o código e avisos de terceiros.
+- [ ] Apache-2.0 acompanha o código e avisos de terceiros.
+- [ ] Arquivos NOTICE e inventário de licenças de terceiros revisados.
 - [ ] Licenças de dependências npm e Cargo inventariadas.
 - [ ] Ativos de marca mantêm aviso CC BY 4.0 separado.
 - [ ] SBOM CycloneDX ou SPDX completa e revisada.

@@ -3,49 +3,19 @@ name: CI
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - "feat/**"
-      - "feature/**"
-      - "stage/**"
-      - "architecture/**"
-      - "project/**"
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-jobs:
-  quality:
-    name: Legacy Python archive tests (${{ matrix.python-version }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - python-version: "3.8"
-            os: ubuntu-22.04
-          - python-version: "3.13"
-            os: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Upgrade build tooling
-        run: python -m pip install --upgrade pip build
-      - name: Compile Python sources
-        run: python -m compileall -q archive/legacy-python/src archive/legacy-python/tests
-      - name: Install package and test dependencies
-        run: python -m pip install "archive/legacy-python[test]"
-      - name: Check package metadata and import
-        run: python -c "import binlab; print(binlab.__version__)"
-      - name: Run unit and property-based tests
-        run: python -m unittest discover -s archive/legacy-python/tests -v
+concurrency:
+  group: binlab-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
+jobs:
   web:
-    name: Web quality and tests
+    name: Web quality, tests and production build
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -54,31 +24,54 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Install Web dependencies
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install locked Web dependencies
         working-directory: apps/web
-        run: npm ci
-      - name: Run Web domain tests
+        run: npm ci --no-audit --no-fund
+      - name: Run Web domain and export tests
         working-directory: apps/web
         run: npm test
-      - name: Build Web application
+      - name: Build production Web application
         working-directory: apps/web
         run: npm run build
 
   c-engine:
-    name: C17 logic engine
+    name: C17 engine with sanitizers
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Configure CMake with sanitizers
+      - name: Configure CMake
         run: cmake -S engine -B build/engine -DCMAKE_BUILD_TYPE=Debug -DBINLAB_ENABLE_SANITIZERS=ON
-      - name: Build C engine
+      - name: Build C17 engine
         run: cmake --build build/engine --parallel 2
-      - name: Run C engine tests
+      - name: Run C17 unit and integration tests
         run: ctest --test-dir build/engine --output-on-failure
 
+  fuzz-smoke:
+    name: C17 libFuzzer smoke test
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Clang and libFuzzer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y clang-14 libfuzzer-14-dev
+      - name: Build fuzz target
+        run: |
+          clang-14 -std=c17 -g -O1 -fno-omit-frame-pointer \
+            -fsanitize=fuzzer,address,undefined \
+            -I engine/include engine/src/logic.c engine/fuzz/fuzz_logic.c \
+            -o "${RUNNER_TEMP}/binlab-fuzz"
+      - name: Run bounded fuzz smoke
+        run: |
+          mkdir -p "${RUNNER_TEMP}/binlab-corpus"
+          "${RUNNER_TEMP}/binlab-fuzz" -max_total_time=10 -max_len=256 "${RUNNER_TEMP}/binlab-corpus"
+
   site:
-    name: Institutional site validation
+    name: Institutional website validation
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -88,25 +81,29 @@ jobs:
       - name: Validate JavaScript syntax
         run: node --check website/main.js
 
-  desktop-host:
-    name: Tauri desktop host and C ABI
+  desktop-linux:
+    name: Tauri desktop build and Linux package validation
     runs-on: ubuntu-22.04
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Tauri Linux dependencies
+      - name: Install Tauri and package validation dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y libwebkit2gtk-4.1-dev build-essential curl wget file \
-            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+          sudo apt-get install --no-install-recommends -y \
+            build-essential curl wget file pkg-config cmake clang \
+            libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev rpm cpio squashfs-tools libfuse2
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Build Web frontend
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install locked Web dependencies and build frontend
         working-directory: apps/web
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run build
       - name: Install Rust stable
         run: |
@@ -126,108 +123,126 @@ jobs:
         run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
       - name: Test desktop host and linked C ABI
         run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
-      - name: Build Tauri desktop binary without installer
+      - name: Run Rust static analysis
+        run: cargo clippy --all-targets --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
+      - name: Run Clang static analysis on C17 engine
+        run: |
+          clang --analyze -std=c17 -Wall -Wextra -Wpedantic -Werror \
+            -I engine/include engine/src/logic.c engine/src/sequential.c
+      - name: Build desktop executable
         working-directory: apps/web
         run: npm run tauri:build -- --no-bundle
-      - name: Build Linux installer formats
+      - name: Build DEB, RPM, AppImage and Pacman source bundle
         working-directory: apps/web
         run: npm run tauri:bundle:linux
       - name: Validate generated Linux packages
         shell: bash
         run: |
-          set -euo pipefail
-          bundle_dir="apps/desktop/src-tauri/target/release/bundle"
-          deb="$(find "$bundle_dir/deb" -maxdepth 1 -name '*.deb' -print -quit)"
-          rpm="$(find "$bundle_dir/rpm" -maxdepth 1 -name '*.rpm' -print -quit)"
-          appimage="$(find "$bundle_dir/appimage" -maxdepth 1 \( -name '*.AppImage' -o -name '*.appimage' \) -print -quit)"
-          pacman="$(find "$bundle_dir/pacman" -maxdepth 1 -name '*.tar.gz' -print -quit)"
-          test -n "$deb" && test -n "$rpm" && test -n "$appimage" && test -n "$pacman"
+          set -euxo pipefail
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+          deb="$(find "$bundle/deb" -maxdepth 1 -type f -name '*.deb' -print -quit)"
+          rpm_file="$(find "$bundle/rpm" -maxdepth 1 -type f -name '*.rpm' -print -quit)"
+          appimage="$(find "$bundle/appimage" -maxdepth 1 -type f \\( -name '*.AppImage' -o -name '*.appimage' \\) -print -quit)"
+          pacman_src="$(find "$bundle/pacman" -maxdepth 1 -type f -name '*.tar.gz' -print -quit)"
+          test -n "$deb" && test -n "$rpm_file" && test -n "$appimage" && test -n "$pacman_src"
+
           dpkg-deb --info "$deb"
-          rpm -qp --requires "$rpm"
-          tar -tzf "$pacman" > "$RUNNER_TEMP/pacman-archive-files.txt"
-          test -s "$RUNNER_TEMP/pacman-archive-files.txt"
-          test -f "$bundle_dir/pacman/PKGBUILD"
-          test -f "$bundle_dir/pacman/.SRCINFO"
-          grep -Eq "^[[:space:]]*pkgname[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
-          grep -Eq "^[[:space:]]*pkgver[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
-          grep -Eq "^[[:space:]]*source[[:space:]]*=" "$bundle_dir/pacman/PKGBUILD"
-          grep -Eq "^[[:space:]]*pkgbase[[:space:]]*=" "$bundle_dir/pacman/.SRCINFO"
+          dpkg-deb --contents "$deb" > "$RUNNER_TEMP/deb-files.txt"
+          grep -Eq '(^|/)binlab-desktop$' "$RUNNER_TEMP/deb-files.txt"
+          dpkg-deb --field "$deb" Package Version Architecture Depends
+
+          rpm_identity="$(rpm -qp --queryformat '%{NAME}|%{VERSION}|%{ARCH}\\n' "$rpm_file")"
+          test -n "$rpm_identity"
+          rpm -qpl "$rpm_file" > "$RUNNER_TEMP/rpm-files.txt"
+          grep -Eq '(^|/)binlab-desktop$' "$RUNNER_TEMP/rpm-files.txt"
+
+          file "$appimage"
+          test -s "$appimage"
+          chmod +x "$appimage"
+          "$appimage" --appimage-extract >/dev/null
+          test -x squashfs-root/usr/bin/binlab-desktop -o -x squashfs-root/AppRun
+          rm -rf squashfs-root
+
+          tar -tzf "$pacman_src" > "$RUNNER_TEMP/pacman-files.txt"
+          test -s "$RUNNER_TEMP/pacman-files.txt"
+          test -f "$bundle/pacman/PKGBUILD"
+          test -f "$bundle/pacman/.SRCINFO"
+          grep -Eq '^[[:space:]]*pkgname[[:space:]]*=' "$bundle/pacman/PKGBUILD"
+          grep -Eq '^[[:space:]]*pkgver[[:space:]]*=' "$bundle/pacman/PKGBUILD"
+          grep -Eq '^[[:space:]]*source[[:space:]]*=' "$bundle/pacman/PKGBUILD"
+          grep -Eq '^[[:space:]]*pkgbase[[:space:]]*=' "$bundle/pacman/.SRCINFO"
       - name: Generate CycloneDX dependency inventory
         run: |
           python -m py_compile scripts/generate-sbom.py
           mkdir -p dist
           python scripts/generate-sbom.py --npm-root apps/web --cargo-manifest apps/desktop/src-tauri/Cargo.toml --output dist/binlab-sbom.cdx.json
-      - name: Generate SHA-256 checksums for validation artifacts
+      - name: Generate SHA-256 checksums
         run: |
           find apps/desktop/src-tauri/target/release/bundle -type f -print0 | sort -z | xargs -0 sha256sum > dist/SHA256SUMS
           sha256sum dist/binlab-sbom.cdx.json >> dist/SHA256SUMS
-      - name: Upload Linux package artifacts for validation
+      - name: Upload Linux validation artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: binlab-linux-packages
+          name: binlab-linux-validation
           path: |
             apps/desktop/src-tauri/target/release/bundle/
             dist/binlab-sbom.cdx.json
             dist/SHA256SUMS
           if-no-files-found: error
-      - name: Upload generated lockfiles for review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: generated-lockfiles
-          path: |
-            apps/web/package-lock.json
-            apps/desktop/src-tauri/Cargo.lock
-          if-no-files-found: error
+          retention-days: 14
 
-  fuzz-smoke:
-    name: C17 libFuzzer smoke test
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Clang and libFuzzer runtime
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang-14 libfuzzer-14-dev
-      - name: Build fuzz target
-        run: |
-          clang-14 -std=c17 -g -O1 -fno-omit-frame-pointer \
-            -fsanitize=fuzzer,address,undefined \
-            -I engine/include engine/src/logic.c engine/fuzz/fuzz_logic.c \
-            -o /tmp/binlab-fuzz
-      - name: Run bounded fuzz smoke
-        run: |
-          mkdir -p /tmp/binlab-corpus
-          /tmp/binlab-fuzz -max_total_time=10 -max_len=256 /tmp/binlab-corpus
-
-  commit-generated-lockfiles:
-    name: Commit generated lockfiles (maintenance branch only)
-    needs: desktop-host
-    if: github.event_name == 'push' && github.ref == 'refs/heads/project/digital-logic-simulator'
+  linux-install-smoke:
+    name: Install smoke tests (Ubuntu and Fedora)
+    needs: desktop-linux
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: ubuntu:22.04
+            package: deb
+          - distro: fedora:44
+            package: rpm
     steps:
-      - name: Check out maintenance branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: project/digital-logic-simulator
-      - name: Download lockfile artifact
+      - name: Download validated Linux packages
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: generated-lockfiles
-          path: .
-      - name: Commit lockfiles if changed
+          name: binlab-linux-validation
+          path: dist/linux
+      - name: Install DEB in clean Ubuntu container
+        if: matrix.package == 'deb'
         run: |
-          mkdir -p apps/web apps/desktop/src-tauri
-          cp web/package-lock.json apps/web/package-lock.json
-          cp desktop/src-tauri/Cargo.lock apps/desktop/src-tauri/Cargo.lock
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/package-lock.json apps/desktop/src-tauri/Cargo.lock
-          if git diff --cached --quiet; then
-            echo "Lockfiles already match the generated dependency graph."
-            exit 0
-          fi
-          git commit -m "build: refresh npm lockfile for Tauri CLI"
-          git push origin HEAD:project/digital-logic-simulator
+          set -euo pipefail
+          deb="$(find dist/linux -type f -name '*.deb' -print -quit)"
+          test -n "$deb"
+          package_name="$(dpkg-deb -f "$deb" Package)"
+          test -n "$package_name"
+          docker run --rm -e PACKAGE_NAME="$package_name" -v "$PWD/$deb:/tmp/binlab.deb:ro" ubuntu:22.04 bash -lc '
+            set -euo pipefail
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y /tmp/binlab.deb
+            dpkg-query -W "$PACKAGE_NAME"
+            test -x /usr/bin/binlab-desktop
+            if ldd /usr/bin/binlab-desktop | grep -q "not found"; then
+              echo "Unresolved shared library in installed DEB." >&2
+              exit 1
+            fi
+          '
+      - name: Install RPM in clean Fedora container
+        if: matrix.package == 'rpm'
+        run: |
+          set -euo pipefail
+          rpm_file="$(find dist/linux -type f -name '*.rpm' -print -quit)"
+          test -n "$rpm_file"
+          package_name="$(rpm -qp --queryformat '%{NAME}' "$rpm_file")"
+          test -n "$package_name"
+          docker run --rm -e PACKAGE_NAME="$package_name" -v "$PWD/$rpm_file:/tmp/binlab.rpm:ro" fedora:44 bash -lc '
+            set -euo pipefail
+            dnf install -y /tmp/binlab.rpm
+            rpm -q "$PACKAGE_NAME"
+            test -x /usr/bin/binlab-desktop
+            if ldd /usr/bin/binlab-desktop | grep -q "not found"; then
+              echo "Unresolved shared library in installed RPM." >&2
+              exit 1
+            fi
+          '

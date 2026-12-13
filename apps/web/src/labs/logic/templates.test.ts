@@ -18,7 +18,7 @@ describe("reference circuit templates", () => {
     const second = loadCircuitTemplate("half-adder");
     expect(first).not.toBeNull();
     expect(first?.components).not.toBe(second?.components);
-    expect(circuitTemplates).toHaveLength(4);
+    expect(circuitTemplates).toHaveLength(6);
   });
 
   it("evaluates all half-adder combinations", () => {
@@ -56,4 +56,33 @@ describe("reference circuit templates", () => {
       expect([result[9], result[10], result[11], result[12]]).toEqual(expected[value]);
     }
   });
+
+  it("routes a 1:2 demultiplexer to exactly one output", () => {
+    for (const data of [0, 1] as const) {
+      for (const select of [0, 1] as const) {
+        const result = runTemplate("demux-1to2", { 1: data, 2: select });
+        expect(result[6]).toBe(select === 0 ? data : 0);
+        expect(result[7]).toBe(select === 1 ? data : 0);
+      }
+    }
+  });
+
+  it("evaluates the 1-bit ALU operation selector and carry", () => {
+    for (const a of [0, 1] as const) {
+      for (const b of [0, 1] as const) {
+        for (const carryIn of [0, 1] as const) {
+          const sum = (a ^ b ^ carryIn) as 0 | 1;
+          const carry = (a + b + carryIn >= 2 ? 1 : 0) as 0 | 1;
+          for (const [s1, s0, expected] of [
+            [0, 0, a & b], [0, 1, a | b], [1, 0, sum], [1, 1, b],
+          ] as const) {
+            const result = runTemplate("alu-1bit", { 1: a, 2: b, 3: carryIn, 4: s1, 5: s0 });
+            expect(result[25]).toBe(expected);
+            expect(result[26]).toBe(carry);
+          }
+        }
+      }
+    }
+  });
+
 });

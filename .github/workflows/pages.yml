@@ -1,11 +1,6 @@
 name: Deploy institutional site
 
 on:
-  pull_request:
-    paths:
-      - "website/**"
-      - "apps/web/**"
-      - ".github/workflows/pages.yml"
   push:
     branches:
       - main
