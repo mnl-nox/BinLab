@@ -56,7 +56,7 @@ O objetivo é limitar o impacto de uma falha na interface ou de um projeto malfo
 - Rust IPC usa enumeração fechada para tipos de componente.
 - Sequências de componentes e fios usam desserialização limitada: até 4.096 componentes e 16.384 fios; o excesso é rejeitado no próprio processo de desserialização.
 - Testes de regressão cobrem payload com sequência acima do limite e tipo de componente desconhecido.
-- O manifesto Tauri restringe os comandos próprios aos três handlers necessários ao simulador.
+- O manifesto Tauri gera permissões para os três handlers necessários; `build.removeUnusedCommands` remove handlers sem permissão ACL concedida pela capability.
 - Capability explícita para a janela principal concede somente `core:default`; não concede permissões de plugins de sistema.
 - CSP endurecida e protocolo de assets desativado.
 - O host Rust valida valores lógicos, aridade máxima, tipos e limites antes de chamar C17.
