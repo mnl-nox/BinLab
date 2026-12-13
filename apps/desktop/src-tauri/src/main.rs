@@ -139,7 +139,7 @@ enum ComponentKind {
 }
 
 #[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct ComponentInput {
     id: u32,
     kind: ComponentKind,
@@ -148,7 +148,7 @@ struct ComponentInput {
 }
 
 #[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct WireInput {
     source_id: u32,
     destination_id: u32,
@@ -370,6 +370,14 @@ mod tests {
     fn ipc_rejects_unknown_component_kinds_during_deserialization() {
         let parsed = serde_json::from_str::<super::ComponentInput>(
             r#"{"id":1,"kind":"RUN_SHELL","inputCount":0,"value":null}"#,
+        );
+        assert!(parsed.is_err());
+    }
+
+    #[test]
+    fn ipc_rejects_unknown_component_fields() {
+        let parsed = serde_json::from_str::<super::ComponentInput>(
+            r#"{"id":1,"kind":"INPUT","inputCount":0,"value":null,"shell":"whoami"}"#,
         );
         assert!(parsed.is_err());
     }
