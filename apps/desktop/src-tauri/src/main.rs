@@ -355,7 +355,7 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::{
-        engine_abi_version, simulate_combinational, step_d_flip_flop, ComponentInput,
+        engine_abi_version, simulate_combinational, step_d_flip_flop, BoundedVec, ComponentInput,
         ComponentKind, WireInput,
     };
 
